@@ -28,7 +28,7 @@ import sqlite3
 import sys
 import uuid
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, NoReturn
 
 from . import __version__, canonical
 from .artifacts import CANONICAL_JSON_MEDIA_TYPE, ArtifactIntegrityError, ArtifactRef
@@ -49,6 +49,23 @@ class VerificationFailed(Exception):
     def __init__(self, report: dict[str, Any]) -> None:
         super().__init__("verification failed")
         self.report = report
+
+
+class UsageError(Exception):
+    """The command line itself was malformed. Carries the usage line of the (sub)command that rejected it."""
+
+    def __init__(self, message: str, usage: str) -> None:
+        super().__init__(message)
+        self.usage = usage
+
+
+class _Parser(argparse.ArgumentParser):
+    """argparse prints text and exits on a usage error; here it raises, so every failure is typed JSON.
+    Sub-parsers are created with ``type(self)``, so the whole tree behaves the same. ``--help`` and
+    ``--version`` still print and exit 0."""
+
+    def error(self, message: str) -> NoReturn:
+        raise UsageError(message, self.format_usage().strip())
 
 
 # --- argument parsing helpers --------------------------------------------------------------------
@@ -86,6 +103,16 @@ def head_arg(text: str) -> Head:
 
 def idempotency_key(text: str) -> str:
     return f"auto:{uuid.uuid4()}" if text == "auto" else text
+
+
+def non_negative_int(text: str) -> int:
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"invalid integer {text!r}") from None
+    if value < 0:
+        raise argparse.ArgumentTypeError("must be zero or greater")
+    return value
 
 
 def _bindings(pairs: list[str] | None) -> dict[str, str]:
@@ -441,7 +468,7 @@ def _view_options(parser: argparse.ArgumentParser) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(
+    root = _Parser(
         prog="cognitive-core",
         description="Durable control ledger, content-addressed artifacts, hypergraph projection and requirements. "
         f"Trust profile: {TRUST_NOTE}.",
@@ -585,7 +612,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = ledger.leaf("log", cmd_ledger_log, "list events after a sequence number")
     p.add_argument("--after", type=int, default=0)
     p.add_argument("--until", type=int, default=None)
-    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--limit", type=non_negative_int, default=None)
     p = ledger.leaf("event", cmd_ledger_event, "show one event")
     p.add_argument("seq", type=int)
     p = ledger.leaf("verify", cmd_ledger_verify, "verify the hash chain, guards and subject state")
@@ -648,7 +675,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     try:
         args = parser.parse_args(argv)
-    except SystemExit as exc:
+    except UsageError as exc:  # --pretty is not known yet when parsing fails, so the error is compact JSON
+        error = _error(exc)
+        error["error"]["usage"] = exc.usage
+        emit(sys.stderr, error, False)
+        return EXIT_USAGE
+    except CognitiveCoreError as exc:  # an argument type function rejected its value (e.g. an unreadable @file)
+        emit(sys.stderr, _error(exc), False)
+        return EXIT_USAGE
+    except SystemExit as exc:  # --help and --version
         return exc.code if isinstance(exc.code, int) else (EXIT_OK if exc.code is None else EXIT_USAGE)
     store: ExperimentStore | None = None
     try:

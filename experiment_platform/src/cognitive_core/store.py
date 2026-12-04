@@ -256,7 +256,13 @@ def _copy_ledger(source: Path, target: Path) -> None:
         reader.close()
 
 
-def backup_store(source: str | os.PathLike[str], destination: str | os.PathLike[str]) -> dict[str, Any]:
+def backup_store(
+    source: str | os.PathLike[str],
+    destination: str | os.PathLike[str],
+    *,
+    schema: GraphSchema | None = None,
+    registry: KindRegistry | None = None,
+) -> dict[str, Any]:
     """Copy a store to ``destination`` and refuse to publish the copy unless it fully verifies.
 
     The same function is a restore: a backup is an ordinary store directory. The copy is built in a sibling staging
@@ -265,6 +271,9 @@ def backup_store(source: str | os.PathLike[str], destination: str | os.PathLike[
     first and the artifacts second, so every artifact an event in the snapshot refers to is already published. The graph
     projection is derived and is not copied; it is rebuilt from the copied ledger on first use. The store id, and with it
     every idempotency key and run identity, is preserved, so a restored store continues the original's history.
+
+    Verification replays the ledger, so a store built with an extended graph schema or event registry must be given the
+    same ``schema``/``registry`` it was created with; the default ones cannot replay it and the backup is refused.
 
     This verifies the copy, it does not authenticate the source: an owner who rewrote and re-hashed a whole ledger
     before the backup produces a copy that verifies (see docs/l1-design.md).
@@ -301,7 +310,7 @@ def backup_store(source: str | os.PathLike[str], destination: str | os.PathLike[
         copied = sum(1 for p in copied_objects.rglob("*") if p.is_file()) if copied_objects.is_dir() else 0
         shutil.copyfile(manifest_path, stage / MANIFEST_NAME)
 
-        with ExperimentStore.open(stage) as copy:
+        with ExperimentStore.open(stage, schema=schema, registry=registry) as copy:
             report = copy.verify()
             object_problems = copy.artifacts.verify_all()
             head, events, store_id = copy.ledger.head(), report.ledger.events, copy.ledger.meta()["store_id"]

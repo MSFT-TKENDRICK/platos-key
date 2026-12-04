@@ -29,6 +29,7 @@ from .kinds import EventKind, EventMeta, KindRegistry, PutEntity, PutSubject, St
 from .ledger import AppendResult, Ledger
 from .payloads import exact as _exact
 from .payloads import identifier as _identifier
+from .payloads import mapping as _mapping
 from .payloads import plain as _plain
 from .payloads import positive_int as _positive_int
 from .payloads import ref as _ref
@@ -617,7 +618,9 @@ class ControlPlane(RequirementCommands):
 
     def allocate_run(self, run_id: str, *, expected_version: int, allocation: Mapping[str, Any], idempotency_key: str) -> CommandResult:
         return self._command(
-            "RunAllocated", {"run_id": run_id, "expected_version": expected_version, "allocation": dict(allocation)}, idempotency_key
+            "RunAllocated",
+            {"run_id": run_id, "expected_version": expected_version, "allocation": _mapping(allocation, "allocation")},
+            idempotency_key,
         )
 
     def start_attempt(
@@ -638,13 +641,13 @@ class ControlPlane(RequirementCommands):
         result: ArtifactRef | None = None,
         failure: Mapping[str, str] | None = None,
     ) -> CommandResult:
-        checked_cost = validate_cost(dict(cost))
+        checked_cost = validate_cost(_mapping(cost, "cost"))
         if result is not None:
             self._require_artifact(result, "result")
         payload = {
             "run_id": run_id, "expected_version": expected_version, "attempt_number": attempt_number, "outcome": outcome,
             "cost": checked_cost, "result": None if result is None else result.to_dict(),
-            "failure": None if failure is None else dict(failure),
+            "failure": None if failure is None else _mapping(failure, "failure"),
         }
         return self._command("AttemptFinished", payload, idempotency_key)
 

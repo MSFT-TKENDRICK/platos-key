@@ -42,6 +42,13 @@ def ref(value: Any, name: str) -> ArtifactRef:
         raise InvalidPayload(f"{name} is not a valid artifact reference: {exc}") from exc
 
 
+def mapping(value: Any, name: str) -> dict[str, Any]:
+    """A copy of ``value`` if it is a mapping. ``dict(value)`` alone would coerce ``[]`` to ``{}`` and crash on ``None``."""
+    if not isinstance(value, Mapping):
+        raise InvalidPayload(f"{name} must be an object")
+    return dict(value)
+
+
 def plain(value: Any) -> Any:
     """Turn ArtifactRefs (and containers of them) into canonical-JSON-ready dicts."""
     if isinstance(value, ArtifactRef):

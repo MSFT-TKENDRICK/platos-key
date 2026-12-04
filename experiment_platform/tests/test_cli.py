@@ -237,6 +237,46 @@ def test_an_allocation_that_is_not_an_object_is_a_domain_error_and_changes_nothi
     assert fresh.ok("ledger", "head") == head and fresh.ok("run", "show", proposed["run_id"])["state"] == "proposed"
 
 
+@pytest.mark.parametrize(
+    "option, value",
+    [("--cost", "null"), ("--cost", '"x"'), ("--cost", "[]"), ("--failure", "3"), ("--failure", '"x"'), ("--failure", "[]")],
+)
+def test_finish_attempt_rejects_a_cost_or_failure_that_is_not_an_object_without_a_traceback(fresh, option, value):
+    _, opened = open_epoch(fresh)
+    spec = fresh.put({"candidate": 1}, "demo.candidate/1")
+    proposed = fresh.ok("run", "propose", "--spec", json.dumps(spec), "--epoch", opened["subject"]["subject_id"], "-k", "p1")
+    allocated = fresh.ok("run", "allocate", proposed["run_id"], "--expected-version", 1, "--allocation", "{}", "-k", "a1")
+    started = fresh.ok("run", "start-attempt", proposed["run_id"], "--expected-version", allocated["subject"]["version"], "-k", "s1")
+    head = fresh.ok("ledger", "head")
+    arguments = {"--cost": "{}", "--failure": '{"code": "oom", "message": "m"}', option: value}
+    code, document, proc = fresh.run(
+        "run", "finish-attempt", proposed["run_id"], "--expected-version", started["subject"]["version"], "--attempt-number", 1,
+        "--outcome", "failed", "--cost", arguments["--cost"], "--failure", arguments["--failure"], "-k", "bad-finish",
+    )
+    assert code == 3 and "Traceback" not in proc.stderr and document["error"]["type"] == "InvalidPayload"
+    assert fresh.ok("ledger", "head") == head
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ("entity", "declare", "x/1", "Package", "--attributes", "3"),
+        ("entity", "declare", "x/1", "Package", "--attributes", '"text"'),
+        ("relation", "assert", "d/1", "Derive", "--incidences", "null"),
+        ("relation", "assert", "d/1", "Derive", "--incidences", '[["in","parent","pkg/a"],["out","child","pkg/b"]]', "--attributes", "3"),
+        ("relation", "assert", "d/1", "Derive", "--incidences", '[["in","parent","pkg/a"],["out","child","pkg/b"]]', "--attributes", '"text"'),
+    ],
+    ids=["entity-number", "entity-string", "incidences-null", "relation-number", "relation-string"],
+)
+def test_graph_commands_reject_attributes_or_incidences_of_the_wrong_shape_without_a_traceback(fresh, command):
+    fresh.ok("entity", "declare", "pkg/a", "Package", "-k", "pa")
+    fresh.ok("entity", "declare", "pkg/b", "Package", "-k", "pb")
+    head = fresh.ok("ledger", "head")
+    code, document, proc = fresh.run(*command, "-k", "bad-graph")
+    assert code == 3 and "Traceback" not in proc.stderr and document["error"]["type"] == "InvalidPayload"
+    assert fresh.ok("ledger", "head") == head
+
+
 def test_domain_errors_exit_3_with_a_typed_json_error_on_stderr(fresh):
     components, opened = open_epoch(fresh)
     epoch_id = opened["subject"]["subject_id"]

@@ -19,6 +19,7 @@ from .errors import GuardViolation, InvalidPayload, SchemaViolation
 from .graph_schema import DIRECTIONS, RESERVED_ENTITY_KINDS, RESERVED_ID_PREFIXES, GraphSchema
 from .kinds import EventKind, EventMeta, KindRegistry, PutEntity, StateView
 from .ledger import AppendResult, Ledger
+from .payloads import mapping as _mapping
 from .projection import GraphProjection
 
 NULL_LEVER_ID = "lever_snapshot/null"
@@ -198,6 +199,8 @@ def _key(idempotency_key: str | None) -> str:
 
 
 def _incidence_dicts(incidences: Iterable[Any]) -> list[dict[str, str]]:
+    if isinstance(incidences, (str, bytes, Mapping)) or not isinstance(incidences, Iterable):
+        raise InvalidPayload("incidences must be a list of (direction, role, entity_id)")
     result = []
     for incidence in incidences:
         if isinstance(incidence, Mapping):
@@ -234,7 +237,7 @@ class GraphPlane(GraphProjection):
             self._require_artifact(artifact, "artifact")
         payload = {
             "entity_id": entity_id, "entity_kind": entity_kind, "artifact": None if artifact is None else artifact.to_dict(),
-            "attributes": dict(attributes or {}),
+            "attributes": {} if attributes is None else _mapping(attributes, "attributes"),
         }
         return self.ledger.append("EntityDeclared", payload, command_key=key)
 
@@ -245,7 +248,7 @@ class GraphPlane(GraphProjection):
         key = _key(idempotency_key)
         payload = {
             "relation_id": relation_id, "relation_kind": relation_kind, "incidences": _incidence_dicts(incidences),
-            "attributes": dict(attributes or {}),
+            "attributes": {} if attributes is None else _mapping(attributes, "attributes"),
         }
         return self.ledger.append("RelationAsserted", payload, caused_by=caused_by, command_key=key)
 
