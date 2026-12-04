@@ -135,6 +135,7 @@ def test_event_hash_format_matches_the_documented_record(ledger):
         "caused_by": [],
         "supersedes": [],
         "effective_at": "2025-12-31T00:00:00.000000Z",
+        "producer": first.producer,
     }
     record = {
         "domain": "cognitive_core.ledger.event/1",
@@ -187,6 +188,27 @@ def test_effective_time_is_caller_supplied_and_distinct_from_receipt_time(ledger
     assert event.recorded_at == "2026-01-01T00:00:02.000000Z"  # call 1 stamped the genesis record
     with pytest.raises(InvalidPayload, match="effective_at"):
         ledger.append("toy.counter.created", {"id": "c2"}, effective_at="yesterday")
+
+
+def test_receipt_time_never_runs_backwards_when_the_wall_clock_steps_back(tmp_path):
+    stamps = iter(
+        ["2026-03-01T00:00:00.000000Z", "2026-03-01T00:00:10.000000Z", "2026-03-01T00:00:03.000000Z",
+         "2026-03-01T00:00:03.000000Z", "2026-03-01T00:00:20.000000Z"]
+    )
+    with make(tmp_path / "ledger.sqlite3", clock=lambda: next(stamps)) as stepping:  # the first stamp is the genesis record
+        events = [create(stepping, "c1").event, create(stepping, "c2").event, create(stepping, "c3").event, create(stepping, "c4").event]
+        assert [e.recorded_at for e in events] == [
+            "2026-03-01T00:00:10.000000Z", "2026-03-01T00:00:10.000000Z", "2026-03-01T00:00:10.000000Z", "2026-03-01T00:00:20.000000Z",
+        ]
+        assert [e.seq for e in events] == [1, 2, 3, 4] and stepping.verify().ok
+
+
+def test_verify_reports_receipt_times_that_regress_even_when_the_chain_was_rehashed(ledger):
+    populate(ledger)
+    conn = raw(ledger)
+    drop_triggers(conn)
+    rewrite_and_rehash(ledger, conn, lambda record: record.update(recorded_at="2025-12-31T23:59:59.000000Z") if record["seq"] == 3 else None)
+    assert codes(ledger.verify()) == {"schema", "time_order"}
 
 
 def test_two_connections_interleave_into_one_valid_chain(tmp_path):
@@ -318,8 +340,9 @@ def test_replay_returns_the_original_even_after_state_moved_on(ledger):
         lambda l: bump(l, "c1", 1, by=2, key="k1"),
         lambda l: l.append("toy.counter.closed", {"id": "c1", "expected_version": 1}, command_key="k1"),
         lambda l: bump(l, "c1", 1, by=1, key="k1", effective_at="2020-01-01T00:00:00.000000Z"),
+        lambda l: bump(l, "c1", 1, by=1, key="k1", producer="another-client"),
     ],
-    ids=["payload", "kind", "effective_at"],
+    ids=["payload", "kind", "effective_at", "producer"],
 )
 def test_same_key_with_changed_content_is_an_error(ledger, mutate):
     create(ledger, "c1")
@@ -417,6 +440,26 @@ def drop_triggers(conn):
 
 def codes(report):
     return {problem.code for problem in report.problems}
+
+
+def rewrite_and_rehash(ledger, conn, change):
+    """What a store owner can do: edit chosen fields of any event (``change`` mutates a column dict), then re-chain."""
+    rows = conn.execute("SELECT * FROM events ORDER BY seq").fetchall()
+    columns = [d[0] for d in conn.execute("SELECT * FROM events LIMIT 1").description]
+    previous = ledger.meta()["genesis_hash"]
+    for row in rows:
+        record = dict(zip(columns, row))
+        change(record)
+        record["prev_hash"] = previous
+        hashed = {k: record[k] for k in (
+            "seq", "event_id", "stream_id", "stream_sequence", "kind", "schema_version", "producer", "recorded_at",
+            "effective_at", "payload_digest", "command_key", "request_digest", "prev_hash")}
+        hashed["caused_by"] = json.loads(record["caused_by"])
+        hashed["supersedes"] = json.loads(record["supersedes"])
+        previous = ledger_module.compute_event_hash(hashed)
+        conn.execute("UPDATE events SET producer=?, recorded_at=?, prev_hash=?, event_hash=? WHERE seq=?",
+                     (record["producer"], record["recorded_at"], record["prev_hash"], previous, record["seq"]))
+    conn.execute("UPDATE ledger_head SET event_hash=?", (previous,))
 
 
 def forge(conn, ledger, kind, payload, *, stream_id=None, caused_by=(), **overrides):
@@ -545,22 +588,7 @@ def test_owner_rewrite_and_rehash_passes_verify_but_not_an_external_pin(ledger):
     pinned = ledger.head()
     conn = raw(ledger)
     drop_triggers(conn)
-    rows = conn.execute("SELECT * FROM events ORDER BY seq").fetchall()
-    columns = [d[0] for d in conn.execute("SELECT * FROM events LIMIT 1").description]
-    previous = ledger.meta()["genesis_hash"]
-    for row in rows:
-        record = dict(zip(columns, row))
-        record["producer"] = "rewritten-by-owner"
-        record["prev_hash"] = previous
-        hashed = {k: record[k] for k in (
-            "seq", "event_id", "stream_id", "stream_sequence", "kind", "schema_version", "producer", "recorded_at",
-            "effective_at", "payload_digest", "command_key", "request_digest", "prev_hash")}
-        hashed["caused_by"] = json.loads(record["caused_by"])
-        hashed["supersedes"] = json.loads(record["supersedes"])
-        previous = ledger_module.compute_event_hash(hashed)
-        conn.execute("UPDATE events SET producer=?, prev_hash=?, event_hash=? WHERE seq=?",
-                     (record["producer"], record["prev_hash"], previous, record["seq"]))
-    conn.execute("UPDATE ledger_head SET event_hash=?", (previous,))
+    rewrite_and_rehash(ledger, conn, lambda record: record.update(producer="rewritten-by-owner"))
     report = ledger.verify()
     assert codes(report) == {"schema"}  # only the missing triggers are noticed
     assert "pinned_head" in codes(ledger.verify(expected_head=pinned))
