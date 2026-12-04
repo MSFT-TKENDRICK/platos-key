@@ -120,6 +120,10 @@ def test_lenient_decode_accepts_whitespace_and_surrogate_pairs_but_canonical_doe
     assert canonical.decode_canonical(canonical.encode({"a": "\U0001f600"})) == {"a": "\U0001f600"}
 
 
+# Kept outside the f-string: a backslash inside an f-string expression is a SyntaxError before Python 3.12.
+KEY_SUFFIXES = "a\u00e9\U0001f600"
+
+
 def _random_value(rng, depth=0):
     kinds = ["int", "str", "bool", "none"] + (["list", "dict"] if depth < 4 else [])
     kind = rng.choice(kinds)
@@ -135,7 +139,7 @@ def _random_value(rng, depth=0):
     if kind == "list":
         return [_random_value(rng, depth + 1) for _ in range(rng.randint(0, 4))]
     return {
-        f"k{rng.randint(0, 9)}{rng.choice('a\u00e9\U0001f600')}": _random_value(rng, depth + 1)
+        f"k{rng.randint(0, 9)}{rng.choice(KEY_SUFFIXES)}": _random_value(rng, depth + 1)
         for _ in range(rng.randint(0, 4))
     }
 
