@@ -8,7 +8,7 @@ compare-and-set against the authoritative ``subject_state`` row, never a project
                   \\-> cancelled   \\-> cancelled      ^------ retry (start_attempt) ------'
               completed | failed | censored -> invalidated   (supersedes the finish event)
     attempt:  running -> finished(outcome)
-    epoch:    active  (successor/superseded transitions are added with requirement amendments)
+    epoch:    active -> superseded   (EpochSucceeded: opens ordinal n+1 and supersedes n in one event)
 
 A *run occurrence* (``run/<uuid>``) is distinct from its *attempts* (``attempt/<run>/<n>``)
 and from the immutable spec/epoch artifacts it is bound to; proposing the same spec twice
@@ -20,13 +20,20 @@ from __future__ import annotations
 import re
 import uuid
 from dataclasses import dataclass, fields
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 from . import canonical
-from .artifacts import ArtifactError, ArtifactRef, ArtifactStore
+from .artifacts import ArtifactRef, ArtifactStore
 from .errors import GuardViolation, IllegalTransition, InvalidPayload, SubjectNotFound
 from .kinds import EventKind, EventMeta, KindRegistry, PutEntity, PutSubject, StateView, SubjectState
 from .ledger import AppendResult, Ledger
+from .payloads import exact as _exact
+from .payloads import identifier as _identifier
+from .payloads import plain as _plain
+from .payloads import positive_int as _positive_int
+from .payloads import ref as _ref
+from .payloads import text as _text
+from .requirements import RequirementCommands
 from .trust import require_supported
 
 COMPONENTS = ("spec", "oracle", "evaluator", "generator", "decision_rule")
@@ -35,7 +42,6 @@ FINISHED_RUN_STATES = ("completed", "failed", "censored")
 EPOCH_SCHEMA = "cognitive_core.epoch/1"
 
 _RUN_NAMESPACE = uuid.UUID("7c0e5a1e-4b6f-4f0e-9a52-6d0a1c0a11ce")
-_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 _LINEAGE_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 _COST_KEY_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -43,37 +49,6 @@ _MAX_COST_KEYS = 32
 
 
 # --- payload validation helpers ------------------------------------------------------------------
-
-
-def _exact(payload: Any, keys: Iterable[str], label: str) -> None:
-    wanted = set(keys)
-    if type(payload) is not dict or set(payload) != wanted:
-        raise InvalidPayload(f"{label} payload must be an object with exactly the keys {sorted(wanted)}")
-
-
-def _text(value: Any, name: str, limit: int = 1000) -> str:
-    if type(value) is not str or not 0 < len(value) <= limit:
-        raise InvalidPayload(f"{name} must be a non-empty string of at most {limit} characters")
-    return value
-
-
-def _identifier(value: Any, name: str) -> str:
-    if type(value) is not str or not _ID_RE.match(value):
-        raise InvalidPayload(f"{name} must match {_ID_RE.pattern}")
-    return value
-
-
-def _positive_int(value: Any, name: str) -> int:
-    if type(value) is not int or value < 1:
-        raise InvalidPayload(f"{name} must be a positive integer")
-    return value
-
-
-def _ref(value: Any, name: str) -> ArtifactRef:
-    try:
-        return ArtifactRef.from_dict(value)
-    except ArtifactError as exc:
-        raise InvalidPayload(f"{name} is not a valid artifact reference: {exc}") from exc
 
 
 def validate_cost(cost: Any) -> dict[str, int]:
@@ -97,16 +72,6 @@ def _failure(value: Any) -> dict[str, str] | None:
     return dict(value)
 
 
-def _plain(value: Any) -> Any:
-    if isinstance(value, ArtifactRef):
-        return value.to_dict()
-    if isinstance(value, Mapping):
-        return {key: _plain(item) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [_plain(item) for item in value]
-    return value
-
-
 # --- views ---------------------------------------------------------------------------------------
 
 
@@ -121,6 +86,7 @@ class EpochView:
     components: dict[str, ArtifactRef]
     predecessor: dict[str, Any] | None
     authorized_by: str
+    superseded_by: str | None
 
     @classmethod
     def from_subject(cls, subject: SubjectState) -> "EpochView":
@@ -129,7 +95,7 @@ class EpochView:
             d["epoch_id"], d["lineage"], d["ordinal"], subject.state, subject.version,
             ArtifactRef.from_dict(d["artifact"]),
             {name: ArtifactRef.from_dict(ref) for name, ref in d["components"].items()},
-            d["predecessor"], d["authorized_by"],
+            d["predecessor"], d["authorized_by"], d["superseded_by"],
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -226,6 +192,7 @@ def epoch_document(lineage: str, ordinal: int, predecessor: Mapping[str, Any] | 
 
 
 def _epoch_fields(payload: Any) -> None:
+    _text(payload["epoch_id"], "epoch_id", 256)
     _identifier(payload["lineage"], "lineage")
     if not _LINEAGE_RE.match(payload["lineage"]):
         raise InvalidPayload(f"lineage must match {_LINEAGE_RE.pattern}")
@@ -250,13 +217,64 @@ def _epoch_id(lineage: str, ordinal: int) -> str:
     return f"epoch/{lineage}/{ordinal}"
 
 
+_EPOCH_DATA_KEYS = ("epoch_id", "lineage", "ordinal", "artifact", "components", "predecessor", "authorized_by")
+
+
 def _epoch_opened_decide(view: StateView, payload: Any, meta: EventMeta) -> list[Any]:
     epoch_id = _epoch_id(payload["lineage"], payload["ordinal"])
     if payload["epoch_id"] != epoch_id:
         raise GuardViolation(f"epoch_id must be {epoch_id!r}")
     view.require_absent(epoch_id)
-    data = {key: payload[key] for key in ("epoch_id", "lineage", "ordinal", "artifact", "components", "predecessor", "authorized_by")}
+    data = {key: payload[key] for key in _EPOCH_DATA_KEYS} | {"superseded_by": None}
     return [
+        PutSubject(epoch_id, "epoch", "active", data, expected_version=0),
+        PutEntity(epoch_id, "Epoch", {"artifact_digest": payload["artifact"]["digest"]}),
+    ]
+
+
+def _epoch_succeeded_validate(payload: Any) -> None:
+    _exact(
+        payload,
+        ("epoch_id", "lineage", "ordinal", "artifact", "components", "predecessor", "expected_version", "authorized_by", "reason"),
+        "EpochSucceeded",
+    )
+    _epoch_fields(payload)
+    if payload["ordinal"] < 2:
+        raise InvalidPayload("EpochSucceeded continues a lineage: ordinal must be at least 2")
+    _exact(payload["predecessor"], ("epoch_id", "digest"), "EpochSucceeded predecessor")
+    _text(payload["predecessor"]["epoch_id"], "predecessor.epoch_id", 256)
+    if type(payload["predecessor"]["digest"]) is not str or not _DIGEST_RE.match(payload["predecessor"]["digest"]):
+        raise InvalidPayload("predecessor.digest must be 64 lowercase hex characters")
+    _positive_int(payload["expected_version"], "expected_version")
+    _text(payload["reason"], "reason")
+
+
+def _epoch_succeeded_decide(view: StateView, payload: Any, meta: EventMeta) -> list[Any]:
+    """One event, two guarded writes: the predecessor leaves ``active`` (compare-and-set) as the successor
+    becomes ``active``, so a lineage can never have zero or two active epochs."""
+    lineage, ordinal = payload["lineage"], payload["ordinal"]
+    epoch_id = _epoch_id(lineage, ordinal)
+    if payload["epoch_id"] != epoch_id:
+        raise GuardViolation(f"epoch_id must be {epoch_id!r}")
+    predecessor_id = _epoch_id(lineage, ordinal - 1)
+    if payload["predecessor"]["epoch_id"] != predecessor_id:
+        raise GuardViolation(
+            f"predecessor must be {predecessor_id!r}, the epoch before ordinal {ordinal} of lineage {lineage!r}"
+        )
+    previous = view.require_subject(
+        predecessor_id, expected_version=payload["expected_version"], states=("active",), subject_kind="epoch"
+    )
+    if previous.data["artifact"]["digest"] != payload["predecessor"]["digest"]:
+        raise GuardViolation(
+            f"predecessor digest {payload['predecessor']['digest']} does not match the digest "
+            f"{previous.data['artifact']['digest']} of {predecessor_id}"
+        )
+    if all(previous.data["components"][name]["digest"] == payload["components"][name]["digest"] for name in COMPONENTS):
+        raise GuardViolation("a successor epoch must change at least one component; nothing scientific changed")
+    view.require_absent(epoch_id)
+    data = {key: payload[key] for key in _EPOCH_DATA_KEYS} | {"superseded_by": None}
+    return [
+        PutSubject(predecessor_id, "epoch", "superseded", previous.data | {"superseded_by": epoch_id}, previous.version),
         PutSubject(epoch_id, "epoch", "active", data, expected_version=0),
         PutEntity(epoch_id, "Epoch", {"artifact_digest": payload["artifact"]["digest"]}),
     ]
@@ -481,6 +499,7 @@ def _result_refs(payload: Any) -> list[ArtifactRef]:
 
 def register(registry: KindRegistry) -> None:
     registry.register(EventKind("EpochOpened", 1, _epoch_opened_validate, lambda p: p["epoch_id"], _epoch_opened_decide, _epoch_refs))
+    registry.register(EventKind("EpochSucceeded", 1, _epoch_succeeded_validate, lambda p: p["epoch_id"], _epoch_succeeded_decide, _epoch_refs))
     registry.register(EventKind("RunProposed", 1, _run_proposed_validate, _run_stream, _run_proposed_decide, _spec_refs))
     registry.register(EventKind("RunAllocated", 1, _run_allocated_validate, _run_stream, _run_allocated_decide))
     registry.register(EventKind("AttemptStarted", 1, _attempt_started_validate, _run_stream, _attempt_started_decide))
@@ -493,7 +512,7 @@ def register(registry: KindRegistry) -> None:
 # --- ControlPlane --------------------------------------------------------------------------------
 
 
-class ControlPlane:
+class ControlPlane(RequirementCommands):
     """Commands and authoritative reads. Every command requires an idempotency key; ``expected_version``
     is a compare-and-set against the guarded subject, evaluated in the appending transaction."""
 
@@ -526,18 +545,21 @@ class ControlPlane:
 
     # -- epochs --
 
-    def open_epoch(
-        self, lineage: str, components: Mapping[str, ArtifactRef], *, authorized_by: str, idempotency_key: str
-    ) -> CommandResult:
-        _identifier(lineage, "lineage")
-        if not _LINEAGE_RE.match(lineage):
-            raise InvalidPayload(f"lineage must match {_LINEAGE_RE.pattern}")
+    def _check_components(self, components: Mapping[str, ArtifactRef]) -> None:
         if type(components) is not dict and not isinstance(components, Mapping):
             raise InvalidPayload("components must be a mapping")
         if set(components) != set(COMPONENTS):
             raise InvalidPayload(f"components must have exactly the keys {sorted(COMPONENTS)}")
         for name in COMPONENTS:
             self._require_artifact(components[name], f"components.{name}")
+
+    def open_epoch(
+        self, lineage: str, components: Mapping[str, ArtifactRef], *, authorized_by: str, idempotency_key: str
+    ) -> CommandResult:
+        _identifier(lineage, "lineage")
+        if not _LINEAGE_RE.match(lineage):
+            raise InvalidPayload(f"lineage must match {_LINEAGE_RE.pattern}")
+        self._check_components(components)
         document = self.artifacts.put_json(epoch_document(lineage, 1, None, components), schema=EPOCH_SCHEMA)
         payload = {
             "epoch_id": _epoch_id(lineage, 1), "lineage": lineage, "ordinal": 1, "artifact": document.to_dict(),
@@ -545,6 +567,30 @@ class ControlPlane:
             "authorized_by": authorized_by,
         }
         return self._command("EpochOpened", payload, idempotency_key)
+
+    def succeed_epoch(
+        self,
+        epoch_id: str,
+        components: Mapping[str, ArtifactRef],
+        *,
+        expected_version: int,
+        authorized_by: str,
+        reason: str,
+        idempotency_key: str,
+    ) -> CommandResult:
+        """Scientific change: freeze ``components`` as the next immutable epoch and supersede ``epoch_id``.
+        The predecessor's digest, its runs and every result bound to it are left exactly as they were."""
+        previous = self.epoch(epoch_id)
+        self._check_components(components)
+        predecessor = {"epoch_id": previous.epoch_id, "digest": previous.artifact.digest}
+        ordinal = previous.ordinal + 1
+        document = self.artifacts.put_json(epoch_document(previous.lineage, ordinal, predecessor, components), schema=EPOCH_SCHEMA)
+        payload = {
+            "epoch_id": _epoch_id(previous.lineage, ordinal), "lineage": previous.lineage, "ordinal": ordinal,
+            "artifact": document.to_dict(), "components": {name: components[name].to_dict() for name in COMPONENTS},
+            "predecessor": predecessor, "expected_version": expected_version, "authorized_by": authorized_by, "reason": reason,
+        }
+        return self._command("EpochSucceeded", payload, idempotency_key)
 
     def epoch(self, epoch_id: str) -> EpochView:
         subject = self.ledger.subject(epoch_id)

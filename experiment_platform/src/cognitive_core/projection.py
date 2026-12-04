@@ -225,6 +225,19 @@ def _fold_epoch_opened(conn: sqlite3.Connection, event: Event) -> None:
     _put_entity(conn, event, p["epoch_id"], "Epoch", p["artifact"], {"lineage": p["lineage"], "ordinal": p["ordinal"]})
 
 
+def _fold_epoch_succeeded(conn: sqlite3.Connection, event: Event) -> None:
+    p = event.payload
+    _put_entity(conn, event, p["epoch_id"], "Epoch", p["artifact"], {"lineage": p["lineage"], "ordinal": p["ordinal"]})
+    _put_relation(
+        conn, event, f"lifecycle/succession/{p['epoch_id']}", "Succession",
+        [
+            {"direction": "in", "role": "predecessor", "entity_id": p["predecessor"]["epoch_id"]},
+            {"direction": "out", "role": "successor", "entity_id": p["epoch_id"]},
+        ],
+        {"reason": p["reason"], "authorized_by": p["authorized_by"]},
+    )
+
+
 def _fold_run_proposed(conn: sqlite3.Connection, event: Event) -> None:
     p = event.payload
     run_entity, spec_entity = f"run/{p['run_id']}", f"artifact/{p['spec']['digest']}"
@@ -302,6 +315,7 @@ _FOLDS: dict[str, Callable[[sqlite3.Connection, Event], None]] = {
     "RelationAsserted": _fold_relation_asserted,
     "AssertionMade": _fold_assertion_made,
     "EpochOpened": _fold_epoch_opened,
+    "EpochSucceeded": _fold_epoch_succeeded,
     "RunProposed": _fold_run_proposed,
     "AttemptStarted": _fold_attempt_started,
     "AttemptFinished": _fold_attempt_finished,
