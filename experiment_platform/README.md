@@ -1,0 +1,94 @@
+# Cognitive-core experiment platform: layer 1
+
+Durable control plane for the cognitive-core experiment platform. This layer
+provides only what later layers consume; it contains no evaluator, compiler,
+OpenFeature adapter, Git broker or trainer.
+
+Status: layer 1 of a six-layer stack. See `docs/l1-design.md` for the exact
+formats, invariants, public interfaces and intentional limitations, and
+`evidence/l1-tdd-record.json` for the red/green and outer-loop decision record.
+
+## Trust profile (read this first)
+
+Every store, run and manifest records the one supported profile:
+
+```json
+{"profile": "single-trusted-local-process", "version": 1, "containment": "none"}
+```
+
+Hashes, hash chains and SQLite triggers are **tamper evidence inside a trusted
+process**. They do not stop the owner of the store from rewriting and
+re-hashing everything. A writable directory or a Python subprocess is **not** a
+sandbox. Windows ARM64 is the only host the tests were run on locally; Linux
+results come from CI only.
+
+## Install and use
+
+```powershell
+cd experiment_platform
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python -m pytest
+```
+
+On Linux or macOS use `.venv/bin/python` in place of `.\.venv\Scripts\python`.
+The core library uses only the Python standard library; `pytest` and
+`setuptools` are pinned in `pyproject.toml`.
+
+## CLI quickstart
+
+Global options come before the subcommand. Every command that appends to the
+ledger needs `-k KEY` (an idempotency key): repeating it with the same key and
+the same content returns the original result, and the same key with different
+content is an error. (`artifact put` is content-addressed and needs no key.)
+
+The sequence below was run as written on Windows ARM64 (PowerShell 7).
+Structured arguments are strict JSON; `@file` reads the JSON from a file.
+
+```powershell
+$env:COGNITIVE_CORE_STORE = "C:\data\store"          # or pass --store DIR before the subcommand
+cognitive-core init
+'{"candidate":1}' | Set-Content spec.json -NoNewline
+$ref = (cognitive-core artifact put --json "@spec.json" --schema demo.spec/1 | ConvertFrom-Json).result.ref
+$artifact = $ref | ConvertTo-Json -Compress
+cognitive-core entity declare spec/1 Spec --artifact $artifact -k declare-spec-1   # replayed=false
+cognitive-core entity declare spec/1 Spec --artifact $artifact -k declare-spec-1   # replayed=true, same event
+cognitive-core ledger head                    # pin this value somewhere you control
+cognitive-core graph sync
+cognitive-core store verify
+cognitive-core store backup D:\backups\store-1   # published only if the copy verifies
+```
+
+Epochs, runs, attempts, campaigns and Evaluate relations use the same shape
+(`epoch open`, `run propose|allocate|start-attempt|finish-attempt|finish`,
+`run campaign ID`, `relation assert`). `tests/test_cli.py` drives a complete
+two-iteration campaign with a failed attempt, a retry, costs, an Evaluate
+relation, a graph export, and a backup restored and resumed; use it as the
+reference invocation set.
+
+`python -m cognitive_core` is equivalent. Each call prints one JSON document:
+`{"ok": true, "result": ...}` on stdout, or `{"ok": false, "error": ...}` on
+stderr. Exit codes: `0` ok, `2` usage, `3` domain error (a rejected command, a
+missing record, bad JSON), `4` integrity (tampered ledger, corrupt artifact,
+failed verification). Run `cognitive-core --help` and `<command> --help` for the
+full argument lists.
+
+## What is in a store
+
+```
+store.json        canonical manifest: store id, trust profile, formats
+ledger.sqlite3    append-only command ledger (WAL, local filesystems only)
+graph.sqlite3     disposable hypergraph projection; `graph rebuild` recreates it
+artifacts/        content-addressed objects (sha256) and staging
+```
+
+## Verification
+
+`pytest` runs the full suite (canonical vectors, artifact corruption and
+truncation, idempotency, lifecycle and CAS, the two-process race, tamper
+detection with triggers removed, graph projection replay, requirements and
+epochs, separate-process CLI smoke tests, backup and restore).
+`scripts/check_installed.py` installs the built package into a fresh
+environment and exercises the real entry points; run it from a non-editable
+install (`--allow-editable` for local development only). CI
+(`.github/workflows/experiment-platform.yml`) runs both on Linux and Windows.
