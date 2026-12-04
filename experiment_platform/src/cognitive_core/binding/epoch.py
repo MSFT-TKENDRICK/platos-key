@@ -65,3 +65,22 @@ def register_epoch(store):
     if epoch.state != "active" or current != epoch.components:
         raise GuardViolation("binding evaluator differs from active frozen epoch; require a new epoch and bridge")
     return epoch
+
+
+def succeed_with_bridge(store, next_components, *, bridge, authorized_by: str, reason: str):
+    """Retire v1; this implementation never evaluates against a successor or carries its scores forward."""
+    old = store.plane.epoch(EPOCH)
+    if bridge is None or bridge.schema != "binding.bridge/1":
+        raise GuardViolation("scientific amendment requires an explicit bridge artifact")
+    doc = store.artifacts.read_json(bridge)
+    target = {k: ref.to_dict() for k, ref in next_components.items()}
+    if (type(doc) is not dict or set(doc) != {"predecessor", "successor_components", "disposition", "comparison_plan"}
+            or doc["predecessor"] != old.artifact.to_dict() or doc["successor_components"] != target
+            or doc["disposition"] != "no-carry-forward" or type(doc["comparison_plan"]) is not str
+            or not doc["comparison_plan"].strip()):
+        raise GuardViolation("bridge must bind both component generations and a no-carry-forward comparison plan")
+    identity = f"binding/bridge/{bridge.digest}"
+    store.graph.declare_entity(identity, "EpochBridgePlan", artifact=bridge, idempotency_key=identity)
+    result = store.plane.succeed_epoch(EPOCH, next_components, expected_version=1, authorized_by=authorized_by,
+                                       reason=f"{reason} (bridge {bridge.digest})", idempotency_key=identity + ":succeed")
+    return store.plane.epoch(result.subject.subject_id)

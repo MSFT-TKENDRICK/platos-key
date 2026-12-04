@@ -19,9 +19,9 @@ def predictions(name, episode):
             row = oracle.step((op, s, t))
             if name == "symmetric" and op != "query":
                 oracle.step((op, t, s))
+            if name == "stale-two-hop" and op == "add" and row[0]:
+                ever_true.update((a, d) for a, b in oracle.direct for c, d in oracle.direct if b == c)
             if name == "stale-two-hop" and row[:2] == (1, 1):
-                if row[2]:
-                    ever_true.add((s, t))
                 row = (1, 1, int((s, t) in ever_true))
         rows.append(row)
     return rows

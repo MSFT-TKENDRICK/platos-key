@@ -77,10 +77,15 @@ def main() -> int:
             replay = json.loads(run([*store, "entity", "declare", "thing/1", "Thing", "-k", "installed-1"])["stdout"])["result"]
             if replay["replayed"] is not True:
                 raise SystemExit(f"{label}: an identical retry was not replayed")
+            epoch = json.loads(run([*store, "binding", "register"])["stdout"])["result"]
+            control = json.loads(run([*store, "binding", "control", "transposed", "-k", "wheel"])["stdout"])["result"]
+            if epoch["epoch_id"] != "epoch/binding-task-v1/1" or control["pass"] or control["total"] != 416:
+                raise SystemExit(f"{label}: installed binding contract or negative control failed: {control!r}")
             verified = json.loads(run([*store, "store", "verify"])["stdout"])
             if verified["ok"] is not True:
                 raise SystemExit(f"{label}: store verify failed: {verified!r}")
-            checks[label] = {"store_id": created["store_id"], "verified": True, "replayed_retry": True}
+            checks[label] = {"store_id": created["store_id"], "verified": True, "replayed_retry": True,
+                             "binding_epoch": epoch["artifact"]["digest"], "rejected_control": control["receipt"]["digest"]}
         run([str(script), "--store", str(root / "console_script"), "store", "backup", str(root / "backup")])
         restored = json.loads(run([sys.executable, "-m", "cognitive_core", "--store", str(root / "backup"), "store", "verify"])["stdout"])
         checks["backup_restore_verified"] = restored["ok"] is True

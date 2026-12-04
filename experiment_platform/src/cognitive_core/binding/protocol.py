@@ -140,6 +140,7 @@ def _evaluate(store, package, source, *, partition, key, mode, runner=None, cont
         raise InvalidPayload("evaluation occurrence key must be a nonempty string")
     epoch = register_epoch(store)
     data = store.artifacts.read(package)
+    _entity(store, "Package", package)
     _entity(store, "MeasurementInput", source)
     ds_ref = _access(store, epoch, partition, package)
     ds = store.artifacts.read_json(ds_ref, schema=DATA_SCHEMA)
@@ -147,6 +148,7 @@ def _evaluate(store, package, source, *, partition, key, mode, runner=None, cont
     refs = {"package": package, "source": source, "dataset": ds_ref, "lever_snapshot": lever,
             "epoch": epoch.artifact, "evaluator": epoch.components["evaluator"], "environment": environment(store)}
     bindings = {k: ref.to_dict() for k, ref in refs.items()}
+    _entity(store, "Environment", refs["environment"])
     spec = {"bindings": bindings, "mode": mode, "partition": partition, "occurrence": key}
     spec_ref = store.artifacts.put_json(spec, schema=RUN)
     if partition == "confirmation":
@@ -174,13 +176,14 @@ def _evaluate(store, package, source, *, partition, key, mode, runner=None, cont
         if mode == "test-control":
             return controls.predictions(control, events)
         try:
-            return runner(data, events)
+            raw = runner(data, events)
         except TaskFailure as exc:
             return Unavailable("task_failure", str(exc))
         except Exception as exc:
             # Only the injected external call is inside this boundary. Do not lose failed attempts or
             # accidentally interpret an unclassified adapter/infrastructure error as a task score.
             return Unavailable("infrastructure_error", f"{type(exc).__name__}: {exc}")
+        return raw if type(raw) in (list, tuple) else Unavailable("malformed", "adapter must return prediction rows")
 
     report = score(episodes, ds["capacity"], predict)
     return _finish(store, run_id, spec, report, {
