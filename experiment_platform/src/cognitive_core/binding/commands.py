@@ -26,7 +26,7 @@ def add_commands(top, ref_arg):
 
     for name in ("dataset", "read"):
         p = group.leaf(name, dataset, "obtain the fixed dataset reference or its verified events; confirmation spends exposure")
-        p.add_argument("partition", choices=("development",))
+        p.add_argument("partition", choices=tuple(PLAN))
         p.add_argument("--nominee", type=ref_arg, metavar="REF|@FILE")
     p = group.leaf("control", lambda a, s: _summary(s, evaluate_control(s, a.name, key=a.key)),
                    "score a labelled development-only test control", write=True)
@@ -34,7 +34,7 @@ def add_commands(top, ref_arg):
     p = group.leaf("predictions", lambda a, s: _summary(s, evaluate_predictions(
         s, a.package, a.input, partition=a.partition, key=a.key)),
         "score an untrusted prediction artifact (not saved-model execution evidence)", write=True)
-    p.add_argument("partition", choices=tuple(PLAN))
+    p.add_argument("partition", choices=("development",))
     p.add_argument("--package", type=ref_arg, required=True, metavar="REF|@FILE")
     p.add_argument("--input", type=ref_arg, required=True, metavar="REF|@FILE")
     p = group.leaf("recover", lambda a, s: _summary(s, recover_interrupted(s, a.run_id, reason=a.reason)),

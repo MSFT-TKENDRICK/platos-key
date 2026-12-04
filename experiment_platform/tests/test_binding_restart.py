@@ -13,6 +13,10 @@ def test_native_cli_receipt_is_durable_and_binds_an_actual_failed_submission(tmp
     ds = cli.ok("binding", "dataset", "development")
     assert len(cli.ok("binding", "read", "development")["episodes"]) == 6
     pkg = cli.put({"fixture": True}, "binding.fixture/1")
+    cli.fails(3, "binding", "read", "confirmation")
+    confirmation = cli.ok("binding", "dataset", "confirmation", "--nominee", json.dumps(pkg))
+    assert confirmation != ds
+    assert len(cli.ok("binding", "read", "confirmation", "--nominee", json.dumps(pkg))["episodes"]) == 3
     pred = cli.put({"epoch": epoch["artifact"], "dataset": ds, "package": pkg, "episodes": []}, "binding.predictions/1")
     args = ("binding", "predictions", "development", "--package", json.dumps(pkg), "--input", json.dumps(pred), "-k", "a")
     result = cli.ok(*args)

@@ -1,12 +1,14 @@
 """Scientific components are immutable artifacts, not pointers into the candidate checkout."""
 
 import hashlib
+import json
 import platform
 import sqlite3
 from importlib.resources import files
 
 from .. import canonical
 from ..errors import GuardViolation
+from ..lifecycle import epoch_document
 from .datasets import PLAN, dataset
 from .scoring import RULE
 
@@ -15,7 +17,7 @@ EPOCH = "epoch/binding-task-v1/1"
 DATA_SCHEMA = "binding.dataset/1"
 PACKAGE = "cognitive_core.binding"
 PLATFORM_SOURCES = (
-    "artifacts", "atlas", "canonical", "errors", "graph", "graph_schema", "kinds", "ledger", "lifecycle",
+    "__init__", "artifacts", "atlas", "canonical", "errors", "graph", "graph_schema", "kinds", "ledger", "lifecycle",
     "payloads", "projection", "registry", "requirements", "store", "trust",
 )
 
@@ -59,6 +61,10 @@ def components(store):
 
 def register_epoch(store):
     current = components(store)
+    lock = json.loads(files(PACKAGE).joinpath("freeze-v1.json").read_bytes())
+    manifest = epoch_document(LINEAGE, 1, None, current)
+    if lock != {"schema": "binding.freeze/1", "epoch_sha256": canonical.digest(manifest), "manifest": manifest}:
+        raise GuardViolation("scientific sources do not match the released v1 epoch; require a new epoch and bridge")
     if store.ledger.subject(EPOCH) is None:
         store.plane.open_epoch(LINEAGE, current, authorized_by="binding-v1-freeze", idempotency_key="binding-v1:register")
     epoch = store.plane.epoch(EPOCH)
