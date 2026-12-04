@@ -7,6 +7,7 @@ import sqlite3
 import pytest
 
 from cognitive_core.errors import IdempotencyConflict, LedgerError, LedgerIntegrityError
+from cognitive_core.graph_schema import GraphSchema, RelationSpec, RoleSpec
 from cognitive_core.store import ExperimentStore, backup_store
 from world import advance_to_running, build_world, propose
 
@@ -118,6 +119,27 @@ def test_backup_copies_unreferenced_artifacts_too_and_none_of_the_staging_area(p
     with ExperimentStore.open(tmp_path / "restored") as restored:
         assert restored.artifacts.exists(stray)
         assert list(restored.artifacts.staging_files()) == []
+
+
+def test_a_store_with_an_extended_relation_schema_backs_up_and_restores_when_given_that_schema(tmp_path):
+    promote = RelationSpec(
+        "Promote",
+        (RoleSpec("candidate", "in", ("Package",)), RoleSpec("incumbent", "in", ("Package",), min=0), RoleSpec("result", "out", ("Package",))),
+    )
+    extended = GraphSchema.default().with_relation(promote)
+    with ExperimentStore.init(tmp_path / "source", schema=extended) as store:
+        for name in ("a", "b"):
+            store.graph.declare_entity(f"pkg/{name}", "Package", idempotency_key=name)
+        store.graph.assert_relation("promote/1", "Promote", [("in", "candidate", "pkg/a"), ("out", "result", "pkg/b")], idempotency_key="p")
+        head = store.ledger.head()
+    with pytest.raises(LedgerIntegrityError, match="Promote"):  # the default schema cannot replay it, and says why
+        backup_store(tmp_path / "source", tmp_path / "wrong")
+    assert not (tmp_path / "wrong").exists()
+    report = backup_store(tmp_path / "source", tmp_path / "restored", schema=extended)
+    assert report["verified"] is True and report["head"]["event_hash"] == head.event_hash
+    with ExperimentStore.open(tmp_path / "restored", schema=extended) as restored:
+        assert restored.verify().ok
+        assert [r["relation_id"] for r in restored.graph.snapshot().relations if r["relation_kind"] == "Promote"] == ["promote/1"]
 
 
 def test_a_missing_source_is_a_domain_error_not_a_traceback(tmp_path):

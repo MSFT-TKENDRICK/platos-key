@@ -211,6 +211,32 @@ def test_usage_errors_exit_2_and_never_touch_the_store(fresh):
     assert fresh.ok("ledger", "head")["seq"] == 0
 
 
+def test_usage_errors_are_typed_json_on_stderr_like_every_other_failure(fresh):
+    code, document, proc = fresh.run("entity", "declare", "x/1", "Kind")
+    assert code == 2 and proc.stdout == ""
+    assert document["ok"] is False and document["error"]["type"] == "UsageError"
+    assert "--idempotency-key" in document["error"]["message"] and document["error"]["usage"].startswith("usage:")
+    assert fresh.run("no-such-command")[1]["error"]["type"] == "UsageError"
+    code, document, _ = fresh.run("ledger", "log", "--limit", "-1")
+    assert code == 2 and document["error"]["type"] == "UsageError" and "--limit" in document["error"]["message"]
+    assert fresh.ok("ledger", "log", "--limit", "0") == []  # zero is a legitimate limit
+    code, _, proc = fresh.run("--help", store=False)
+    assert code == 0 and "containment none" in proc.stdout  # asking for help is not an error
+
+
+@pytest.mark.parametrize("allocation", ["null", "[]", "3", '"text"'], ids=["null", "array", "number", "string"])
+def test_an_allocation_that_is_not_an_object_is_a_domain_error_and_changes_nothing(fresh, allocation):
+    _, opened = open_epoch(fresh)
+    spec = fresh.put({"candidate": 1}, "demo.candidate/1")
+    proposed = fresh.ok("run", "propose", "--spec", json.dumps(spec), "--epoch", opened["subject"]["subject_id"], "-k", "p1")
+    head = fresh.ok("ledger", "head")
+    code, document, proc = fresh.run(
+        "run", "allocate", proposed["run_id"], "--expected-version", 1, "--allocation", allocation, "-k", "bad-allocation"
+    )
+    assert code == 3 and "Traceback" not in proc.stderr and document["error"]["type"] == "InvalidPayload"
+    assert fresh.ok("ledger", "head") == head and fresh.ok("run", "show", proposed["run_id"])["state"] == "proposed"
+
+
 def test_domain_errors_exit_3_with_a_typed_json_error_on_stderr(fresh):
     components, opened = open_epoch(fresh)
     epoch_id = opened["subject"]["subject_id"]
