@@ -1,7 +1,7 @@
 import pytest
 
 from cognitive_core.binding.protocol import (
-    access_dataset, evaluate_control, evaluate_predictions, evaluate_runner, register_epoch,
+    access_dataset, evaluate_control, evaluate_predictions, evaluate_runner, recover_interrupted, register_epoch,
 )
 from cognitive_core.binding.epoch import succeed_with_bridge
 from cognitive_core.binding.scoring import Unavailable
@@ -88,6 +88,8 @@ def test_trusted_runner_gets_verified_bytes_and_framed_events_not_oracle_labels(
     doc = receipt(store, ref)
     assert seen == [256] * 3 and not doc["pass"]
     assert doc["counts"] == {"infrastructure_error": 768}
+    attempt, = store.plane.attempts(doc["run_id"])
+    assert attempt.outcome == "censored" and attempt.failure["code"] == "infrastructure-unavailable"
     assert doc["scored"] == 0 and doc["total"] == 768 and doc["correct"] == 0
     assert all(c["score"] is None for c in doc["cases"])
     assert evaluate_runner(store, pkg, adapter, offline, partition="confirmation", key="nomination") == ref
@@ -119,3 +121,36 @@ def test_scientific_amendment_needs_explicit_bridge_and_cannot_relabel_old_recei
     assert receipt(store, ref)["bindings"]["epoch"] == old.artifact.to_dict()
     with pytest.raises(GuardViolation, match="epoch"):
         evaluate_control(store, "transposed", key="new")
+
+
+def test_shared_development_key_cannot_strand_confirmation_without_a_run(store):
+    pkg = store.artifacts.put_json({"package": True})
+    evaluate_control(store, "oracle-cheat", key="shared")
+    ref = evaluate_runner(store, pkg, pkg, lambda *_: [], partition="confirmation", key="shared")
+    assert receipt(store, ref)["counts"] == {"missing": 768}
+    assert len(store.plane.runs()) == 2
+
+
+def test_prediction_file_cannot_consume_the_saved_execution_confirmation_slot(store):
+    pkg = store.artifacts.put_json({"fixture": True})
+    with pytest.raises(GuardViolation, match="development"):
+        evaluate_predictions(store, pkg, pkg, partition="confirmation", key="cheat")
+    assert not store.plane.runs()
+    assert not any(e.payload.get("entity_kind") == "ConfirmationExposure" for e in store.ledger.events())
+
+
+def test_old_running_attempt_can_be_censored_after_its_epoch_is_superseded(store):
+    def interrupt(*_):
+        raise KeyboardInterrupt
+
+    pkg = store.artifacts.put_json({"fixture": True})
+    with pytest.raises(KeyboardInterrupt):
+        evaluate_runner(store, pkg, pkg, interrupt, partition="confirmation", key="one")
+    old = register_epoch(store)
+    store.plane.succeed_epoch(old.epoch_id, {**old.components, "spec": pkg}, expected_version=1,
+                              authorized_by="operator", reason="fixture successor", idempotency_key="retire")
+    run, = store.plane.runs()
+    ref = recover_interrupted(store, run.run_id, reason="worker stopped")
+    attempt, = store.plane.attempts(run.run_id)
+    assert attempt.failure == {"code": "interrupted", "message": "worker stopped"}
+    assert receipt(store, ref)["counts"] == {"censored": 768}
