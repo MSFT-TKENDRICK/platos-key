@@ -8,7 +8,7 @@ from ..artifacts import ArtifactRef
 from ..errors import ArtifactError, CanonicalError, GuardViolation, InvalidPayload
 from . import controls
 from .datasets import PLAN, dataset
-from .epoch import DATA_SCHEMA, EPOCH, environment, register_epoch
+from .epoch import DATA_SCHEMA, EPOCH, components, environment, register_epoch
 from .events import Event
 from .scoring import Unavailable, score
 
@@ -111,8 +111,16 @@ def _finish(store, run_id, spec, report, cost):
     report.update({"schema": RECEIPT, "run_id": run_id, "attempt": attempt.attempt_id,
                    "bindings": spec["bindings"], "partition": spec["partition"], "mode": spec["mode"], "cost": cost})
     ref = store.artifacts.put_json(report, schema=RECEIPT)
-    outcome = "completed" if report["pass"] else ("censored" if "censored" in report["counts"] else "failed")
-    failure = None if report["pass"] else {"code": "binding-gate", "message": str(report["counts"])}
+    statuses = set(report["counts"])
+    if report["pass"]:
+        outcome, failure = "completed", None
+    elif statuses == {"censored"}:
+        outcome, failure = "censored", {"code": "interrupted", "message": report["diagnostics"][0]["message"][:1000]}
+    elif statuses == {"infrastructure_error"}:
+        outcome, failure = "censored", {"code": "infrastructure-unavailable", "message": str(report["counts"])}
+    else:
+        outcome, failure = "failed", {"code": "incomplete-observations" if report["scored"] < report["total"]
+                                      else "binding-gate", "message": str(report["counts"])}
     store.plane.finish_attempt(run_id, expected_version=3, attempt_number=1, outcome=outcome, result=ref, cost=cost,
                                failure=failure, idempotency_key=run_id + ":result")
     return _finalize(store, run_id)
@@ -123,16 +131,27 @@ def recover_interrupted(store, run_id: str, *, reason: str) -> ArtifactRef:
     if type(reason) is not str or not reason.strip():
         raise InvalidPayload("interruption recovery requires a nonempty reason")
     run = store.plane.run(run_id)
-    if run.spec.schema != RUN or run.epoch_id != EPOCH or run.attempts != 1:
-        raise GuardViolation("not a started binding-v1 evaluation")
-    if run.state != "running":
+    if run.spec.schema != RUN or run.epoch_id != EPOCH or run.attempts > 1:
+        raise GuardViolation("not a binding-v1 evaluation")
+    if run.state not in ("running", "allocated", "proposed"):
         return _finalize(store, run_id)
-    register_epoch(store)
+    if components(store) != store.plane.epoch(EPOCH).components:
+        raise GuardViolation("recovery requires the evaluator implementation frozen for this run")
     spec = store.artifacts.read_json(run.spec, schema=RUN)
     ds = store.artifacts.read_json(ArtifactRef.from_dict(spec["bindings"]["dataset"]), schema=DATA_SCHEMA)
     result = score(ds["episodes"], ds["capacity"], lambda *_: Unavailable("censored", reason))
-    result["unobserved_cost"] = ["measurement_wall_ns", "provider_episode_calls"]
-    return _finish(store, run_id, spec, result, {"planned_events": result["total"]})
+    cost = {"planned_events": result["total"]}
+    if run.state == "running":
+        result["unobserved_cost"] = ["measurement_wall_ns", "provider_episode_calls"]
+    else:
+        # A proposal can survive a crash before allocation/start. This attempt records *only*
+        # administrative closure; it neither claims nor charges any package execution.
+        if run.state == "proposed":
+            store.plane.allocate_run(run_id, expected_version=1, allocation={"slot": "local"}, idempotency_key=run_id + ":alloc")
+        store.plane.start_attempt(run_id, expected_version=2, idempotency_key=run_id + ":start")
+        result["accounting_only"] = True
+        cost["provider_episode_calls"] = 0
+    return _finish(store, run_id, spec, result, cost)
 
 
 def _evaluate(store, package, source, *, partition, key, mode, runner=None, control=None):
@@ -151,9 +170,10 @@ def _evaluate(store, package, source, *, partition, key, mode, runner=None, cont
     _entity(store, "Environment", refs["environment"])
     spec = {"bindings": bindings, "mode": mode, "partition": partition, "occurrence": key}
     spec_ref = store.artifacts.put_json(spec, schema=RUN)
-    if partition == "confirmation":
-        _slot(store, "confirmation-evaluation", "ConfirmationEvaluation", spec_ref, {"budget": 1})
-    run_id = store.plane.propose_run(spec_ref, EPOCH, idempotency_key="binding:run:" + canonical.digest(key)).run_id
+    # The budget reservation IS the durable run proposal. No crash window between the two.
+    proposal = ("binding:v1:confirmation:one-look" if partition == "confirmation"
+                else "binding:v1:development:" + canonical.digest(key))
+    run_id = store.plane.propose_run(spec_ref, EPOCH, idempotency_key=proposal).run_id
     store.plane.allocate_run(run_id, expected_version=1, allocation={"slot": "local"}, idempotency_key=run_id + ":alloc")
     started = store.plane.start_attempt(run_id, expected_version=2, idempotency_key=run_id + ":start")
     if started.replayed:
@@ -198,6 +218,8 @@ def evaluate_runner(store, package: ArtifactRef, adapter: ArtifactRef, runner: R
 
 def evaluate_predictions(store, package: ArtifactRef, predictions: ArtifactRef, *, partition: str, key: str) -> ArtifactRef:
     """A prediction-file check, never evidence that the identified package produced those predictions."""
+    if partition != "development":
+        raise GuardViolation("prediction artifacts are development-only; confirmation requires a trusted execution adapter")
     return _evaluate(store, package, predictions, partition=partition, key=key, mode="prediction-artifact")
 
 
