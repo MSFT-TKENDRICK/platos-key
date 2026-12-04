@@ -95,8 +95,9 @@ def _evaluate_guard(view: StateView, bound: Mapping[str, tuple[EntityRecord, ...
     subject = view.subject(epoch.entity_id)
     if subject is None or subject.subject_kind != "epoch":
         raise GuardViolation(f"Evaluate: {epoch.entity_id!r} is not an epoch known to the ledger")
-    expected = subject.data["components"]["evaluator"]["digest"]
-    actual = evaluator.data["artifact"]["digest"]
+    expected = subject.data["components"]["evaluator"]
+    actual = evaluator.data["artifact"]
+    # The whole reference, not just the byte digest: media type and schema are part of an artifact's identity.
     if actual != expected:
         raise GuardViolation(
             f"Evaluate: evaluator artifact {actual} is not the evaluator component {expected} frozen by {epoch.entity_id}"

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, fields
-from typing import Any
+from typing import Any, Callable
 
 from .artifacts import ArtifactError, ArtifactRef
 from .errors import SchemaViolation
@@ -237,3 +237,11 @@ class AtlasHypothesis:
 
     def input_refs(self) -> tuple[ArtifactRef, ...]:
         return tuple(ref for edge in self.edges for ref in edge.input_refs())
+
+
+# Schema-tagged documents that name further artifacts. Store verification walks these so evidence a hypothesis rests
+# on is covered by verify and backup, not only the document that mentions it.
+NESTED_REFS: dict[str, Callable[[Any], tuple[ArtifactRef, ...]]] = {
+    CHART_FIT_SCHEMA: lambda document: ChartFit.from_dict(document).input_refs(),
+    ATLAS_SCHEMA: lambda document: AtlasHypothesis.from_dict(document).input_refs(),
+}

@@ -23,15 +23,16 @@ from collections import deque
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterable, Iterator
+from typing import Any, Callable, Iterable, Iterator, Mapping
 
 from . import canonical
+from .artifacts import ArtifactRef
 from .errors import InvalidQuery, LedgerError, ProjectionDivergence
 from .graph_schema import GraphSchema
 from .ledger import Event, Ledger, Problem
 from .lifecycle import final_run_state
 
-PROJECTOR_VERSION = "graph-projector/1"
+PROJECTOR_VERSION = "graph-projector/2"
 VIEWS = ("believed", "corrected")
 PROVENANCE_DIRECTIONS = ("up", "down")
 # Membership edges describe structure (an attempt belongs to a run), not derivation; provenance skips them.
@@ -238,10 +239,21 @@ def _fold_epoch_succeeded(conn: sqlite3.Connection, event: Event) -> None:
     )
 
 
+def artifact_entity_id(ref: ArtifactRef | Mapping[str, Any]) -> str:
+    """The projected Artifact entity for one full artifact reference.
+
+    Identity is the whole reference (digest, length, media type, schema), so two specs with the same bytes but a
+    different declared schema are different entities. The byte digest stays a prefix, so ``artifact/<digest>/`` finds
+    every reference to the same bytes.
+    """
+    document = ref.to_dict() if isinstance(ref, ArtifactRef) else dict(ref)
+    return f"artifact/{document['digest']}/{canonical.digest(document)}"
+
+
 def _fold_run_proposed(conn: sqlite3.Connection, event: Event) -> None:
     p = event.payload
-    run_entity, spec_entity = f"run/{p['run_id']}", f"artifact/{p['spec']['digest']}"
-    # Runs that share a spec digest share this one Artifact entity; each run still has its own Instantiate relation.
+    run_entity, spec_entity = f"run/{p['run_id']}", artifact_entity_id(p["spec"])
+    # Runs that share a full spec reference share this one Artifact entity; each run still has its own Instantiate relation.
     _put_entity(conn, event, spec_entity, "Artifact", p["spec"], {}, ignore=True)
     _put_entity(
         conn, event, run_entity, "Run", None,

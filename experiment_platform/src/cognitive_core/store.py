@@ -22,7 +22,8 @@ from typing import Any, Callable
 
 from . import canonical
 from .artifacts import ArtifactError, ArtifactNotFound, ArtifactRef, ArtifactStore
-from .errors import CanonicalError, LedgerError, LedgerIntegrityError
+from .atlas import NESTED_REFS
+from .errors import CanonicalError, LedgerError, LedgerIntegrityError, SchemaViolation
 from .graph import GraphPlane
 from .graph_schema import GraphSchema
 from .kinds import KindRegistry
@@ -171,29 +172,55 @@ class ExperimentStore:
         """Ledger tamper evidence plus every artifact any event refers to, and epoch documents against the ledger."""
         ledger_report = self.ledger.verify(expected_head)
         problems: list[Problem] = []
-        checked: set[tuple[str, int]] = set()
+        checked: dict[tuple[str, int], bool] = {}
+        walked: set[tuple[str, str]] = set()
         try:
             for event in self.ledger.events():
                 kind = self.registry.get(event.kind, event.schema_version)
                 if kind.refs is None:
                     continue
                 for ref in kind.refs(event.payload):
-                    if (ref.digest, ref.length) in checked:
-                        continue
-                    checked.add((ref.digest, ref.length))
-                    self._check_ref(ref, event.seq, problems)
+                    self._audit_ref(ref, event.seq, checked, walked, problems)
             self._check_epochs(problems)
         except (LedgerError, ArtifactError) as exc:
             problems.append(Problem("artifact_audit", f"artifact audit could not complete: {exc}"))
         return StoreReport(ledger_report, tuple(problems), len(checked))
 
-    def _check_ref(self, ref: ArtifactRef, seq: int, problems: list[Problem]) -> None:
+    def _audit_ref(
+        self, ref: ArtifactRef, seq: int, checked: dict[tuple[str, int], bool], walked: set[tuple[str, str]],
+        problems: list[Problem],
+    ) -> None:
+        """Check one referenced artifact, then the artifacts named inside it when it is a known hypothesis document."""
+        pending = [ref]
+        while pending:
+            current = pending.pop()
+            key = (current.digest, current.length)
+            if key not in checked:
+                checked[key] = self._check_ref(current, seq, problems)
+            nested = NESTED_REFS.get(current.schema) if current.schema is not None else None
+            if nested is None or not checked[key] or (current.digest, current.schema) in walked:
+                continue
+            walked.add((current.digest, current.schema))
+            try:
+                pending.extend(nested(self.artifacts.read_json(current, schema=current.schema)))
+            except (ArtifactError, SchemaViolation, CanonicalError) as exc:
+                problems.append(
+                    Problem(
+                        "artifact_document",
+                        f"artifact {current.digest} is tagged {current.schema} but is not a valid document: {exc}", seq,
+                    )
+                )
+
+    def _check_ref(self, ref: ArtifactRef, seq: int, problems: list[Problem]) -> bool:
         try:
             self.artifacts.verify(ref)
         except ArtifactNotFound:
             problems.append(Problem("artifact", f"artifact {ref.digest} not found (referenced by seq {seq})", seq))
         except ArtifactError as exc:
             problems.append(Problem("artifact", f"artifact {ref.digest}: {exc}", seq))
+        else:
+            return True
+        return False
 
     def _check_epochs(self, problems: list[Problem]) -> None:
         for epoch in self.plane.epochs():

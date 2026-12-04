@@ -8,6 +8,7 @@ import sqlite3
 import pytest
 
 from cognitive_core.errors import InvalidQuery, ProjectionDivergence
+from cognitive_core.projection import artifact_entity_id
 from cognitive_core.store import ExperimentStore
 from world import advance_to_running, build_world, open_epoch, propose, spec_ref
 
@@ -262,7 +263,7 @@ def test_lifecycle_events_project_runs_attempts_costs_and_independent_duplicate_
         plane.cancel_run(second, expected_version=1, reason="superseded by a later iteration", idempotency_key="b-cancel")
 
         entities = {e["entity_id"]: e for e in g.snapshot().entities}
-        spec_entity = f"artifact/{spec.digest}"
+        spec_entity = artifact_entity_id(spec)
         assert entities[spec_entity]["entity_kind"] == "Artifact"
         assert entities[f"run/{first}"]["attributes"]["campaign_id"] == "c" and entities[f"run/{second}"]["attributes"]["iteration"] == 1
         assert entities[f"attempt/{first}/2"]["attributes"] == {"run_id": first, "epoch_id": epoch_id, "number": 2}
