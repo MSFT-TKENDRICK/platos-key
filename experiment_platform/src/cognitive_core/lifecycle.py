@@ -371,6 +371,8 @@ def _attempt_started_decide(view: StateView, payload: Any, meta: EventMeta) -> l
     return [
         PutSubject(run.subject_id, "run", "running", _with(run.data, attempts=number, live_attempt=attempt_id), run.version),
         PutSubject(attempt_id, "attempt", "running", attempt, expected_version=0),
+        # Registered so graph relations (Evaluate.attempt) can bind it and be checked against its epoch.
+        PutEntity(attempt_id, "Attempt", {"run_id": payload["run_id"], "epoch_id": run.data["epoch_id"], "number": number}),
     ]
 
 
@@ -419,6 +421,11 @@ def _attempt_finished_decide(view: StateView, payload: Any, meta: EventMeta) -> 
     ]
 
 
+def final_run_state(outcome: str) -> str:
+    """The terminal run state implied by the last attempt's outcome; timeouts and kills are failures."""
+    return outcome if outcome in ("completed", "censored") else "failed"
+
+
 def _run_finished_validate(payload: Any) -> None:
     _exact(payload, ("run_id", "expected_version"), "RunFinished")
     _identifier(payload["run_id"], "run_id")
@@ -428,7 +435,7 @@ def _run_finished_validate(payload: Any) -> None:
 def _run_finished_decide(view: StateView, payload: Any, meta: EventMeta) -> list[Any]:
     run = _require_run(view, payload, ("attempt_finished",))
     outcome = run.data["last_outcome"]
-    state = outcome if outcome in ("completed", "censored") else "failed"
+    state = final_run_state(outcome)
     data = _with(run.data, final_outcome=outcome, finish_event_id=meta.event_id)
     return [PutSubject(run.subject_id, "run", state, data, run.version)]
 

@@ -225,6 +225,18 @@ class EventKind:
     decide: Callable[[StateView, Any, EventMeta], Sequence[Op]]
     # Artifacts the payload refers to; store-level verification checks each one on disk.
     refs: Callable[[Any], Iterable[Any]] | None = None
+    # When set, every event this kind supersedes must be of one of these kinds. Enforced on append and replay.
+    supersedes_kinds: tuple[str, ...] | None = None
+
+    def check_supersedes(self, target_kinds: Iterable[tuple[str, str]]) -> None:
+        if self.supersedes_kinds is None:
+            return
+        for target, target_kind in target_kinds:
+            if target_kind not in self.supersedes_kinds:
+                raise GuardViolation(
+                    f"{self.name} cannot retract event {target} of kind {target_kind!r}; "
+                    f"it may only retract {sorted(self.supersedes_kinds)}"
+                )
 
     def __post_init__(self) -> None:
         if type(self.name) is not str or not _KIND_RE.match(self.name):

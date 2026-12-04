@@ -391,9 +391,16 @@ class Txn:
         if type(stream_id) is not str or not 0 < len(stream_id) <= 256:
             raise InvalidPayload("stream id must be a non-empty string of at most 256 characters")
 
-        for target in (*causes, *supers):
+        for target in causes:
             if conn.execute("SELECT 1 FROM events WHERE event_id = ?", (target,)).fetchone() is None:
                 raise GuardViolation(f"unknown event {target}")
+        target_kinds: list[tuple[str, str]] = []
+        for target in supers:
+            row = conn.execute("SELECT kind FROM events WHERE event_id = ?", (target,)).fetchone()
+            if row is None:
+                raise GuardViolation(f"unknown event {target}")
+            target_kinds.append((target, row[0]))
+        event_kind.check_supersedes(target_kinds)
 
         head_seq, head_hash = conn.execute("SELECT seq, event_hash FROM ledger_head").fetchone()
         seq = head_seq + 1
@@ -757,6 +764,7 @@ class Ledger:
         stream_counts: dict[str, int] = {}
         keys: set[str] = set()
         hash_by_seq: dict[int, str] = {}
+        kind_by_id: dict[str, str] = {}
 
         cursor = conn.execute(f"SELECT {_COLUMNS} FROM events ORDER BY seq")
         for row in cursor:
@@ -764,7 +772,8 @@ class Ledger:
             seq = row[0]
             try:
                 fold_ok = self._verify_event(
-                    row, add, view, fold_ok, previous_hash, expected_seq, id_to_seq, superseded, stream_counts, keys
+                    row, add, view, fold_ok, previous_hash, expected_seq, id_to_seq, superseded, stream_counts, keys,
+                    kind_by_id,
                 )
             except Exception as exc:  # noqa: BLE001
                 fold_ok = False
@@ -794,7 +803,7 @@ class Ledger:
     def _verify_event(
         self, row: Any, add: Callable[..., None], view: MemoryView, fold_ok: bool, previous_hash: str | None,
         expected_seq: int, id_to_seq: dict[str, int], superseded: dict[str, int], stream_counts: dict[str, int],
-        keys: set[str],
+        keys: set[str], kind_by_id: dict[str, str],
     ) -> bool:
         (seq, event_id, stream_id, stream_sequence, kind, schema_version, producer, recorded_at, effective_at,
          caused_text, supers_text, payload_blob, payload_digest, command_key, req_digest, prev_hash, event_hash) = row
@@ -809,6 +818,7 @@ class Ledger:
             add("event_id", "duplicate event id", seq)
         else:
             id_to_seq[event_id] = seq
+            kind_by_id[event_id] = kind
         if not isinstance(recorded_at, str) or not _TIME_RE.match(recorded_at):
             add("time", "recorded_at is not RFC 3339 UTC", seq)
 
@@ -865,6 +875,7 @@ class Ledger:
             return False
         try:
             event_kind.validate(payload)
+            event_kind.check_supersedes((target, kind_by_id.get(target, "")) for target in supers)
             if event_kind.stream(payload) != stream_id:
                 add("stream_mismatch", f"stream {stream_id!r} is not the stream this kind assigns", seq)
                 return False

@@ -4,6 +4,7 @@ Layout::
 
     <root>/store.json         canonical-JSON manifest (store id, trust profile, formats)
     <root>/ledger.sqlite3     append-only command ledger (WAL; local filesystems only)
+    <root>/graph.sqlite3      disposable, watermarked hypergraph projection (derived; safe to delete)
     <root>/artifacts/         content-addressed objects + staging
 
 Trust profile: ``single-trusted-local-process``, containment ``none``. Nothing here is a sandbox.
@@ -20,6 +21,8 @@ from typing import Any, Callable
 from . import canonical
 from .artifacts import ArtifactError, ArtifactNotFound, ArtifactRef, ArtifactStore
 from .errors import CanonicalError, LedgerError, LedgerIntegrityError
+from .graph import GraphPlane
+from .graph_schema import GraphSchema
 from .kinds import KindRegistry
 from .ledger import Head, Ledger, Problem, VerifyReport
 from .lifecycle import COMPONENTS, ControlPlane, EPOCH_SCHEMA, epoch_document
@@ -28,6 +31,7 @@ from .trust import TRUST_PROFILE
 
 MANIFEST_NAME = "store.json"
 LEDGER_NAME = "ledger.sqlite3"
+GRAPH_NAME = "graph.sqlite3"
 ARTIFACTS_NAME = "artifacts"
 MANIFEST_FORMAT = "cognitive-core-store"
 MANIFEST_VERSION = 1
@@ -71,13 +75,18 @@ def _write_manifest(path: Path, manifest: dict[str, Any]) -> None:
 
 
 class ExperimentStore:
-    def __init__(self, root: Path, manifest: dict[str, Any], ledger: Ledger, artifacts: ArtifactStore, registry: KindRegistry) -> None:
+    def __init__(
+        self, root: Path, manifest: dict[str, Any], ledger: Ledger, artifacts: ArtifactStore, registry: KindRegistry,
+        schema: GraphSchema,
+    ) -> None:
         self.root = root
         self.manifest = manifest
         self.ledger = ledger
         self.artifacts = artifacts
         self.registry = registry
+        self.schema = schema
         self.plane = ControlPlane(ledger, artifacts)
+        self.graph = GraphPlane(ledger, artifacts, schema, root / GRAPH_NAME)
 
     # -- construction --
 
@@ -87,6 +96,7 @@ class ExperimentStore:
         root: str | os.PathLike[str],
         *,
         store_id: str | None = None,
+        schema: GraphSchema | None = None,
         registry: KindRegistry | None = None,
         clock: Callable[[], str] | None = None,
         id_factory: Callable[[], str] | None = None,
@@ -95,7 +105,8 @@ class ExperimentStore:
         if root.exists() and (not root.is_dir() or any(root.iterdir())):
             raise LedgerError(f"{root} is not empty; refusing to initialise a store there")
         root.mkdir(parents=True, exist_ok=True)
-        registry = registry or standard_registry()
+        schema = schema or GraphSchema.default()
+        registry = registry or standard_registry(schema)
         ledger = Ledger.create(
             root / LEDGER_NAME, registry=registry, store_id=store_id or str(uuid.uuid4()), trust_profile=TRUST_PROFILE,
             clock=clock, id_factory=id_factory,
@@ -108,13 +119,14 @@ class ExperimentStore:
         }
         # Written last: a crash before this point leaves a directory ``open`` rejects as "no store".
         _write_manifest(root / MANIFEST_NAME, manifest)
-        return cls(root, manifest, ledger, ArtifactStore(root / ARTIFACTS_NAME), registry)
+        return cls(root, manifest, ledger, ArtifactStore(root / ARTIFACTS_NAME), registry, schema)
 
     @classmethod
     def open(
         cls,
         root: str | os.PathLike[str],
         *,
+        schema: GraphSchema | None = None,
         registry: KindRegistry | None = None,
         clock: Callable[[], str] | None = None,
         id_factory: Callable[[], str] | None = None,
@@ -129,7 +141,8 @@ class ExperimentStore:
             raise LedgerError(f"store manifest is not valid canonical JSON: {exc}") from exc
         if type(manifest) is not dict or manifest.get("format") != MANIFEST_FORMAT or manifest.get("format_version") != MANIFEST_VERSION:
             raise LedgerError(f"unsupported store manifest in {manifest_path}")
-        registry = registry or standard_registry()
+        schema = schema or GraphSchema.default()
+        registry = registry or standard_registry(schema)
         ledger = Ledger.open(root / manifest.get("ledger", LEDGER_NAME), registry=registry, clock=clock, id_factory=id_factory)
         try:
             meta = ledger.meta()
@@ -139,7 +152,7 @@ class ExperimentStore:
         except BaseException:
             ledger.close()
             raise
-        return cls(root, manifest, ledger, ArtifactStore(root / manifest.get("artifacts", ARTIFACTS_NAME)), registry)
+        return cls(root, manifest, ledger, ArtifactStore(root / manifest.get("artifacts", ARTIFACTS_NAME)), registry, schema)
 
     def close(self) -> None:
         self.ledger.close()

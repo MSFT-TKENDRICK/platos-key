@@ -69,5 +69,9 @@ class SchemaViolation(CognitiveCoreError):
     """A graph entity or relation violates its registered schema."""
 
 
+class InvalidQuery(CognitiveCoreError, ValueError):
+    """A graph query named an unknown view or direction, or an as-of point beyond the projection."""
+
+
 class ProjectionDivergence(CognitiveCoreError):
     """The persisted projection no longer corresponds to the ledger prefix."""
