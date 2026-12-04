@@ -1,8 +1,8 @@
 {
   "record": "cognitive-core L1 red/green and outer-loop decision record",
   "host": {
-    "verified_locally": "Windows 11 ARM64, Python 3.13, SQLite 3.50",
-    "not_verified_locally": "Linux, macOS, Python 3.11/3.12, any x86 host. Those come from CI only and are not claimed here.",
+    "verified_locally": "Windows 11 ARM64 with Python 3.13 (native) and with Python 3.11.15 (the uv-provided x86-64 build, run under Windows emulation); SQLite 3.50 on 3.13",
+    "not_verified_locally": "Linux, macOS, Python 3.12. Those come from CI only and are not claimed here.",
     "installer_note": "uv pip install failed on this host (TLS HandshakeFailure to files.pythonhosted.org); python -m venv plus pip was used."
   },
   "method": "Each slice starts with tests committed red (collection error or failures for the missing behavior), then a green commit. Guards that were already built in an earlier slice cannot start red, so their tests are shown non-vacuous by mutation instead.",
@@ -108,7 +108,26 @@
     "epoch_succession": 26,
     "backup": 9,
     "cli": 31,
-    "total": 331
+    "supported_python": 18,
+    "total": 349
+  },
+  "ci_feedback": {
+    "method": "The first CI run was read from its job logs, written to a file and stripped of terminal escapes before reading; the defect was then reproduced with a real Python 3.11 before any fix.",
+    "observed": {
+      "run": "47433573726",
+      "head": "adefc2d3a8b1add210a80ed76477d86445a6f99b",
+      "ubuntu-latest / python 3.13": "success",
+      "windows-latest / python 3.13": "success",
+      "ubuntu-latest / python 3.11": "failure: collection error, 283 items collected / 1 error",
+      "windows-latest / python 3.11": "failure: collection error, 283 items collected / 1 error"
+    },
+    "defect": "tests/test_canonical.py:138 had a backslash escape inside an f-string expression, which only Python 3.12+ (PEP 701) accepts. The declared minimum is >=3.11, and every earlier local run used 3.13, so it was invisible locally.",
+    "reproduction": "Python 3.11.15 on this host: SyntaxError: f-string expression part cannot include a backslash, at that line, and no other source, test or script file fails to compile. With that file excluded, the remaining 283 tests passed on 3.11.15, so there was no second 3.11-only defect hiding behind the collection error.",
+    "red": {"commit": "368bcfe", "outcome": "tests/test_supported_python.py fails on 3.13 and on 3.11.15 with exactly tests/test_canonical.py line 138; its 17 detector self-tests pass on both interpreters"},
+    "green": {"commit": "a9ac415", "outcome": "the alphabet is a module constant, the sequence of random draws is unchanged; 349 passed on 3.11.15 and on 3.13, and the installed-wheel check passed on 3.11.15"},
+    "decision": "requires-python stays >=3.11. The evidence points at a test-source defect, not at a need for newer Python, so the supported-version requirement was not changed. No test was weakened, skipped or removed.",
+    "new_guard": "test_supported_python scans src, tests and scripts for PEP 701 f-string forms (backslash, reused quote, line break or comment inside a replacement field) and PEP 695 generics or 'type' statements while requires-python is below 3.12. Its detector is checked against snippets that 3.11 rejects and accepts. It covers syntax only; standard-library API differences are covered by running the whole suite on 3.11 in CI and, now, locally.",
+    "note": "The 3.11 run here is an emulated x86-64 interpreter on an ARM64 host: it proves the 3.11 grammar and library behaviour, not Linux."
   },
   "review": {
     "method": "One bounded synchronous rubber-duck review of the finished layer, given the invariants and the test evidence. Findings 1-7 were confirmed by running a reproduction; 8 was confirmed by a probe during the fix phase; 9 was a read-only suspicion that was analysed instead of changed. Every fix has its tests committed red first.",
@@ -187,6 +206,6 @@
     "-k auto idempotency keys are not retry-safe unless the echoed key is kept.",
     "Backup verifies the copy; it does not authenticate the source.",
     "The CLI uses the default graph schema only.",
-    "Linux CI was pending when this record was written."
+    "Linux and Python 3.12 results come from CI only; see ci_feedback for the first run, which failed on 3.11 and is fixed here."
   ]
 }

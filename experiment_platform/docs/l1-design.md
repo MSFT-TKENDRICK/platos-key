@@ -3,8 +3,10 @@
 Layer 1 of the cognitive-core experiment platform. It holds only what later layers consume. It does not contain an
 evaluator, compiler, OpenFeature adapter, Git broker, trainer, PostgreSQL support or any external graph cluster.
 
-Local verification: Windows 11 ARM64, Python 3.13, SQLite 3.50. **Linux and other Python versions are verified by CI
-only**; nothing here infers cross-platform behaviour from a local pass.
+Local verification: Windows 11 ARM64 with Python 3.13 and with Python 3.11.15 (the declared minimum, an emulated x86-64
+build), SQLite 3.50. **Linux and Python 3.12 are verified by CI only**; nothing here infers cross-platform behaviour
+from a local pass. `requires-python` is `>=3.11`, and `tests/test_supported_python.py` fails any source file that
+needs newer syntax (the first CI run caught an f-string escape that only 3.12+ accepts).
 
 ## 1. Trust profile
 
