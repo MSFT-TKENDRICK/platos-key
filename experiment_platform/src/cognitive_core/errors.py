@@ -21,6 +21,10 @@ class ArtifactIntegrityError(ArtifactError):
     """Stored or staged bytes do not match the claimed digest or length."""
 
 
+class ArtifactPublishError(ArtifactError):
+    """Atomic publication of a staged object failed; nothing was published."""
+
+
 class LedgerError(CognitiveCoreError):
     """Base class for ledger and command failures."""
 
