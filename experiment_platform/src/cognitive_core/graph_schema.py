@@ -191,6 +191,13 @@ class GraphSchema:
             entity = view.entity(entity_id)
             if entity is None:
                 raise SchemaViolation(f"{kind}: entity {entity_id!r} bound to role {role_name!r} is not declared")
+            if entity.entity_kind in ("Relation", "Assertion"):
+                # They are ledger records the projection keeps in its own tables, not hypergraph entities; an
+                # incidence to one would dangle in every snapshot. Assertions may still be *about* a relation.
+                raise SchemaViolation(
+                    f"{kind}: {entity_id!r} is a {entity.entity_kind} record and cannot be bound as an incidence "
+                    f"(role {role_name!r}); incidences bind entities"
+                )
             if role.kinds is not None and entity.entity_kind not in role.kinds:
                 raise SchemaViolation(
                     f"{kind}: role {role_name!r} requires an entity of kind {list(role.kinds)}, "
