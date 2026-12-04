@@ -23,10 +23,10 @@ from importlib import metadata
 from pathlib import Path
 
 
-def run(command: list[str], *, expect: int = 0) -> dict:
+def run(command: list[str], *, expect: int = 0, stdin: str | None = None) -> dict:
     env = {k: v for k, v in os.environ.items() if k != "COGNITIVE_CORE_STORE"}
     env["PYTHONIOENCODING"] = "utf-8"
-    proc = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
+    proc = subprocess.run(command, input=stdin, capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
     if proc.returncode != expect:
         raise SystemExit(f"{command!r} exited {proc.returncode}, expected {expect}\nstdout: {proc.stdout}\nstderr: {proc.stderr}")
     return {"stdout": proc.stdout.strip(), "stderr": proc.stderr.strip()}
@@ -81,10 +81,38 @@ def main() -> int:
             control = json.loads(run([*store, "binding", "control", "transposed", "-k", "wheel"])["stdout"])["result"]
             if epoch["epoch_id"] != "epoch/binding-task-v1/1" or control["pass"] or control["total"] != 416:
                 raise SystemExit(f"{label}: installed binding contract or negative control failed: {control!r}")
+            pkg = json.loads(run([*store, "core", "compile", "-k", "build"])["stdout"])["result"]
+            ref_file = root / (label + ".json")
+            ref_file.write_text(json.dumps(pkg), encoding="utf-8")
+            model_arg = ["--package", "@" + str(ref_file)]
+            events = [{"operation": op, "source": x, "target": y}
+                      for op, x, y in (("add", 2, 3), ("add", 1, 2), ("query", 1, 3))]
+            for mode in ("scalar", "vector"):
+                stream = [*store, "core", "stream", *model_arg, "--engine", mode, "--events"]
+                rows = json.loads(run([*stream, json.dumps(events)])["stdout"])["result"]
+                reset = json.loads(run([*stream, json.dumps(events[-1:])])["stdout"])["result"]
+                if rows != [[1, 0, 0], [1, 0, 0], [1, 1, 1]] or reset != [[1, 1, 0]]:
+                    raise SystemExit(f"{label}: {mode} persisted model or episode reset failed")
+            measured = json.loads(run([*store, "core", "evaluate", "development", *model_arg, "-k", "dev"])["stdout"])["result"]
+            if not measured["pass"] or measured["correct"] != measured["total"] or measured["total"] != 416:
+                raise SystemExit(f"{label}: installed package did not pass the frozen evaluator")
+            if label == "console_script":
+                manifest = root / "manifest"
+                run([*store, "artifact", "get", "--ref", "@" + str(ref_file), "--output", str(manifest)])
+                doc = json.loads(manifest.read_bytes())
+                for field in ("weights", "ir"):
+                    run([*store, "artifact", "get", "--ref", json.dumps(doc[field]), "--output", str(root / field)])
+                standalone = [str(script.with_name("cognitive-core-stream" + script.suffix)),
+                              "--ir", str(root / "ir"), "--weights", str(root / "weights")]
+                for rows, expected in ((events, ["[1,0,0]", "[1,0,0]", "[1,1,1]"]), (events[-1:], ["[1,1,0]"])):
+                    lines = run(standalone, stdin="\n".join(map(json.dumps, rows)))["stdout"].splitlines()
+                    if lines != expected:
+                        raise SystemExit(f"installed standalone stream returned {lines!r}, expected {expected!r}")
             verified = json.loads(run([*store, "store", "verify"])["stdout"])
             if verified["ok"] is not True:
                 raise SystemExit(f"{label}: store verify failed: {verified!r}")
             checks[label] = {"store_id": created["store_id"], "verified": True, "replayed_retry": True,
+                             "numeric_package": pkg["digest"], "compiled_correct": measured["correct"],
                              "binding_epoch": epoch["artifact"]["digest"], "rejected_control": control["receipt"]["digest"]}
         run([str(script), "--store", str(root / "console_script"), "store", "backup", str(root / "backup")])
         restored = json.loads(run([sys.executable, "-m", "cognitive_core", "--store", str(root / "backup"), "store", "verify"])["stdout"])

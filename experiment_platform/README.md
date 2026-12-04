@@ -1,10 +1,11 @@
-# Cognitive-core experiment platform: layers 1 and 2
+# Cognitive-core experiment platform: layers 1 through 3
 
-The durable control plane now hosts an independent, frozen evaluator for
-bounded directed relational memory. There is no compiler, trained core,
-OpenFeature adapter, Git broker or trainer in these layers.
+The durable control plane hosts an independent frozen evaluator and a compiler
+for bounded directed relational memory. The initial core is a known program
+lowered to hand-constructed ReLU weights, not a trained model.
 
-Status: layer 2 of a six-layer stack. See [the binding protocol](docs/l2-binding.md)
+Status: layer 3 of a six-layer stack. See [the compiler and saved runner](docs/l3-compiler.md)
+for the package interface, evidence, and limits. See [the binding protocol](docs/l2-binding.md)
 for the evaluator entry points, evidence limits and restart behavior; see `docs/l1-design.md` for the L1
 formats, invariants, public interfaces and intentional limitations, and
 `evidence/l1-tdd-record.json` for the red/green and outer-loop decision record.
@@ -33,7 +34,7 @@ python -m venv .venv
 ```
 
 On Linux or macOS use `.venv/bin/python` in place of `.\.venv\Scripts\python`.
-The core library uses only the Python standard library; `pytest` and
+The numeric runner uses NumPy; the control plane and evaluator use the standard library. `pytest` and
 `setuptools` are pinned in `pyproject.toml`.
 
 ## CLI quickstart

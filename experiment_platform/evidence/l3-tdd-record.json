@@ -1,0 +1,31 @@
+{
+  "scope": "Known-program numeric compiler, not a campaign or hill-climb.",
+  "base": "53d3f0e7ce59f9e7e977c69730942ebcd6fd1fe7",
+  "frozen_epoch": "b05fbb6e61c59933c9c517dda2d467c4ca106ede0b754c29c8a0aea6a94ff00f",
+  "scientific_sources_changed": false,
+  "red_green": [
+    {"red": "test_numeric_core collection: No module named cognitive_core.compiled", "green": "360d79a: 4 tests passed, including an unrelated latch"},
+    {"red": "Episode did not require a certificate for structurally valid raw images; the new certificate-bound API test failed", "green": "19b79f6: mandatory independent byte check before either engine; exhaustive, long and standalone checks passed"},
+    {"red": "test_numeric_package collection: No module named cognitive_core.compiled.package", "green": "actual build/reopen/evaluate, forged refs rejected and L2 release lock unchanged"},
+    {"red": "bounded rubber-duck finding reproduced: test_changed_program_cannot_inherit_known_program_origin DID NOT RAISE", "green": "a42ea1f: checked deterministic origin, explicit supplied-coreir regime"},
+    {"red": "archive regression compared one row with a one-row episode ([1,1,0] versus [[1,1,0]])", "green": "preserved the episode boundary; archived bytes recompile and both engines replay the trace and empty restart"}
+  ],
+  "outer_decisions": [
+    {"challenge": "A rehashed artifact or false summary could appear self-certified.", "decision": "No emitter/runner decoder in certificate checker. Validate every encoded row against CoreIR and derive the report from saved bytes. Check matching compile incidences before proposing measurement."},
+    {"challenge": "A correctly lowered IR can still implement the wrong task.", "decision": "Separate compiler proof from frozen independent Evaluate. Isolated compiled controls: transposed left lookup 39 wrong, disabled delete 10 wrong, unknown enables writes 7 wrong, wrong entity selection 14 wrong; each out of 416 development events."},
+    {"challenge": "A generic-looking host could solve the task or borrow a state.", "decision": "No state setter/initial-state argument. Actual JSON-lines runner with evaluator, IR builder and compiler imports blocked; same unchanged runner source and predict callback run a persisted unrelated latch. Exhaustive post-state uses only real event prefixes and restores."},
+    {"challenge": "Review: measurement wall time includes verification and the scalar shadow.", "decision": "Identify cost scope in measurement adapter and docs, do not report inference-only latency. Distinct environment is not an identical retry: preserve the fingerprint and read historic receipt refs rather than re-executing."},
+    {"challenge": "A lookup decoder could buy success with exponential storage.", "decision": "Sweep actual serialized images at every n=2..8, prove row/edge families and enforce quadratic limits on stored parameters and complete image; a saved complete n=3 state decoder fails."}
+  ],
+  "bounded_evidence": {
+    "golden_events": 32,
+    "exhaustive_state_event_classes_by_capacity": {"1": 72, "2": 1024, "3": 51200},
+    "exhaustive_includes": "all directed relations, add/remove/query plus one unknown, source and target in {-1,0,...,n}; checks both engines' post-state and output",
+    "capacity_8_sample": {"seeds": [31,37,41,43], "events_per_seed": 2048, "original": 8192, "renamed": 8192},
+    "captured_archive_sha256": "bfd1a38bdbe80988452c13101e93db55b0684edd198fb9ec0c0ad914c3982d8d",
+    "package_sha256": "f747b73b410578cc9b0304f923c670a29a7250d98a825649ae6df5d111f00cca",
+    "development_receipt_sha256": "ae9b547219da2a0553218a5f83050cdb29a2d7f7312f92f5789bb6c9b2d404c4",
+    "correct": 416, "planned": 416, "provider_episodes": 6, "confirmation_looks": 0
+  },
+  "not_established": ["statistical generalization", "learned cognition", "independent confirmation", "promotion", "integrated hill-climb or gain"]
+}

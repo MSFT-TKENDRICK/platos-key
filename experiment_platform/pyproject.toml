@@ -5,16 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cognitive-core"
 version = "0.1.0"
-description = "Cognitive-core experiment platform: durable experiment records and a frozen bounded binding evaluator."
+description = "Cognitive-core experiment platform: durable records, frozen binding evaluation and compiled numeric cores."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["numpy>=2.2,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.1.1"]
 
 [project.scripts]
 cognitive-core = "cognitive_core.cli:main"
+cognitive-core-stream = "cognitive_core.compiled.stream:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
