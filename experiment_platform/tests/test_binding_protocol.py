@@ -21,13 +21,13 @@ def receipt(store, result):
 def test_confirmation_access_is_a_persistent_single_nominee_slot(store, tmp_path):
     with pytest.raises(GuardViolation, match="nominee"):
         access_dataset(store, "confirmation")
-    pkg = store.artifacts.put(b"nominee")
+    pkg = store.artifacts.put(b"nominee", "application/octet-stream")
     ref = access_dataset(store, "confirmation", pkg)
     backup_store(store.root, tmp_path / "backup")
     with ExperimentStore.open(tmp_path / "backup") as restored:
         assert access_dataset(restored, "confirmation", pkg) == ref
         with pytest.raises(IdempotencyConflict):
-            access_dataset(restored, "confirmation", restored.artifacts.put(b"later"))
+            access_dataset(restored, "confirmation", restored.artifacts.put(b"later", "application/octet-stream"))
         exposes = [e for e in restored.ledger.events() if e.payload.get("entity_kind") == "ConfirmationExposure"]
         assert len(exposes) == 1
         assert exposes[0].payload["attributes"]["nominee"] == pkg.to_dict()
@@ -53,7 +53,7 @@ def test_test_controls_are_not_execution_evidence(store, name):
 @pytest.mark.parametrize("field", ["package", "epoch", "dataset", "malformed", "missing", "surplus"])
 def test_untrusted_submission_cannot_choose_binding_or_drop_predictions(store, field):
     epoch = register_epoch(store)
-    pkg = store.artifacts.put(b"fixture")
+    pkg = store.artifacts.put(b"fixture", "application/octet-stream")
     ds = access_dataset(store, "development")
     answers = [[[1, 0, 0]] * len(ep) for ep in store.artifacts.read_json(ds)["episodes"]]
     envelope = {"package": pkg.to_dict(), "epoch": epoch.artifact.to_dict(), "dataset": ds.to_dict(), "episodes": answers}
@@ -64,7 +64,7 @@ def test_untrusted_submission_cannot_choose_binding_or_drop_predictions(store, f
     elif field == "surplus":
         answers.append([])
     else:
-        envelope[field] = store.artifacts.put(b"counterfeit").to_dict()
+        envelope[field] = store.artifacts.put(b"counterfeit", "application/octet-stream").to_dict()
     pred = store.artifacts.put_json(envelope, schema="binding.predictions/1")
     doc = receipt(store, evaluate_predictions(store, pkg, pred, partition="development", key="test"))
     assert doc["mode"] == "prediction-artifact" and not doc["pass"] and doc["total"] == 416
@@ -81,7 +81,7 @@ def test_trusted_runner_gets_verified_bytes_and_framed_events_not_oracle_labels(
         seen.append(len(episode))
         raise OSError("worker offline")
 
-    pkg, adapter = (store.artifacts.put(b) for b in (b"actual package", b"test-only failed adapter"))
+    pkg, adapter = (store.artifacts.put(b, "application/octet-stream") for b in (b"actual package", b"test-only failed adapter"))
     ref = evaluate_runner(store, pkg, adapter, offline, partition="confirmation", key="nomination")
     doc = receipt(store, ref)
     assert seen == [256] * 3 and not doc["pass"]

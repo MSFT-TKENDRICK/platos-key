@@ -1,0 +1,67 @@
+"""Scientific components are immutable artifacts, not pointers into the candidate checkout."""
+
+import hashlib
+import platform
+import sqlite3
+from importlib.resources import files
+
+from .. import canonical
+from ..errors import GuardViolation
+from .datasets import PLAN, dataset
+from .scoring import RULE
+
+LINEAGE = "binding-task-v1"
+EPOCH = "epoch/binding-task-v1/1"
+DATA_SCHEMA = "binding.dataset/1"
+PACKAGE = "cognitive_core.binding"
+PLATFORM_SOURCES = (
+    "artifacts", "atlas", "canonical", "errors", "graph", "graph_schema", "kinds", "ledger", "lifecycle",
+    "payloads", "projection", "registry", "requirements", "store", "trust",
+)
+
+
+def sources(names, package=PACKAGE):
+    root = files(package)
+    return {name: root.joinpath(name + ".py").read_text(encoding="utf-8").replace("\r\n", "\n") for name in names}
+
+
+def environment(store):
+    return store.artifacts.put_json({
+        "implementation": platform.python_implementation(), "python": platform.python_version(),
+        "system": platform.system(), "machine": platform.machine(), "sqlite": sqlite3.sqlite_version,
+        "trust": store.ledger.meta()["trust_profile"],
+        "platform_source_lf_sha256": {k: hashlib.sha256(v.encode()).hexdigest() for k, v in
+                                      sources(PLATFORM_SOURCES, "cognitive_core").items()},
+    }, schema="binding.environment/1")
+
+
+def components(store):
+    a = store.artifacts
+    spec = a.put(files(PACKAGE).joinpath("contract-v1.json").read_bytes(), "application/json", "binding.contract/1")
+    oracle = a.put_json(sources(("events", "oracles", "audit", "datasets")), schema="binding.oracles/1")
+    generator = a.put_json({
+        "source": sources(("datasets", "events")), "plan": PLAN, "capacity": 8,
+        "dataset_ccj1_sha256": {p: canonical.digest(dataset(p)) for p in PLAN},
+        "confirmation_budget": "one nominee and one evaluation occurrence per store and epoch, including failures",
+        "withholding": "protocol only; the trusted local machine owner can inspect seeds/bytes",
+    }, schema="binding.generator/1")
+    decision = a.put_json({"rule": RULE, "source": sources(("scoring",))}, schema="binding.decision/1")
+    evaluator = a.put_json({
+        "source": sources(("__init__", "events", "oracles", "audit", "datasets", "scoring", "protocol", "epoch", "controls")),
+        "identity_and_bytes_source": sources(("canonical", "artifacts", "errors"), "cognitive_core"),
+        "dependencies": {"spec": spec.digest, "generator": generator.digest, "decision_rule": decision.digest,
+                         "oracle": oracle.digest},
+        "platform_boundary": "injected L1 ledger/graph/store, interpreter and SQLite identified per environment; "
+                             "candidate bytes and execution adapter are separately identified inputs, not scoring code",
+    }, schema="binding.evaluator/1")
+    return {"spec": spec, "oracle": oracle, "generator": generator, "decision_rule": decision, "evaluator": evaluator}
+
+
+def register_epoch(store):
+    current = components(store)
+    if store.ledger.subject(EPOCH) is None:
+        store.plane.open_epoch(LINEAGE, current, authorized_by="binding-v1-freeze", idempotency_key="binding-v1:register")
+    epoch = store.plane.epoch(EPOCH)
+    if epoch.state != "active" or current != epoch.components:
+        raise GuardViolation("binding evaluator differs from active frozen epoch; require a new epoch and bridge")
+    return epoch
