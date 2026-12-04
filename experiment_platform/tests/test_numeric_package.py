@@ -80,6 +80,15 @@ def test_identical_runner_bytes_scan_a_different_persisted_task(tmp_path):
 def test_well_lowered_wrong_program_fails_independent_measurement(tmp_path, fault):
     ir = binding_ir(8)
     state = field_width(ir["fields"])
+    first = state + ir["state_bits"]
+    if fault in ("ignores-delete", "invalid-writes"):
+        # A permanently false delete-enable or (add OR unknown) write-enable. Change only this behavior.
+        for stage in ir["stages"]:
+            for _, args in stage:
+                args[:] = [i + int(i >= first) for i in args]
+        for name in ("next", "outputs"):
+            ir[name] = [i + int(i >= first) for i in ir[name]]
+        ir["stages"].insert(0, [["ALL", [0, 1]]] if fault == "ignores-delete" else [["ANY", [0, 3]]])
     changed = 0
     for stage in ir["stages"]:
         for op, args in stage:
@@ -89,8 +98,8 @@ def test_well_lowered_wrong_program_fails_independent_measurement(tmp_path, faul
             if fault == "transposed" and 4 <= a < 12 and state <= b < state+64:
                 row, col = divmod(b-state, 8)
                 args[1] = state + col*8 + row
-            elif fault in ("ignores-delete", "invalid-writes") and a >= state+64 and b == int(fault == "ignores-delete"):
-                args[1] = 3  # silently delete or write on unknown operation
+            elif fault in ("ignores-delete", "invalid-writes") and a > first and b == int(fault == "ignores-delete"):
+                args[1] = first
             elif fault == "wrong-entity" and a == 4 and 13 <= b < 21:
                 args[0] += 1
             else:
