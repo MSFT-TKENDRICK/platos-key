@@ -145,7 +145,7 @@ def test_event_hash_format_matches_the_documented_record(ledger):
         "kind": "toy.counter.created",
         "schema_version": 1,
         "producer": first.producer,
-        "recorded_at": "2026-01-01T00:00:01.000000Z",
+        "recorded_at": "2026-01-01T00:00:02.000000Z",
         "effective_at": "2025-12-31T00:00:00.000000Z",
         "caused_by": [],
         "supersedes": [],
@@ -169,7 +169,7 @@ def test_chain_links_every_event_to_its_predecessor_and_times_are_server_assigne
         assert event.prev_hash == previous
         previous = event.event_hash
     assert ledger.head() == Head(5, previous)
-    assert [e.recorded_at for e in events] == [f"2026-01-01T00:00:0{i}.000000Z" for i in range(1, 6)]
+    assert [e.recorded_at for e in events] == [f"2026-01-01T00:00:0{i}.000000Z" for i in range(2, 7)]
     assert len({e.event_id for e in events}) == 5
 
 
@@ -184,7 +184,7 @@ def test_streams_have_stable_identity_and_contiguous_sequences(ledger):
 def test_effective_time_is_caller_supplied_and_distinct_from_receipt_time(ledger):
     event = ledger.append("toy.counter.created", {"id": "c1"}, effective_at="2020-05-05T05:05:05.000000Z").event
     assert event.effective_at == "2020-05-05T05:05:05.000000Z"
-    assert event.recorded_at == "2026-01-01T00:00:01.000000Z"
+    assert event.recorded_at == "2026-01-01T00:00:02.000000Z"  # call 1 stamped the genesis record
     with pytest.raises(InvalidPayload, match="effective_at"):
         ledger.append("toy.counter.created", {"id": "c2"}, effective_at="yesterday")
 
@@ -308,7 +308,7 @@ def test_replay_returns_the_original_even_after_state_moved_on(ledger):
     original = bump(ledger, "c1", 1, key="k1")
     close(ledger, "c1", 2)
     with pytest.raises(IllegalTransition):
-        bump(ledger, "c1", 2)  # a fresh command is judged against current state
+        bump(ledger, "c1", 3)  # a fresh command is judged against current state
     assert bump(ledger, "c1", 1, key="k1").event == original.event  # a replay is not
 
 
@@ -371,20 +371,30 @@ def raw(ledger):
     [
         ("UPDATE events SET kind='x' WHERE seq=1", "append-only"),
         ("DELETE FROM events WHERE seq=5", "append-only"),
-        ("INSERT INTO events SELECT seq+7,event_id||'x',stream_id,99,kind,schema_version,producer,recorded_at,effective_at,"
-         "caused_by,supersedes,payload,payload_digest,NULL,NULL,prev_hash,event_hash||'x' FROM events WHERE seq=5", "chain"),
+        ("INSERT INTO events SELECT seq+7,event_id||'x',stream_id,stream_sequence+1,kind,schema_version,producer,recorded_at,"
+         "effective_at,caused_by,supersedes,payload,payload_digest,NULL,NULL,prev_hash,event_hash||'x' FROM events WHERE seq=5", "chain"),
         ("UPDATE subject_state SET state='closed' WHERE subject_id='c2'", "version"),
         ("UPDATE subject_state SET version=version+1 WHERE subject_id='c2'", "version"),
         ("DELETE FROM subject_state WHERE subject_id='c2'", "append-only"),
         ("UPDATE ledger_head SET seq=99", "head"),
         ("DELETE FROM ledger_meta", "append-only"),
-        ("DELETE FROM supersession", "append-only"),
     ],
 )
 def test_triggers_block_direct_sql_edits(ledger, statement, message):
     populate(ledger)
     with pytest.raises(sqlite3.DatabaseError, match=message):
         raw(ledger).execute(statement)
+    assert ledger.verify().ok
+
+
+def test_supersession_rows_cannot_be_edited_or_forged(ledger):
+    first = create(ledger, "c1").event
+    bump(ledger, "c1", 1, supersedes=[first.event_id])
+    conn = raw(ledger)
+    for statement in ("DELETE FROM supersession", "UPDATE supersession SET by_seq=1",
+                      "INSERT INTO supersession VALUES('x', 1)"):
+        with pytest.raises(sqlite3.DatabaseError):
+            conn.execute(statement)
     assert ledger.verify().ok
 
 
@@ -551,6 +561,6 @@ def test_owner_rewrite_and_rehash_passes_verify_but_not_an_external_pin(ledger):
         conn.execute("UPDATE events SET producer=?, prev_hash=?, event_hash=? WHERE seq=?",
                      (record["producer"], record["prev_hash"], previous, record["seq"]))
     conn.execute("UPDATE ledger_head SET event_hash=?", (previous,))
-    drop_trigger_free = ledger.verify()
-    assert codes(drop_trigger_free) == {"schema"}  # only the missing triggers are noticed
+    report = ledger.verify()
+    assert codes(report) == {"schema"}  # only the missing triggers are noticed
     assert "pinned_head" in codes(ledger.verify(expected_head=pinned))

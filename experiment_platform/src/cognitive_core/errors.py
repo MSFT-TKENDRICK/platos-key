@@ -49,6 +49,14 @@ class GuardViolation(LedgerError):
     """A command-side invariant rejected the event."""
 
 
+class SubjectNotFound(LedgerError):
+    """A command referred to a subject that does not exist in authoritative state."""
+
+
+class UnsupportedTrustProfile(LedgerError):
+    """The requested trust profile is not one this implementation supports."""
+
+
 class UnknownKind(LedgerError):
     """The event kind is not registered."""
 
