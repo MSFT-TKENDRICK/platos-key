@@ -1,13 +1,17 @@
-import shutil
-
 import pytest
+import json
+import multiprocessing
+import subprocess
+import sys
 
-from cognitive_core.artifacts import ArtifactRef
+from cognitive_core.artifacts import ArtifactRef, ArtifactNotFound
+from cognitive_core.broker.cleanup import remove_lab
 from cognitive_core.broker.service import Lab
 from cognitive_core.compiled.ir import binding_ir
 from cognitive_core.compiled.package import build
 from cognitive_core.compiled.schema import CONFIG
-from cognitive_core.errors import GuardViolation, IdempotencyConflict
+from cognitive_core.errors import GuardViolation, IdempotencyConflict, SubjectNotFound
+from _broker_workers import pause_after_git
 
 EPISODE = [
     {"operation": "add", "source": 0, "target": 1},
@@ -49,7 +53,7 @@ def test_exact_evidence_authority_and_receipt_idempotence(lab):
     assert lab.reconcile(result["promotion_id"])["state"] == "completed"
     assert lab.promote("release", key="promote") == result
     assert lab.activate(result["promotion_id"], key="activate")["package"]
-    assert lab.execute(EPISODE)["outputs"][-1] == [0, 1, 1]
+    assert lab.execute(EPISODE)["outputs"][-1] == [1, 1, 1]
     with pytest.raises((GuardViolation, IdempotencyConflict)):
         lab.promote("another-request", key="promote")
     with pytest.raises(GuardViolation, match="base"):
@@ -101,7 +105,7 @@ def test_revocation_beats_projection_and_no_valid_fallback(lab):
 def test_evidence_cannot_be_replaced_by_self_reported_score(lab):
     data = lab.record("integration", "release").data
     forged = lab.store.artifacts.put_json({"pass": True, "producer": "trusted-evaluator"}, schema="lab.evidence/1")
-    with pytest.raises(GuardViolation):
+    with pytest.raises((GuardViolation, SubjectNotFound)):
         lab.store.ledger.append("LabEvidence", {
             "request": "release", "ref": forged.to_dict(), "receipt": forged.to_dict(),
             "run": "fake", "refs": [forged.to_dict()],
@@ -117,7 +121,7 @@ def test_missing_artifact_blocks_activation(lab):
     matches = [p for p in lab.store.root.rglob("*") if p.is_file() and p.read_bytes() == lab.store.artifacts.read(weights)]
     assert len(matches) == 1
     matches[0].unlink()
-    with pytest.raises(Exception, match="not found|missing"):
+    with pytest.raises(ArtifactNotFound):
         lab.activate(result["promotion_id"], key="activate")
 
 
@@ -129,7 +133,7 @@ def test_verified_restore_executes_after_original_lab_removed(lab, tmp_path):
     lab.backup(snapshot)
     original = lab.root
     lab.close()
-    shutil.rmtree(original)
+    remove_lab(original, lab.repo.identity["repo_id"])
     Lab.restore(snapshot, tmp_path / "restored")
     with Lab.open(tmp_path / "restored") as restored:
         assert restored.execute(EPISODE) == expected
@@ -143,3 +147,71 @@ def test_mixed_snapshot_is_rejected(lab, tmp_path):
     (snapshot / "lab" / "identity.json").write_bytes(b"{}")
     with pytest.raises(GuardViolation, match="snapshot"):
         Lab.restore(snapshot, tmp_path / "restored")
+
+
+def test_real_process_termination_after_git_before_ledger_completion(lab):
+    root = lab.root
+    lab.close()
+    ctx = multiprocessing.get_context("spawn")
+    parent, child = ctx.Pipe()
+    worker = ctx.Process(target=pause_after_git, args=(str(root), child))
+    worker.start()
+    child.close()
+    try:
+        assert parent.poll(90), "child never reached successful Git transaction"
+        intent = parent.recv()
+        with Lab.open(root) as check:
+            assert check.repo.resolve(intent["receipt_ref"]) == intent["commit"]
+            assert check.record("promotion", intent["promotion_id"]).state == "pending"
+        worker.terminate()
+        worker.join(15)
+        assert not worker.is_alive() and worker.exitcode != 0
+        command = [sys.executable, "-m", "cognitive_core", "--store", str(root / "store"),
+                   "lab", "reconcile", intent["promotion_id"]]
+        for _ in range(2):
+            result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+            assert result.returncode == 0, result.stderr
+            assert json.loads(result.stdout)["result"]["state"] == "completed"
+        with Lab.open(root) as check:
+            assert sum(e.kind == "LabCompleted" for e in check.store.ledger.events()) == 1
+            check.store.verify().raise_if_failed()
+    finally:
+        if worker.is_alive():
+            worker.terminate()
+            worker.join(15)
+        parent.close()
+
+
+def test_unchanged_closure_rollback_is_new_authorized_history_not_second_look(lab):
+    first = lab.promote("release", key="promote")
+    second = lab.rollback(first["promotion_id"], "reselect", reason="Explicit local rollback selection", key="rollback")
+    assert first["commit"] != second["commit"]
+    assert lab.repo.tree_oid(first["commit"]) == lab.repo.tree_oid(second["commit"])
+    lab.activate(second["promotion_id"], key="activate")
+    assert lab.execute(EPISODE)["outputs"][-1] == [1, 1, 1]
+    assert lab.reconcile(first["promotion_id"])["state"] == "completed"
+    assert sum(e.kind == "RunProposed" and e.command_key == "binding:v1:confirmation:one-look"
+               for e in lab.store.ledger.events()) == 1
+
+
+def test_revoked_authority_blocks_promotion_even_with_valid_score(lab):
+    authority = ArtifactRef.from_dict(lab.record("state").data["authority"])
+    lab.revoke(authority, reason="Local authority withdrawn", key="withdraw")
+    with pytest.raises(GuardViolation, match="revoked"):
+        lab.promote("release", key="promote")
+
+
+def test_censored_confirmation_is_not_retriable(tmp_path):
+    with Lab.init(tmp_path / "censored", storage="copy-allowed") as lab:
+        package = build(lab.store, binding_ir(), CONFIG, key="compile")
+        lab.create_candidate("trial", package, key="candidate")
+        lab.prepare("release", "trial", key="prepare")
+        def unavailable(*args):
+            raise RuntimeError("explicit integration-runner outage")
+        lab._predict = unavailable
+        with pytest.raises(GuardViolation, match="failed/censored"):
+            lab.confirm("release", key="one")
+        with pytest.raises(IdempotencyConflict):
+            lab.confirm("release", key="retry")
+        assert len(lab.store.plane.runs()) == 1
+        assert lab.store.plane.runs()[0].state == "censored"

@@ -5,6 +5,7 @@ from __future__ import annotations
 from . import graph, lifecycle, requirements
 from .graph_schema import GraphSchema
 from .kinds import KindRegistry
+from .broker import events as broker_events
 
 
 def standard_registry(schema: GraphSchema | None = None) -> KindRegistry:
@@ -14,4 +15,5 @@ def standard_registry(schema: GraphSchema | None = None) -> KindRegistry:
     lifecycle.register(registry)
     requirements.register(registry)
     graph.register(registry, schema or GraphSchema.default())
+    broker_events.register(registry)
     return registry

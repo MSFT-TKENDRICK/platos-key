@@ -51,12 +51,19 @@ def _run(directory: Path, args: tuple[str, ...], data: bytes | None = None) -> b
     config = {"core.hooksPath": str(hooks), "core.autocrlf": "false", "core.eol": "lf",
               "core.attributesFile": os.devnull, "commit.gpgSign": "false", "tag.gpgSign": "false",
               "core.fsmonitor": "false", "gc.auto": "0", "maintenance.auto": "false",
+              "core.longpaths": "true",
               "protocol.allow": "never", "protocol.file.allow": "always",
               "core.logAllRefUpdates": "true", "core.quotePath": "false"}
     command = ["git", "--no-pager"]
     for k, v in config.items():
         command.extend(("-c", f"{k}={v}"))
+    def git_path(value):
+        if os.name == "nt" and value.startswith("\\\\?\\"):
+            return "\\\\" + value[8:] if value.startswith("\\\\?\\UNC\\") else value[4:]
+        return value
+
     command.extend(("--git-dir", str(directory), *args))
+    command = [git_path(value) for value in command]
     proc = subprocess.run(command, input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
     if proc.returncode:
         raise GuardViolation(f"Git {args[0]} failed ({proc.returncode}): {proc.stderr.decode(errors='replace').strip()}")
