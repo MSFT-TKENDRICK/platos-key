@@ -1,0 +1,125 @@
+{
+  "record": "cognitive-core L1 red/green and outer-loop decision record",
+  "host": {
+    "verified_locally": "Windows 11 ARM64, Python 3.13, SQLite 3.50",
+    "not_verified_locally": "Linux, macOS, Python 3.11/3.12, any x86 host. Those come from CI only and are not claimed here.",
+    "installer_note": "uv pip install failed on this host (TLS HandshakeFailure to files.pythonhosted.org); python -m venv plus pip was used."
+  },
+  "method": "Each slice starts with tests committed red (collection error or failures for the missing behavior), then a green commit. Guards that were already built in an earlier slice cannot start red, so their tests are shown non-vacuous by mutation instead.",
+  "slices": [
+    {
+      "slice": "canonical serialization ccj-1",
+      "red": {"commit": "d85bd40", "outcome": "collection ImportError"},
+      "green": {"commit": "dc0bde2", "outcome": "48 passed"}
+    },
+    {
+      "slice": "content-addressed artifact store",
+      "red": {"commit": "6f954e8", "outcome": "ImportError"},
+      "green": {"commit": "be43310", "outcome": "21 passed"}
+    },
+    {
+      "slice": "SQLite ledger, hash chain, tamper evidence",
+      "red": {"commit": "275aee2", "outcome": "ModuleNotFoundError cognitive_core.kinds"},
+      "green": {"commit": "5b7e1d5", "outcome": "128 total passed", "first_run": "54 passed, 5 failed: 1 implementation bug (trigger label) and 4 wrong test assumptions, each corrected, none weakened"}
+    },
+    {
+      "slice": "run/attempt/epoch lifecycle, CAS, retries, campaign restart",
+      "red": {"commit": "c44da00", "outcome": "collection error ModuleNotFoundError cognitive_core.store; 35 tests uncollectable"},
+      "green": {"commit": "363bd61", "outcome": "158 passed", "first_run": "157 of 158"},
+      "outer_loop": [
+        {
+          "trigger": "invalidating a still-live run raised GuardViolation instead of IllegalTransition",
+          "failing_test": "invalidate-live-run",
+          "rationale": "decide() checked the shape of the supersession target before state legality, which masked the state error",
+          "decision": "implementation fix: check state, CAS and legality first, then the supersession target; the legality assertion is unchanged",
+          "weakened_a_test": false
+        }
+      ]
+    },
+    {
+      "slice": "two-process transition races (tests/test_race.py)",
+      "red": null,
+      "green": {"commit": "3dfeb82", "outcome": "4 passed"},
+      "non_vacuity_by_mutation": [
+        {"mutation": "Ledger.transact: BEGIN IMMEDIATE -> BEGIN", "result": "3 of 4 race tests fail (losers surface 'database is locked' instead of VersionConflict)"},
+        {"mutation": "both expected_version CAS checks disabled, lock kept", "result": "race tests fail (losers surface IllegalTransition instead of VersionConflict); the CAS contract is pinned by the test"}
+      ],
+      "coordination": "spawn context, Event and Barrier, no sleeps. Cases: holder takes the lock then a contender blocks and loses the CAS; four simultaneous processes give exactly one accepted transition; three same-key retries share one event; a writer killed mid-transaction leaves no trace and does not wedge the store."
+    },
+    {
+      "slice": "typed temporal hypergraph, projection, ChartFit/AtlasHypothesis",
+      "red": {"commit": "62261e8", "outcome": "3 collection errors; 162 prior tests unaffected"},
+      "green": {"commit": "a0fd1f8", "outcome": "49 new tests pass first run; 211 passed in total"},
+      "outer_loop": [
+        {
+          "trigger": "a retraction could in principle target any event",
+          "decision": "a Retraction may only supersede RelationAsserted or AssertionMade, enforced at append and on replay",
+          "weakened_a_test": false
+        }
+      ]
+    },
+    {
+      "slice": "requirement amendments and epoch succession",
+      "red": {"commit": "60e5e5b", "outcome": "57 failed, all AttributeError on the missing ControlPlane commands; 211 prior untouched"},
+      "green": {"commit": "99d1c30", "outcome": "268 passed"},
+      "non_vacuity_by_mutation": [
+        {"mutation": "additive guard disabled", "result": "test_amendments_are_additive_only fails"},
+        {"mutation": "scientific-scope guard disabled", "result": "both the define and amend scientific tests fail"}
+      ],
+      "refactor": "shared payloads.py validators; one component check for open_epoch and succeed_epoch"
+    },
+    {
+      "slice": "CLI and verified backup/restore",
+      "red": {"commit": "37a09ad", "outcome": "test_backup collection ImportError; test_cli 1 failed and 14 errors (no __main__)"},
+      "green": {"commit": "20042d2", "outcome": "291 passed (268 prior + 8 backup + 15 CLI)"},
+      "outer_loop": [
+        {
+          "trigger": "two red tests were wrong, not the code",
+          "failing_test": "campaign token total expected 320; tamper test read result.ledger for ledger verify",
+          "rationale": "100 + 120 + 120 = 340; the ledger key exists only for store verify",
+          "decision": "corrected the expected value and the command under test; no assertion was relaxed",
+          "weakened_a_test": false
+        },
+        {
+          "trigger": "exit-code mapping for sqlite errors",
+          "decision": "OperationalError (locked or unreadable) exits 3 because it is not proof of tampering; other DatabaseError exits 4"
+        }
+      ],
+      "non_vacuity_by_mutation": [
+        {"mutation": "artifact get skips verification", "result": "test_artifacts_round_trip fails (exit 0 != 4)"}
+      ]
+    },
+    {
+      "slice": "installed entrypoint check",
+      "green": {"commit": "34a7120"},
+      "evidence": "scripts/check_installed.py passes in a throwaway python -m venv with a non-editable pip install: import from site-packages, cognitive-core.exe, python -m cognitive_core, replayed retry, store verify, backup verify. The wheel contains no tests. An editable install fails the check unless --allow-editable is passed."
+    }
+  ],
+  "tests_by_area": {
+    "canonical": 48,
+    "artifacts": 21,
+    "ledger": 59,
+    "lifecycle": 30,
+    "race": 4,
+    "graph": 22,
+    "projection": 12,
+    "atlas": 15,
+    "requirements": 31,
+    "epoch_succession": 26,
+    "backup": 8,
+    "cli": 15,
+    "total": 291
+  },
+  "intentional_limitations": [
+    "An owner rewriting and re-hashing the whole log, or deleting a tail with the head row, is undetectable without an externally pinned head.",
+    "WAL assumes a local filesystem.",
+    "The relation schema is code, not data.",
+    "declare_atlas support checks are not replay-verified.",
+    "No atlas composition.",
+    "The scientific-scope guard is structural.",
+    "Requirements are ledger-only.",
+    "-k auto idempotency keys are not retry-safe unless the echoed key is kept.",
+    "Backup verifies the copy; it does not authenticate the source.",
+    "Linux CI was pending when this record was written."
+  ]
+}
