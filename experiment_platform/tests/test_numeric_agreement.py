@@ -113,21 +113,37 @@ def test_actual_footprint_scales_by_construction():
         assert report["max_abs_partial_sum_bound"] <= max(n+1, 4)
 
 
+def test_unsaturated_sum_is_not_certified_as_boolean_or():
+    ir = {"schema": "boolean-stream/1", "fields": [{"name": "a", "type": "int", "labels": [1]}],
+          "state_bits": 1, "stages": [[["ANY", [0, 0]]]], "outputs": [3], "next": [3]}
+    data = bytearray(compile_ir(ir, CONFIG))
+    start = 9 + struct.unpack_from("<I", data, 5)[0]
+    # Replace NONE(NONE(x,x)) by COPY(ReLU(x+x)): it returns 2 on a present token.
+    struct.pack_into("<3f", data, start + 12, 1, 1, 0)
+    struct.pack_into("<2f", data, start + 32, 1, 0)
+    with pytest.raises(InvalidPayload, match="coefficients"):
+        certify(ir, bytes(data))
+
+
 def test_standalone_runner_without_candidate_generator_compiler_or_task_solver(tmp_path):
     ir = binding_ir(8)
     (tmp_path / "weights").write_bytes(compile_ir(ir, CONFIG))
     (tmp_path / "ir").write_bytes(canonical.encode(ir))
     code = """
-import sys, json
-from pathlib import Path
+import sys
 class Block:
     def find_spec(self, name, *args):
         if name.startswith(('cognitive_core.binding', 'cognitive_core.compiled.ir', 'cognitive_core.compiled.compiler')):
             raise RuntimeError('forbidden runtime dependency: ' + name)
 sys.meta_path.insert(0, Block())
-from cognitive_core.compiled.runtime import Episode
-e = Episode(json.loads(Path('ir').read_bytes()), Path('weights').read_bytes())
-print([e.step(row) for row in [('add',2,3), ('add',1,2), ('query',1,3)]])
+from cognitive_core.compiled.stream import main
+raise SystemExit(main(['--ir','ir','--weights','weights']))
 """
-    out = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, check=True, capture_output=True, text=True)
-    assert out.stdout.strip() == "[(1, 0, 0), (1, 0, 0), (1, 1, 1)]"
+    events = ['{"operation":"add","source":2,"target":3}', '{"operation":"add","source":1,"target":2}',
+              '{"operation":"query","source":1,"target":3}']
+    cmd = [sys.executable, "-c", code]
+    for rows, expected in ((events, ["[1,0,0]", "[1,0,0]", "[1,1,1]"]), (events[-1:], ["[1,1,0]"])):
+        out = subprocess.run(cmd, input="\n".join(rows), cwd=tmp_path, check=True, capture_output=True, text=True)
+        assert out.stdout.splitlines() == expected
+    bad = subprocess.run(cmd, input='["add",0,1]', cwd=tmp_path, capture_output=True, text=True)
+    assert bad.returncode != 0 and not bad.stdout and "named record" in bad.stderr

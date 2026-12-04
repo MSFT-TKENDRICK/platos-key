@@ -15,6 +15,7 @@ dev = ["pytest==9.1.1"]
 
 [project.scripts]
 cognitive-core = "cognitive_core.cli:main"
+cognitive-core-stream = "cognitive_core.compiled.stream:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
