@@ -223,6 +223,8 @@ class EventKind:
     validate: Callable[[Any], None]
     stream: Callable[[Any], str]
     decide: Callable[[StateView, Any, EventMeta], Sequence[Op]]
+    # Artifacts the payload refers to; store-level verification checks each one on disk.
+    refs: Callable[[Any], Iterable[Any]] | None = None
 
     def __post_init__(self) -> None:
         if type(self.name) is not str or not _KIND_RE.match(self.name):

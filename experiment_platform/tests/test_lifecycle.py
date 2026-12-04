@@ -4,7 +4,6 @@ import sqlite3
 
 import pytest
 
-from cognitive_core import canonical
 from cognitive_core.artifacts import ArtifactRef
 from cognitive_core.errors import (
     ArtifactNotFound,
@@ -321,8 +320,17 @@ def test_invalidation_supersedes_the_finish_event_and_keeps_history(store):
     assert plane.attempts(run_id)[0].outcome == "completed"
     with pytest.raises(IllegalTransition):
         plane.invalidate_run(run_id, expected_version=6, reason="x", authority="y", idempotency_key="inv2")
+    other = propose(store, "epoch/lineage-a/1", key="second").run_id
+    advance_to_running(store, other, "o")
+    plane.finish_attempt(other, expected_version=3, attempt_number=1, outcome="completed", cost={}, idempotency_key="of")
+    plane.finish_run(other, expected_version=4, idempotency_key="ofin")
+    bare = {"run_id": other, "expected_version": 5, "reason": "r", "authority": "a"}
     with pytest.raises(GuardViolation, match="supersede"):
-        store.ledger.append("RunInvalidated", {"run_id": "nonexistent", "expected_version": 1, "reason": "r", "authority": "a"})
+        store.ledger.append("RunInvalidated", bare)
+    proposal = next(store.ledger.stream_events(f"run/{other}"))
+    with pytest.raises(GuardViolation, match="finish event"):
+        store.ledger.append("RunInvalidated", bare, supersedes=[proposal.event_id])
+    assert plane.run(other).state == "completed"
     assert store.verify().ok
 
 
@@ -421,4 +429,3 @@ def test_store_verify_reports_missing_and_corrupt_artifacts(store):
     assert any(p.code == "artifact" and spec.digest in p.detail for p in report.artifact_problems)
     store.artifacts.path_for(spec.digest).unlink()
     assert any("not found" in p.detail.lower() for p in store.verify().artifact_problems)
-    assert canonical.sha256_hex(b"x")  # keep canonical imported for helper use

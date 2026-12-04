@@ -394,10 +394,6 @@ class Txn:
         for target in (*causes, *supers):
             if conn.execute("SELECT 1 FROM events WHERE event_id = ?", (target,)).fetchone() is None:
                 raise GuardViolation(f"unknown event {target}")
-        for target in supers:
-            row = conn.execute("SELECT by_seq FROM supersession WHERE target_event_id = ?", (target,)).fetchone()
-            if row is not None:
-                raise GuardViolation(f"event {target} is already superseded by seq {row[0]}")
 
         head_seq, head_hash = conn.execute("SELECT seq, event_hash FROM ledger_head").fetchone()
         seq = head_seq + 1
@@ -411,6 +407,11 @@ class Txn:
         meta = EventMeta(seq, event_id, stream_id, stream_sequence, recorded_at, effective_at, causes, supers, command_key)
         ops = event_kind.decide(self.view, payload, meta)
         writes = self.view.plan(list(ops), seq)
+        # After decide so a kind's state-machine error (e.g. IllegalTransition) wins over this generic guard.
+        for target in supers:
+            row = conn.execute("SELECT by_seq FROM supersession WHERE target_event_id = ?", (target,)).fetchone()
+            if row is not None:
+                raise GuardViolation(f"event {target} is already superseded by seq {row[0]}")
 
         fields = {
             "seq": seq, "event_id": event_id, "stream_id": stream_id, "stream_sequence": stream_sequence,
