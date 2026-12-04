@@ -13,6 +13,8 @@ Trust profile: ``single-trusted-local-process``, containment ``none``. Nothing h
 from __future__ import annotations
 
 import os
+import shutil
+import sqlite3
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -202,3 +204,93 @@ class ExperimentStore:
             expected = epoch_document(epoch.lineage, epoch.ordinal, epoch.predecessor, epoch.components)
             if document != expected:
                 problems.append(Problem("epoch_document", f"epoch {epoch.epoch_id} artifact {epoch.artifact.digest} disagrees with the ledger"))
+
+
+# --- backup / restore ----------------------------------------------------------------------------
+
+
+def _empty_destination(dest: Path) -> None:
+    if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
+        raise LedgerError(f"{dest} is not empty; refusing to write a store there")
+
+
+def _copy_ledger(source: Path, target: Path) -> None:
+    """A consistent snapshot through SQLite's online backup API (safe next to a live writer)."""
+    reader = sqlite3.connect(str(source), timeout=30.0)
+    try:
+        writer = sqlite3.connect(str(target))
+        try:
+            reader.backup(writer)
+        finally:
+            writer.close()
+    except sqlite3.DatabaseError as exc:
+        raise LedgerIntegrityError(f"could not read the ledger {source}: {exc}") from exc
+    finally:
+        reader.close()
+
+
+def backup_store(source: str | os.PathLike[str], destination: str | os.PathLike[str]) -> dict[str, Any]:
+    """Copy a store to ``destination`` and refuse to publish the copy unless it fully verifies.
+
+    The same function is a restore: a backup is an ordinary store directory. The copy is built in a sibling staging
+    directory, deep-verified (ledger hash chain and guards, every referenced artifact, every stored object) and only
+    then renamed into place, so ``destination`` either holds a verified store or does not exist. The ledger is copied
+    first and the artifacts second, so every artifact an event in the snapshot refers to is already published. The graph
+    projection is derived and is not copied; it is rebuilt from the copied ledger on first use. The store id, and with it
+    every idempotency key and run identity, is preserved, so a restored store continues the original's history.
+
+    This verifies the copy, it does not authenticate the source: an owner who rewrote and re-hashed a whole ledger
+    before the backup produces a copy that verifies (see docs/l1-design.md).
+    """
+    source, destination = Path(source), Path(destination)
+    manifest_path = source / MANIFEST_NAME
+    if not manifest_path.is_file():
+        raise LedgerError(f"no store at {source} (missing {MANIFEST_NAME})")
+    resolved_source, resolved_destination = source.resolve(), destination.resolve()
+    if resolved_destination == resolved_source or resolved_source in resolved_destination.parents:
+        raise LedgerError(f"destination {destination} is inside the source store {source}")
+    _empty_destination(destination)
+    try:
+        manifest = canonical.decode_canonical(manifest_path.read_bytes())
+    except CanonicalError as exc:
+        raise LedgerError(f"store manifest is not valid canonical JSON: {exc}") from exc
+    if type(manifest) is not dict or manifest.get("format") != MANIFEST_FORMAT or manifest.get("format_version") != MANIFEST_VERSION:
+        raise LedgerError(f"unsupported store manifest in {manifest_path}")
+    ledger_name, artifacts_name = manifest.get("ledger", LEDGER_NAME), manifest.get("artifacts", ARTIFACTS_NAME)
+    if ledger_name != LEDGER_NAME or artifacts_name != ARTIFACTS_NAME:
+        raise LedgerError("a manifest that relocates the ledger or artifacts is not supported by backup")
+    if not (source / ledger_name).is_file():
+        raise LedgerError(f"no ledger at {source / ledger_name}")
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    stage = destination.with_name(f"{destination.name}.staging-{uuid.uuid4().hex}")
+    try:
+        stage.mkdir()
+        _copy_ledger(source / ledger_name, stage / LEDGER_NAME)
+        objects = source / artifacts_name / "objects"
+        copied_objects = stage / ARTIFACTS_NAME / "objects"
+        if objects.is_dir():
+            shutil.copytree(objects, copied_objects)
+        copied = sum(1 for p in copied_objects.rglob("*") if p.is_file()) if copied_objects.is_dir() else 0
+        shutil.copyfile(manifest_path, stage / MANIFEST_NAME)
+
+        with ExperimentStore.open(stage) as copy:
+            report = copy.verify()
+            object_problems = copy.artifacts.verify_all()
+            head, events, store_id = copy.ledger.head(), report.ledger.events, copy.ledger.meta()["store_id"]
+            if not report.ok or object_problems:
+                shown = [f"[{p.code}] {p.detail}" for p in (*report.ledger.problems, *report.artifact_problems)]
+                shown += [f"object {p.digest}: {p.reason}" for p in object_problems]
+                raise LedgerIntegrityError(f"backup verification failed: {'; '.join(shown[:8])}")
+        for derived in stage.glob(GRAPH_NAME + "*"):
+            derived.unlink()
+        if destination.exists():
+            destination.rmdir()
+        os.replace(stage, destination)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+    return {
+        "verified": True, "source": str(source), "destination": str(destination), "store_id": store_id,
+        "head": {"seq": head.seq, "event_hash": head.event_hash}, "events": events, "artifacts_copied": copied,
+    }

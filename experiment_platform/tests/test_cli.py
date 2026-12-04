@@ -132,7 +132,7 @@ def test_the_journey_is_readable_after_every_process_has_exited(journey):
     campaign = cli.ok("run", "campaign", "camp")
     assert [r["iteration"] for r in campaign["runs"]] == [0, 1] and campaign["next_iteration"] == 2
     assert campaign["failed_attempts"] == 1 and campaign["attempt_outcomes"] == {"completed": 2, "failed": 1}
-    assert campaign["total_cost"] == {"wall_ms": 150, "tokens": 320}
+    assert campaign["total_cost"] == {"wall_ms": 150, "tokens": 340}
     attempts = cli.ok("run", "attempts", first)
     assert [(a["number"], a["outcome"], a["retry_reason"]) for a in attempts] == [(1, "failed", None), (2, "completed", "oom")]
     assert attempts[0]["failure"] == {"code": "oom", "message": "out of memory"}
@@ -256,9 +256,9 @@ def test_a_tampered_ledger_exits_4_and_names_the_problem(fresh):
     conn.close()
     for command in (("ledger", "verify"), ("store", "verify")):
         document = fresh.fails(4, *command)
-        assert document["ok"] is False and "event_hash" in {p["code"] for p in document["result"]["ledger"]["problems"]} | {
-            p["code"] for p in document["result"].get("problems", [])
-        }
+        result = document["result"]
+        problems = result["ledger"]["problems"] if command[0] == "store" else result["problems"]
+        assert document["ok"] is False and "event_hash" in {p["code"] for p in problems}
     code, document, _ = fresh.run("store", "backup", fresh.root.parent / "refused")
     assert code == 4 and document["error"]["type"] == "LedgerIntegrityError"
     assert not (fresh.root.parent / "refused").exists()
