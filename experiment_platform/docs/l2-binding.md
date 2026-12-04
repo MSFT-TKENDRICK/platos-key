@@ -26,6 +26,9 @@ renamed steps are **samples**, not a candidate certificate or an arbitrary-lengt
 theorem. The fixed goldens are run at their declared capacities during the
 audit; development also replays them at 8, shifting their upper invalid ID to 8.
 
+[Recorded engineering and control evidence](../evidence/l2-tdd-record.json)
+indexes the actual per-event receipts and the pre-freeze counterexamples.
+
 `binding register` checks the installed evaluator against `freeze-v1.json`
 **before opening even a new store's epoch**. The manifest contains the complete
 L1 epoch document. Its components hold raw contract bytes, LF-normalized Python
