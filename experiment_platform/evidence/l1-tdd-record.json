@@ -98,17 +98,83 @@
   "tests_by_area": {
     "canonical": 48,
     "artifacts": 21,
-    "ledger": 59,
+    "ledger": 62,
     "lifecycle": 30,
     "race": 4,
-    "graph": 22,
-    "projection": 12,
-    "atlas": 15,
+    "graph": 25,
+    "projection": 14,
+    "atlas": 30,
     "requirements": 31,
     "epoch_succession": 26,
-    "backup": 8,
-    "cli": 15,
-    "total": 291
+    "backup": 9,
+    "cli": 31,
+    "total": 331
+  },
+  "review": {
+    "method": "One bounded synchronous rubber-duck review of the finished layer, given the invariants and the test evidence. Findings 1-7 were confirmed by running a reproduction; 8 was confirmed by a probe during the fix phase; 9 was a read-only suspicion that was analysed instead of changed. Every fix has its tests committed red first.",
+    "findings": [
+      {
+        "id": 1, "severity": "blocking",
+        "finding": "verify and backup did not reach artifacts named inside a ChartFit/AtlasHypothesis document, so a backup could drop evidence and still verify.",
+        "red": "52d1b76", "green": "61d8014",
+        "fix": "atlas.NESTED_REFS lists the refs inside each document schema; store.verify and backup follow them (problem code artifact_document)."
+      },
+      {
+        "id": 2, "severity": "blocking",
+        "finding": "The Evaluate guard compared the evaluator's byte digest only, so a differently-labelled ref over the same bytes passed.",
+        "red": "52d1b76", "green": "61d8014",
+        "fix": "The guard compares the full ArtifactRef (digest, length, media type, schema)."
+      },
+      {
+        "id": 3, "severity": "blocking",
+        "finding": "Projected Artifact entities were keyed by byte digest only, so one schema's ref could stand in for another's.",
+        "red": "52d1b76", "green": "61d8014",
+        "fix": "artifact_entity_id(ref) is keyed by the full ref; PROJECTOR_VERSION bumped to graph-projector/2."
+      },
+      {
+        "id": 4, "severity": "blocking",
+        "finding": "Derive could bind a Relation or Assertion id, which does not exist as an entity in snapshots, leaving a dangling incidence.",
+        "red": "863fd36", "green": "0e51239",
+        "fix": "Relation and Assertion records cannot be bound as incidences; assertions can still be about a relation id."
+      },
+      {
+        "id": 5, "severity": "important",
+        "finding": "CLI: run allocate --allocation null raised TypeError; ledger log --limit -1 raised ValueError; argparse usage errors printed text rather than the JSON contract.",
+        "red": "2adadbb", "green": "1d5b687",
+        "fix": "Typed UsageError JSON (exit 2); --limit must be >= 0; payloads.mapping makes allocation, cost, failure and attributes object-only and incidences list-only. A probe of 231 wrong-shaped JSON invocations found 28 uncaught exceptions before and 0 after. Ten of the added regression cases failed against the previous sources first."
+      },
+      {
+        "id": 6, "severity": "important",
+        "finding": "recorded_at could regress under a backward wall clock, and verify still passed.",
+        "red": "9f14afa", "green": "744fe97",
+        "fix": "Append clamps recorded_at to be non-decreasing; verify reports time_order, including for a re-hashed log."
+      },
+      {
+        "id": 7, "severity": "important",
+        "finding": "The producer was not in the request digest, so the same key and payload from another producer replayed instead of conflicting.",
+        "red": "9f14afa", "green": "744fe97",
+        "fix": "request_digest covers the producer; all front-ends share DEFAULT_PRODUCER so cross-front-end retries still replay."
+      },
+      {
+        "id": 8, "severity": "important",
+        "finding": "backup_store replayed the staged copy with the default schema, so a store with extended relation kinds could not be backed up (LedgerIntegrityError: unknown relation kind 'Promote').",
+        "red": "2adadbb", "green": "1d5b687",
+        "fix": "backup_store(source, destination, schema=None, registry=None). The CLI still uses the default schema and says so."
+      },
+      {
+        "id": 9, "severity": "minor",
+        "finding": "ArtifactStore.put(repair=False) has a check-then-os.replace window.",
+        "red": null, "green": null,
+        "disposition": "examined, accepted, NOT changed",
+        "analysis": "Bytes are verified before publication and the store is content-addressed, so replacing an object with identical verified bytes is idempotent. The only behavioural difference is that a corrupt object appearing in the window is overwritten with verified bytes rather than reported; on Windows a replace under a concurrent reader raises PermissionError, which is retried. A hard-link no-clobber publish was rejected: it adds filesystem-support complexity for no integrity gain."
+      }
+    ],
+    "decisions": [
+      "The epoch succession check compares component digests only; a byte-identical relabel is not a scientific change. Documented, not changed.",
+      "The CLI keeps the default schema; extension stores are verified and backed up through the library."
+    ],
+    "tests_added_by_review": 40,
+    "weakened_a_test": false
   },
   "intentional_limitations": [
     "An owner rewriting and re-hashing the whole log, or deleting a tail with the head row, is undetectable without an externally pinned head.",
@@ -120,6 +186,7 @@
     "Requirements are ledger-only.",
     "-k auto idempotency keys are not retry-safe unless the echoed key is kept.",
     "Backup verifies the copy; it does not authenticate the source.",
+    "The CLI uses the default graph schema only.",
     "Linux CI was pending when this record was written."
   ]
 }
