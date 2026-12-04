@@ -1,10 +1,11 @@
-# Cognitive-core experiment platform: layer 1
+# Cognitive-core experiment platform: layers 1 and 2
 
-Durable control plane for the cognitive-core experiment platform. This layer
-provides only what later layers consume; it contains no evaluator, compiler,
-OpenFeature adapter, Git broker or trainer.
+The durable control plane now hosts an independent, frozen evaluator for
+bounded directed relational memory. There is no compiler, trained core,
+OpenFeature adapter, Git broker or trainer in these layers.
 
-Status: layer 1 of a six-layer stack. See `docs/l1-design.md` for the exact
+Status: layer 2 of a six-layer stack. See [the binding protocol](docs/l2-binding.md)
+for the evaluator entry points, evidence limits and restart behavior; see `docs/l1-design.md` for the L1
 formats, invariants, public interfaces and intentional limitations, and
 `evidence/l1-tdd-record.json` for the red/green and outer-loop decision record.
 
@@ -37,8 +38,8 @@ The core library uses only the Python standard library; `pytest` and
 
 ## CLI quickstart
 
-Global options come before the subcommand. Every command that appends to the
-ledger needs `-k KEY` (an idempotency key): repeating it with the same key and
+Global options come before the subcommand. Commands that create distinct
+occurrences need `-k KEY` (an idempotency key): repeating one with the same key and
 the same content returns the original result, and the same key with different
 content is an error. (`artifact put` is content-addressed and needs no key.)
 
@@ -88,7 +89,7 @@ artifacts/        content-addressed objects (sha256) and staging
 truncation, idempotency, lifecycle and CAS, the two-process race, tamper
 detection with triggers removed, graph projection replay, requirements and
 epochs, separate-process CLI smoke tests, backup and restore).
-`scripts/check_installed.py` installs the built package into a fresh
-environment and exercises the real entry points; run it from a non-editable
+`scripts/check_installed.py` exercises the real entry points, frozen epoch
+and negative control in a fresh environment; run it from a non-editable
 install (`--allow-editable` for local development only). CI
 (`.github/workflows/experiment-platform.yml`) runs both on Linux and Windows.

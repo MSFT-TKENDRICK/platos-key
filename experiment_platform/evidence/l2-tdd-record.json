@@ -1,0 +1,35 @@
+{
+  "scope": "Evaluator certification and engineering controls only, prior to any compiler.",
+  "parent": "db200e22257d71bf284dfe09c66973d78c07c0a0",
+  "science_freeze_commit": "1f2c570",
+  "epoch_sha256": "b05fbb6e61c59933c9c517dda2d467c4ca106ede0b754c29c8a0aea6a94ff00f",
+  "partitions": {
+    "development": {"events": 416, "dataset_ccj1_sha256": "49362fab7519f9858b3db82fd4d70038d4d1aebfb202bf155a25629001ccfa15"},
+    "confirmation": {"events": 768, "dataset_ccj1_sha256": "33ce6d653893cac1c7ac26c6df38f8f6947d9e05adbefdeacf35626023f6e0cd"}
+  },
+  "red_green": [
+    {"red": "1942adf: missing binding package", "green": "fce6088: 14 framing/oracle tests passed"},
+    {"red": "4e8bf27: missing evaluation protocol", "green": "b5d4f70: 13 protocol tests passed"},
+    {"red": "missing CLI binding group; an adapter returning the internal status correct was accepted", "green": "0e357d1: 17 protocol and process tests passed; the adapter cannot supply internal statuses"},
+    {"red": "76954b3: 4 reproduced counterexamples from one synchronous rubber-duck review", "green": "2fe708c: 20 protocol and restart tests passed"},
+    {"red": "new store accepted changed evaluator source; CLI incorrectly excluded confirmation reads", "green": "1f2c570: release lock checked pre-registration; nominee-bound CLI confirmation read exercised"}
+  ],
+  "outer_loop": {
+    "scientific_expected_answers_changed": false,
+    "engineering_amendment": "binding-budget v2; a spent evaluation slot is itself a recoverable run proposal, independent of development keys",
+    "additional_review_fixes": ["censor old in-flight attempts after epoch succession", "exclude prediction artifacts from confirmation", "distinguish unavailable infrastructure and interrupted workers from task failure"],
+    "restart_witness": "worker exited via os._exit(47) during the first confirmation call; fresh process refused re-execution; explicit recovery recorded 768 censored observations and unknown execution cost; retry returned the same receipt"
+  },
+  "captured_control_evidence": {
+    "path": "l2-control-receipts.json.gz",
+    "sha256": "baf7056f4d77587c3ca871f211d16aa2c11a0b148bb5a56b5dd88a7ea7186025",
+    "format": "gzip of ccj-1; receipts_by_ccj1_sha256 contains the complete 13 receipt documents. controls indexes their refs, counts and outcomes. Also contains the executed bounded oracle report, actual L1 amendment view and witnessed ledger head.",
+    "planned_events": 5408,
+    "oracle_cheat_only": "416/416 (labelled test control, not a model)",
+    "incorrect_by_control": {"ignores-delete": 10, "stale-two-hop": 7, "transposed": 45, "symmetric": 49},
+    "other_nonpassing_controls": ["malformed", "missing", "surplus", "counterfeit epoch", "counterfeit dataset", "counterfeit package", "declared task failure", "unavailable adapter"],
+    "checks": ["all 13 outcome refs matched their L1 attempts", "all 13 Evaluate relations present", "store and graph verified; backup verified", "every archived receipt re-encoded to its ccj-1 digest"]
+  },
+  "local_validation": {"python": "3.13.17", "os": "Windows ARM64", "package_tests_passed": 385, "installed_wheel": "console and python -m each registered the same frozen epoch, rejected transposed, verified store; backup verified"},
+  "not_established": ["compiled-core correctness", "statistical generalization", "hill-climb improvement", "an arbitrary-length candidate theorem"]
+}

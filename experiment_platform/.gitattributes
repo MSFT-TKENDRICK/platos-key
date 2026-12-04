@@ -1,0 +1,2 @@
+# Preserve the exact author-supplied wire fixture (including its original CRLF).
+src/cognitive_core/binding/contract-v1.json -text
