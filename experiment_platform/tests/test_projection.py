@@ -214,6 +214,31 @@ def test_provenance_of_an_evaluated_output_reaches_every_bound_input(store):
     assert store.graph.provenance(world.dataset, direction="down").entities == {world.output: 1}
 
 
+def test_specs_with_the_same_bytes_but_a_different_schema_are_distinct_artifact_identities(store):
+    epoch_id = open_epoch(store).subject.subject_id
+    one = store.artifacts.put_json({"candidate": 1}, schema="demo.candidate/1")
+    two = store.artifacts.put_json({"candidate": 1}, schema="demo.candidate/2")
+    assert one.digest == two.digest and one != two
+    runs = {
+        "one": store.plane.propose_run(one, epoch_id, idempotency_key="p1").run_id,
+        "two": store.plane.propose_run(two, epoch_id, idempotency_key="p2").run_id,
+    }
+    g = store.graph
+
+    def bound_spec(run_id):
+        (relation,) = g.find_relations("Instantiate", bindings={"run": f"run/{run_id}"})
+        (spec_entity,) = [i["entity_id"] for i in relation["incidences"] if i["role"] == "spec"]
+        return g.entity(spec_entity)
+
+    first, second = bound_spec(runs["one"]), bound_spec(runs["two"])
+    assert first["entity_id"] != second["entity_id"]
+    assert first["artifact"] == one.to_dict() and second["artifact"] == two.to_dict()
+    before = g.snapshot().digest
+    g.drop()
+    g.rebuild()
+    assert g.snapshot().digest == before and bound_spec(runs["two"])["artifact"] == two.to_dict()
+
+
 # --- lifecycle events project runs, attempts, costs and duplicate specs ---------------------------------
 
 

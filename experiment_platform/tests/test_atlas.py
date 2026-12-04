@@ -9,8 +9,8 @@ import pytest
 from cognitive_core import canonical
 from cognitive_core.artifacts import ArtifactNotFound, ArtifactRef
 from cognitive_core.atlas import AtlasEdge, AtlasHypothesis, ChartFit
-from cognitive_core.errors import GuardViolation, SchemaViolation
-from cognitive_core.store import ExperimentStore
+from cognitive_core.errors import GuardViolation, LedgerIntegrityError, SchemaViolation
+from cognitive_core.store import ExperimentStore, backup_store
 
 
 @pytest.fixture
@@ -139,3 +139,59 @@ def test_an_atlas_may_only_reference_declared_chart_fit_entities(store):
     with pytest.raises(SchemaViolation, match="ChartFit"):
         g.declare_atlas("atlas/y", AtlasHypothesis(charts=("chart/a", "thing/b"), edges=(AtlasEdge("chart/a", "thing/b", "estimated_alignment", mapping=mapping),)), idempotency_key="y")
     assert g.entity("atlas/x") is None and g.entity("atlas/y") is None
+
+
+# --- artifacts named inside a hypothesis document are part of what the store vouches for ------------------
+
+
+def damage(store, ref, mode):
+    path = store.artifacts.path_for(ref.digest)
+    if mode == "missing":
+        path.unlink()
+    else:
+        path.write_bytes(path.read_bytes()[:-1])
+
+
+def assert_unverifiable(store, tmp_path, ref):
+    report = store.verify()
+    assert not report.ok and any(ref.digest in p.detail for p in report.artifact_problems)
+    with pytest.raises(LedgerIntegrityError):
+        backup_store(store.root, tmp_path / "backup")
+    assert not (tmp_path / "backup").exists()
+
+
+@pytest.mark.parametrize("mode", ["missing", "truncated"])
+@pytest.mark.parametrize("name", ["model_weights", "fit_dataset", "transformation", "validation_evidence"])
+def test_verify_and_backup_reach_the_artifacts_a_chart_fit_document_names(store, tmp_path, name, mode):
+    fit = chart(store)
+    store.graph.declare_chart_fit("chart/1", fit, idempotency_key="c")
+    assert store.verify().ok
+    victim = getattr(fit, name)
+    victim = victim[0] if isinstance(victim, tuple) else victim
+    damage(store, victim, mode)
+    assert_unverifiable(store, tmp_path, victim)
+
+
+@pytest.mark.parametrize("mode", ["missing", "truncated"])
+@pytest.mark.parametrize("name", ["mapping", "overlap_validation", "intervention_evidence"])
+def test_verify_and_backup_reach_the_artifacts_an_atlas_edge_names(store, tmp_path, name, mode):
+    g = store.graph
+    for chart_name in ("a", "b"):
+        g.declare_chart_fit(f"chart/{chart_name}", chart(store, anchors=(chart_name,)), idempotency_key=chart_name)
+    e = edge_inputs(store)
+    edge = AtlasEdge(
+        "chart/a", "chart/b", "causal_interface_equivalence", mapping=e["mapping"], overlap_validation=e["overlap"],
+        intervention_evidence=e["intervention"],
+    )
+    g.declare_atlas("atlas/1", AtlasHypothesis(charts=("chart/a", "chart/b"), edges=(edge,)), idempotency_key="atlas")
+    assert store.verify().ok
+    victim = getattr(edge, name)
+    damage(store, victim, mode)
+    assert_unverifiable(store, tmp_path, victim)
+
+
+def test_a_document_that_does_not_hold_what_its_schema_tag_promises_fails_verification(store):
+    junk = store.artifacts.put_json({"not": "a chart fit"}, schema="cognitive_core.chart_fit/1")
+    store.graph.declare_entity("chart/junk", "ChartFit", artifact=junk, idempotency_key="junk")
+    report = store.verify()
+    assert not report.ok and any(p.code == "artifact_document" and junk.digest in p.detail for p in report.artifact_problems)

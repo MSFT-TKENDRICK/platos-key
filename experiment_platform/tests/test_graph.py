@@ -140,6 +140,19 @@ def test_evaluate_requires_artifact_backed_bindings_and_an_evaluator_matching_th
     assert store.graph.relation("eval/1") is None
 
 
+def test_evaluate_requires_the_epochs_full_evaluator_reference_not_just_its_bytes(store):
+    world = build_world(store)
+    frozen = world.components["evaluator"]
+    # Same bytes, different declared schema: a different artifact identity under the length/media/schema contract.
+    relabelled = store.artifacts.put_json({"component": "evaluator", "tag": "v1"}, schema="demo.evaluator/2")
+    assert relabelled.digest == frozen.digest and relabelled != frozen
+    store.graph.declare_entity("evaluator/relabelled", "Evaluator", artifact=relabelled, idempotency_key="relabelled")
+    with pytest.raises(GuardViolation, match="evaluator"):
+        evaluate(store, world, evaluator="evaluator/relabelled")
+    assert store.graph.relation("eval/1") is None
+    evaluate(store, world)
+
+
 def test_relation_ids_are_unique_and_identical_evaluations_are_kept_as_distinct_relations(store):
     world = build_world(store)
     g = store.graph
