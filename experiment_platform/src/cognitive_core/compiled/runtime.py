@@ -8,7 +8,8 @@ import numpy as np
 
 from .. import canonical
 from ..errors import InvalidPayload
-from .ir import MAX_FANIN, MAX_WIRES, field_width, wires
+from .certificate import certify
+from .schema import MAX_FANIN, MAX_WIRES, field_width, wires
 
 
 @dataclass(frozen=True)
@@ -64,7 +65,8 @@ def unpack(data):
 class Episode:
     """A fresh zero state. No initial-state argument, oracle, callback, or per-operation dispatch."""
 
-    def __init__(self, data, engine="vector"):
+    def __init__(self, ir, data, engine="vector"):
+        certify(ir, data)
         h, self._layers, width = unpack(data)
         if engine not in ("scalar", "vector"):
             raise InvalidPayload("unsupported execution engine")

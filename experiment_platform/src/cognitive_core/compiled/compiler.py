@@ -6,7 +6,7 @@ import numpy as np
 
 from .. import canonical
 from ..errors import InvalidPayload
-from .ir import CONFIG, field_width, validate
+from .schema import CONFIG, field_width, validate
 
 
 def compile_ir(ir, config):

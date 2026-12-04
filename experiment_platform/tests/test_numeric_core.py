@@ -4,8 +4,9 @@ import pytest
 
 from cognitive_core.compiled.certificate import certify
 from cognitive_core.compiled.compiler import compile_ir
-from cognitive_core.compiled.ir import CONFIG, binding_ir
+from cognitive_core.compiled.ir import binding_ir
 from cognitive_core.compiled.runtime import Episode
+from cognitive_core.compiled.schema import CONFIG
 from cognitive_core.errors import InvalidPayload
 
 
@@ -13,7 +14,7 @@ from cognitive_core.errors import InvalidPayload
 def test_streamed_witnesses_invalidity_delete_and_reset(engine):
     ir = binding_ir(4)
     weights = compile_ir(ir, CONFIG)
-    machine = Episode(weights, engine)
+    machine = Episode(ir, weights, engine)
     events = [
         ("add", 0, 1), ("add", 1, 3), ("add", 0, 2), ("add", 2, 3),
         ("query", 0, 3), ("query", 3, 0), ("remove", 1, 3), ("query", 0, 3),
@@ -25,7 +26,7 @@ def test_streamed_witnesses_invalidity_delete_and_reset(engine):
         update, update, update, update, yes, no, update, yes, update, invalid,
         invalid, invalid, yes, update, no,
     ]
-    assert Episode(weights, engine).step(("query", 0, 3)) == no
+    assert Episode(ir, weights, engine).step(("query", 0, 3)) == no
     with pytest.raises(InvalidPayload):
         machine.step(("add", True, 1))
 
@@ -37,7 +38,7 @@ def test_same_engines_execute_an_unrelated_typed_latch():
     weights = compile_ir(ir, CONFIG)
     assert certify(ir, weights)["state_bits"] == 1
     for engine in ("scalar", "vector"):
-        e = Episode(weights, engine)
+        e = Episode(ir, weights, engine)
         assert [e.step([x]) for x in ("on", "unknown", "off")] == [(0, 1), (1, 1), (1, 0)]
 
 
@@ -53,3 +54,11 @@ def test_refuse_unsupported_lowering_or_forward_edge():
             compile_ir(bad, CONFIG)
     with pytest.raises(InvalidPayload):
         binding_ir(9)
+
+
+def test_no_uncertified_execution_even_when_tensor_shape_is_unchanged():
+    ir = binding_ir(2)
+    weights = bytearray(compile_ir(ir, CONFIG))
+    weights[-1] ^= 1
+    with pytest.raises(InvalidPayload, match="coefficients"):
+        Episode(ir, bytes(weights))

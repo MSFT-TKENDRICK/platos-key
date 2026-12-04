@@ -5,7 +5,7 @@ import struct
 
 from .. import canonical
 from ..errors import InvalidPayload
-from .ir import field_width, validate
+from .schema import field_width, validate
 
 
 def certify(ir, data):
