@@ -195,6 +195,26 @@ def test_a_relation_may_bind_the_same_entity_twice_in_one_role_and_both_incidenc
         g.assert_relation("derive/2", "Derive", [("out", "child", "d/c")], idempotency_key="r2")
 
 
+@pytest.mark.parametrize("record", ["relation", "assertion"])
+def test_relations_and_assertions_are_not_entities_and_cannot_be_bound_as_incidences(store, record):
+    world = build_world(store)
+    g = store.graph
+    for name in ("a", "c"):
+        g.declare_entity(f"d/{name}", "Dataset", idempotency_key=name)
+    evaluate(store, world)
+    g.make_assertion("assert/1", world.package, "reviewed_by", value={"who": "tester"}, idempotency_key="a1")
+    target = {"relation": "eval/1", "assertion": "assert/1"}[record]
+    head = store.ledger.head()
+    with pytest.raises(SchemaViolation, match="cannot be bound"):
+        g.assert_relation("derive/1", "Derive", [("in", "parent", target), ("out", "child", "d/c")], idempotency_key="r1")
+    with pytest.raises(SchemaViolation, match="cannot be bound"):
+        g.assert_relation("derive/2", "Derive", [("in", "parent", "d/a"), ("out", "child", target)], idempotency_key="r2")
+    assert store.ledger.head() == head
+    # An assertion may still be *about* a relation: it is annotation, held by id, not an incidence.
+    g.make_assertion("assert/2", target, "disputed", value={"why": "demo"}, idempotency_key="a2")
+    assert [a["subject_id"] for a in g.assertions(predicate="disputed")] == [target]
+
+
 def test_two_entities_may_share_one_artifact_digest_without_being_merged(store):
     g = store.graph
     ref = store.artifacts.put_json({"same": "bytes"}, schema="demo.thing/1")

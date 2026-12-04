@@ -215,6 +215,24 @@ def test_provenance_of_an_evaluated_output_reaches_every_bound_input(store):
     assert store.graph.provenance(world.dataset, direction="down").entities == {world.output: 1}
 
 
+def test_every_incidence_in_a_snapshot_names_an_entity_in_that_snapshot(store):
+    world = build_world(store)
+    declare_datasets(store, "a", "b")
+    evaluate(store, world)
+    derive(store, "derive/1", ["d/a", "d/a"], ["d/b"])
+    store.graph.make_assertion("assert/1", "eval/1", "disputed", value={"why": "demo"}, idempotency_key="a1")
+
+    def dangling():
+        snapshot = store.graph.snapshot()
+        known = {e["entity_id"] for e in snapshot.entities}
+        return sorted({i["entity_id"] for r in snapshot.relations for i in r["incidences"]} - known)
+
+    assert dangling() == []
+    store.graph.drop()
+    store.graph.rebuild()
+    assert dangling() == []
+
+
 def test_specs_with_the_same_bytes_but_a_different_schema_are_distinct_artifact_identities(store):
     epoch_id = open_epoch(store).subject.subject_id
     one = store.artifacts.put_json({"candidate": 1}, schema="demo.candidate/1")
