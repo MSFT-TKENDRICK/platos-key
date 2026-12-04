@@ -171,7 +171,10 @@ def compute_event_hash(fields: Mapping[str, Any]) -> str:
     return canonical.digest(record)
 
 
-def request_digest(kind: str, payload: Any, caused_by: Sequence[str], supersedes: Sequence[str], effective_at: str | None) -> str:
+def request_digest(
+    kind: str, payload: Any, caused_by: Sequence[str], supersedes: Sequence[str], effective_at: str | None, producer: str
+) -> str:
+    """Identity of a command for idempotency: everything the caller chose, including who is producing the event."""
     return canonical.digest(
         {
             "kind": kind,
@@ -179,6 +182,7 @@ def request_digest(kind: str, payload: Any, caused_by: Sequence[str], supersedes
             "caused_by": list(caused_by),
             "supersedes": list(supersedes),
             "effective_at": effective_at,
+            "producer": producer,
         }
     )
 
@@ -374,7 +378,7 @@ class Txn:
             body = canonical.encode(payload)
         except CanonicalError as exc:
             raise InvalidPayload(f"payload is not canonical JSON: {exc}") from exc
-        digest = request_digest(kind, payload, causes, supers, effective_at)
+        digest = request_digest(kind, payload, causes, supers, effective_at, producer)
 
         if command_key is not None:
             row = conn.execute(f"SELECT {_COLUMNS} FROM events WHERE command_key = ?", (command_key,)).fetchone()
@@ -402,12 +406,17 @@ class Txn:
             target_kinds.append((target, row[0]))
         event_kind.check_supersedes(target_kinds)
 
-        head_seq, head_hash = conn.execute("SELECT seq, event_hash FROM ledger_head").fetchone()
+        head_seq, head_hash, previous_time = conn.execute(
+            "SELECT h.seq, h.event_hash, (SELECT e.recorded_at FROM events e WHERE e.seq = h.seq) FROM ledger_head h"
+        ).fetchone()
         seq = head_seq + 1
         event_id = ledger._new_id()
         if not _EVENT_ID_RE.match(event_id):
             raise LedgerError(f"id factory produced an invalid event id {event_id!r}")
         recorded_at = _check_time("recorded_at", ledger._clock())
+        if previous_time is not None and recorded_at < previous_time:
+            # A wall clock that stepped backwards must not make receipt times regress along the chain; seq stays the order.
+            recorded_at = previous_time
         stream_sequence = conn.execute(
             "SELECT COALESCE(MAX(stream_sequence), 0) + 1 FROM events WHERE stream_id = ?", (stream_id,)
         ).fetchone()[0]
@@ -759,6 +768,7 @@ class Ledger:
         expected_seq = 1
         count = 0
         last: tuple[int, str] | None = None
+        previous_time: str | None = None
         id_to_seq: dict[str, int] = {}
         superseded: dict[str, int] = {}
         stream_counts: dict[str, int] = {}
@@ -783,6 +793,11 @@ class Ledger:
             last = (seq, row[16])
             if isinstance(seq, int):
                 hash_by_seq[seq] = row[16]
+            stamp = row[7]
+            if isinstance(stamp, str) and _TIME_RE.match(stamp):
+                if previous_time is not None and stamp < previous_time:
+                    add("time_order", f"recorded_at {stamp} is earlier than the previous event's {previous_time}", seq)
+                previous_time = stamp
 
         expected_head_row = (0, genesis) if last is None else last
         if head_row is None or tuple(head_row) != tuple(expected_head_row):
@@ -863,7 +878,7 @@ class Ledger:
             if command_key in keys:
                 add("idempotency", f"idempotency key {command_key!r} appears twice", seq)
             keys.add(command_key)
-            if payload is not None and req_digest != request_digest(kind, payload, causes, supers, effective_at):
+            if payload is not None and req_digest != request_digest(kind, payload, causes, supers, effective_at, producer):
                 add("request_digest", "request digest does not match the recorded request", seq)
 
         try:
