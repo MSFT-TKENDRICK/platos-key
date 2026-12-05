@@ -13,18 +13,21 @@ dependencies = ["numpy>=2.2,<3"]
 [project.optional-dependencies]
 dev = ["pytest==9.1.1"]
 campaign = ["openfeature-sdk==0.10.0", "psutil==7.2.2"]
+formal = ["psutil==7.2.2"]
 
 [project.scripts]
 cognitive-core = "cognitive_core.cli:main"
 cognitive-core-stream = "cognitive_core.compiled.stream:main"
 cognitive-core-campaign = "cognitive_core.campaign.commands:main"
 cognitive-core-refine = "cognitive_core.refine.cli:main"
+cognitive-core-formal = "cognitive_core.formal.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 "cognitive_core.binding" = ["*.json"]
+"cognitive_core.formal" = ["*.json", "*.rs", "subject.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

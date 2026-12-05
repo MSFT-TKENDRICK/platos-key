@@ -1,0 +1,15 @@
+{
+  "schema": "formal.toolchain/1",
+  "verus": "0.2026.11.29.f823b28",
+  "release": "release/0.2026.11.29.f823b28",
+  "rust": "1.100.0",
+  "source": "https://github.com/verus-lang/verus",
+  "assets": {
+    "arm64-win": {
+      "sha256": "8d693ef5bcbd53623bf91251f98807dd63fa3f30a5b9e6555f43ddf71877e34e"
+    },
+    "x86-linux": {
+      "sha256": "1cb9ec46bb68674a46697f1abb50b2471eda7bd91604cc5fca616821678acb16"
+    }
+  }
+}

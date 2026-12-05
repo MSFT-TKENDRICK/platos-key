@@ -1,16 +1,20 @@
-# Cognitive-core experiment platform: layers 1 through 6
+# Cognitive-core experiment platform: layers 1 through 7
 
 The durable control plane hosts an independent frozen evaluator and a compiler
 for bounded directed relational memory. The initial core is a known program
 lowered to hand-constructed ReLU weights, not a trained model.
 
-Status: layer 6 of a seven-layer stack. [Measured development search](docs/l5-campaign.md)
+Status: layer 7 adds [scoped formal assurance](docs/l7-formal-assurance.md):
+pinned Verus proofs, saved-core stream composition, finite-capacity and error
+bounds, explicit limitations and installed proof receipts. This is not a new
+scientific capability or a Vally evaluation/search campaign.
+[Measured development search](docs/l5-campaign.md)
 adds real OpenFeature-assigned generation controls, complete step equivalence,
 generic circuit optimization and externally metered durable restart. The measured
 best ties the static greedy baseline; this is not a meta-improver win or a new release.
 [Versioned L6 refinement](docs/l6-refinement.md) adds an explicit local,
 cost-only promotion authority with fresh equivalence evidence, forward-only
-recovery and anchored restore. L7 improver comparisons remain separate.
+recovery and anchored restore. Improver comparisons remain future work.
 See [the local Git broker](docs/l4-broker.md)
 for the first installed compile/evaluate/authorize/promote/recover/restore composition
 and its trusted-local limits. L5 leaves that confirmed main unchanged.
