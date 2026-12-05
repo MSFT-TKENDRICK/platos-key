@@ -31,7 +31,7 @@ def test_original_root_envelope_is_not_derived_from_current_comparator():
 def test_proposal_contract_is_versioned_and_binds_the_original_root():
     proposal = {
         "schema": "refine.proposal/1",
-        "root_ir": {"digest": "a" * 64},
+        "root_ir": {"digest": "56cc8eecbd1e44212fdb0697d7db44fb28c7b80fee52c2d762e5edff3897d26f"},
         "comparator": {"release": "root", "ir": {"digest": "b" * 64}},
         "package": {"digest": "c" * 64},
         "proof": {"digest": "d" * 64},
