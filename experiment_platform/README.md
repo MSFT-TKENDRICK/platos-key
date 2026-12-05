@@ -1,12 +1,17 @@
-# Cognitive-core experiment platform: layers 1 through 4
+# Cognitive-core experiment platform: layers 1 through 5
 
 The durable control plane hosts an independent frozen evaluator and a compiler
 for bounded directed relational memory. The initial core is a known program
 lowered to hand-constructed ReLU weights, not a trained model.
 
-Status: layer 4 of a six-layer stack. See [the local Git broker](docs/l4-broker.md)
+Status: layer 5 of a seven-layer stack. [Measured development search](docs/l5-campaign.md)
+adds real OpenFeature-assigned generation controls, complete step equivalence,
+generic circuit optimization and externally metered durable restart. The measured
+best ties the static greedy baseline; this is not a meta-improver win or a new release.
+Versioned refinement promotion (L6) and improver comparisons (L7) remain separate.
+See [the local Git broker](docs/l4-broker.md)
 for the first installed compile/evaluate/authorize/promote/recover/restore composition
-and its trusted-local limits. This is not yet repeated hill-climbing.
+and its trusted-local limits. L5 leaves that confirmed main unchanged.
 See [the compiler and saved runner](docs/l3-compiler.md)
 for the package interface, evidence, and limits. See [the binding protocol](docs/l2-binding.md)
 for the evaluator entry points, evidence limits and restart behavior; see `docs/l1-design.md` for the L1
@@ -32,13 +37,15 @@ results come from CI only.
 ```powershell
 cd experiment_platform
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python -m pip install -e ".[dev,campaign]"
 .\.venv\Scripts\python -m pytest
 ```
 
 On Linux or macOS use `.venv/bin/python` in place of `.\.venv\Scripts\python`.
 The numeric runner uses NumPy; the control plane and evaluator use the standard library. `pytest` and
 `setuptools` are pinned in `pyproject.toml`.
+The optional `campaign` extra pins OpenFeature SDK 0.10.0 and psutil 7.2.2.
+The standalone numeric runtime neither imports nor requires OpenFeature.
 
 ## CLI quickstart
 
