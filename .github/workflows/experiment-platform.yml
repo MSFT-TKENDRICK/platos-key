@@ -56,3 +56,38 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then PY="$RUNNER_TEMP/installed/Scripts/python.exe"; else PY="$RUNNER_TEMP/installed/bin/python"; fi
           "$PY" -m pip install .
           "$PY" scripts/check_installed.py
+          "$PY" scripts/record_lab.py --output "$RUNNER_TEMP/l4-installed-run.zip"
+
+      - name: Preserve installed composition proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l4-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l4-installed-run.zip
+          if-no-files-found: error
+
+  overlay:
+    name: Explicit confined Linux OverlayFS copy-up
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Prepare isolated test interpreter
+        run: |
+          python -m venv "$RUNNER_TEMP/cow-python"
+          "$RUNNER_TEMP/cow-python/bin/python" -m pip install -e "./experiment_platform[dev]"
+      - name: Explicitly authorize only the broker-owned scratch mount test
+        shell: bash
+        run: |
+          sudo env CC_TEST_OVERLAY=1 "$RUNNER_TEMP/cow-python/bin/python" -m pytest \
+            experiment_platform/tests/test_broker_git.py::test_real_overlay_copy_up -s -q \
+            --basetemp "$RUNNER_TEMP/broker-overlay-test" | tee "$RUNNER_TEMP/overlay-result.txt"
+          grep -q "OVERLAY_POSITIVE" "$RUNNER_TEMP/overlay-result.txt"
+          grep -q "1 passed" "$RUNNER_TEMP/overlay-result.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l4-overlay-copy-up
+          path: ${{ runner.temp }}/overlay-result.txt
+          if-no-files-found: error
