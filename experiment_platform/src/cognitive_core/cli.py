@@ -34,6 +34,7 @@ from . import __version__, canonical
 from .artifacts import CANONICAL_JSON_MEDIA_TYPE, ArtifactIntegrityError, ArtifactRef
 from .binding.commands import add_commands as add_binding_commands
 from .compiled.commands import add_commands as add_core_commands
+from .broker.commands import add_commands as add_lab_commands
 from .errors import CognitiveCoreError, InvalidPayload, InvalidQuery, LedgerError, LedgerIntegrityError, ProjectionDivergence, SubjectNotFound
 from .ledger import AppendResult, Head
 from .lifecycle import OUTCOMES, CommandResult
@@ -481,6 +482,7 @@ def build_parser() -> argparse.ArgumentParser:
     top = _Builder(root.add_subparsers(dest="command", metavar="COMMAND", required=True))
     add_binding_commands(top, ref_arg)
     add_core_commands(top, ref_arg, json_arg)
+    add_lab_commands(top, ref_arg, json_arg)
 
     p = top.leaf("init", cmd_init, "create a new empty store at --store", store=False)
     p.add_argument("--store-id", default=None, help="stable store identity (default: a random UUID)")
