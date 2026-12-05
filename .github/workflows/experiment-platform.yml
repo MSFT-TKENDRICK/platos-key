@@ -27,8 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      RUSTUP_HOME: ${{ runner.temp }}/formal-tools/rustup
-      CARGO_HOME: ${{ runner.temp }}/formal-tools/cargo
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
     defaults:
@@ -40,6 +38,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.13"
+      - name: Scope Rust caches to this runner
+        run: |
+          echo "RUSTUP_HOME=$RUNNER_TEMP/formal-tools/rustup" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=$RUNNER_TEMP/formal-tools/cargo" >> "$GITHUB_ENV"
       - name: Install wheel and exact proof toolchain into isolated caches
         run: |
           python -m venv "$RUNNER_TEMP/formal-python"
