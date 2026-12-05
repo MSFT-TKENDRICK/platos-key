@@ -1,0 +1,211 @@
+{
+  "record": "cognitive-core L1 red/green and outer-loop decision record",
+  "host": {
+    "verified_locally": "Windows 11 ARM64 with Python 3.13 (native) and with Python 3.11.15 (the uv-provided x86-64 build, run under Windows emulation); SQLite 3.50 on 3.13",
+    "not_verified_locally": "Linux, macOS, Python 3.12. Those come from CI only and are not claimed here.",
+    "installer_note": "uv pip install failed on this host (TLS HandshakeFailure to files.pythonhosted.org); python -m venv plus pip was used."
+  },
+  "method": "Each slice starts with tests committed red (collection error or failures for the missing behavior), then a green commit. Guards that were already built in an earlier slice cannot start red, so their tests are shown non-vacuous by mutation instead.",
+  "slices": [
+    {
+      "slice": "canonical serialization ccj-1",
+      "red": {"commit": "d85bd40", "outcome": "collection ImportError"},
+      "green": {"commit": "dc0bde2", "outcome": "48 passed"}
+    },
+    {
+      "slice": "content-addressed artifact store",
+      "red": {"commit": "6f954e8", "outcome": "ImportError"},
+      "green": {"commit": "be43310", "outcome": "21 passed"}
+    },
+    {
+      "slice": "SQLite ledger, hash chain, tamper evidence",
+      "red": {"commit": "275aee2", "outcome": "ModuleNotFoundError cognitive_core.kinds"},
+      "green": {"commit": "5b7e1d5", "outcome": "128 total passed", "first_run": "54 passed, 5 failed: 1 implementation bug (trigger label) and 4 wrong test assumptions, each corrected, none weakened"}
+    },
+    {
+      "slice": "run/attempt/epoch lifecycle, CAS, retries, campaign restart",
+      "red": {"commit": "c44da00", "outcome": "collection error ModuleNotFoundError cognitive_core.store; 35 tests uncollectable"},
+      "green": {"commit": "363bd61", "outcome": "158 passed", "first_run": "157 of 158"},
+      "outer_loop": [
+        {
+          "trigger": "invalidating a still-live run raised GuardViolation instead of IllegalTransition",
+          "failing_test": "invalidate-live-run",
+          "rationale": "decide() checked the shape of the supersession target before state legality, which masked the state error",
+          "decision": "implementation fix: check state, CAS and legality first, then the supersession target; the legality assertion is unchanged",
+          "weakened_a_test": false
+        }
+      ]
+    },
+    {
+      "slice": "two-process transition races (tests/test_race.py)",
+      "red": null,
+      "green": {"commit": "3dfeb82", "outcome": "4 passed"},
+      "non_vacuity_by_mutation": [
+        {"mutation": "Ledger.transact: BEGIN IMMEDIATE -> BEGIN", "result": "3 of 4 race tests fail (losers surface 'database is locked' instead of VersionConflict)"},
+        {"mutation": "both expected_version CAS checks disabled, lock kept", "result": "race tests fail (losers surface IllegalTransition instead of VersionConflict); the CAS contract is pinned by the test"}
+      ],
+      "coordination": "spawn context, Event and Barrier, no sleeps. Cases: holder takes the lock then a contender blocks and loses the CAS; four simultaneous processes give exactly one accepted transition; three same-key retries share one event; a writer killed mid-transaction leaves no trace and does not wedge the store."
+    },
+    {
+      "slice": "typed temporal hypergraph, projection, ChartFit/AtlasHypothesis",
+      "red": {"commit": "62261e8", "outcome": "3 collection errors; 162 prior tests unaffected"},
+      "green": {"commit": "a0fd1f8", "outcome": "49 new tests pass first run; 211 passed in total"},
+      "outer_loop": [
+        {
+          "trigger": "a retraction could in principle target any event",
+          "decision": "a Retraction may only supersede RelationAsserted or AssertionMade, enforced at append and on replay",
+          "weakened_a_test": false
+        }
+      ]
+    },
+    {
+      "slice": "requirement amendments and epoch succession",
+      "red": {"commit": "60e5e5b", "outcome": "57 failed, all AttributeError on the missing ControlPlane commands; 211 prior untouched"},
+      "green": {"commit": "99d1c30", "outcome": "268 passed"},
+      "non_vacuity_by_mutation": [
+        {"mutation": "additive guard disabled", "result": "test_amendments_are_additive_only fails"},
+        {"mutation": "scientific-scope guard disabled", "result": "both the define and amend scientific tests fail"}
+      ],
+      "refactor": "shared payloads.py validators; one component check for open_epoch and succeed_epoch"
+    },
+    {
+      "slice": "CLI and verified backup/restore",
+      "red": {"commit": "37a09ad", "outcome": "test_backup collection ImportError; test_cli 1 failed and 14 errors (no __main__)"},
+      "green": {"commit": "20042d2", "outcome": "291 passed (268 prior + 8 backup + 15 CLI)"},
+      "outer_loop": [
+        {
+          "trigger": "two red tests were wrong, not the code",
+          "failing_test": "campaign token total expected 320; tamper test read result.ledger for ledger verify",
+          "rationale": "100 + 120 + 120 = 340; the ledger key exists only for store verify",
+          "decision": "corrected the expected value and the command under test; no assertion was relaxed",
+          "weakened_a_test": false
+        },
+        {
+          "trigger": "exit-code mapping for sqlite errors",
+          "decision": "OperationalError (locked or unreadable) exits 3 because it is not proof of tampering; other DatabaseError exits 4"
+        }
+      ],
+      "non_vacuity_by_mutation": [
+        {"mutation": "artifact get skips verification", "result": "test_artifacts_round_trip fails (exit 0 != 4)"}
+      ]
+    },
+    {
+      "slice": "installed entrypoint check",
+      "green": {"commit": "34a7120"},
+      "evidence": "scripts/check_installed.py passes in a throwaway python -m venv with a non-editable pip install: import from site-packages, cognitive-core.exe, python -m cognitive_core, replayed retry, store verify, backup verify. The wheel contains no tests. An editable install fails the check unless --allow-editable is passed."
+    }
+  ],
+  "tests_by_area": {
+    "canonical": 48,
+    "artifacts": 21,
+    "ledger": 62,
+    "lifecycle": 30,
+    "race": 4,
+    "graph": 25,
+    "projection": 14,
+    "atlas": 30,
+    "requirements": 31,
+    "epoch_succession": 26,
+    "backup": 9,
+    "cli": 31,
+    "supported_python": 18,
+    "total": 349
+  },
+  "ci_feedback": {
+    "method": "The first CI run was read from its job logs, written to a file and stripped of terminal escapes before reading; the defect was then reproduced with a real Python 3.11 before any fix.",
+    "observed": {
+      "run": "47433573726",
+      "head": "adefc2d3a8b1add210a80ed76477d86445a6f99b",
+      "ubuntu-latest / python 3.13": "success",
+      "windows-latest / python 3.13": "success",
+      "ubuntu-latest / python 3.11": "failure: collection error, 283 items collected / 1 error",
+      "windows-latest / python 3.11": "failure: collection error, 283 items collected / 1 error"
+    },
+    "defect": "tests/test_canonical.py:138 had a backslash escape inside an f-string expression, which only Python 3.12+ (PEP 701) accepts. The declared minimum is >=3.11, and every earlier local run used 3.13, so it was invisible locally.",
+    "reproduction": "Python 3.11.15 on this host: SyntaxError: f-string expression part cannot include a backslash, at that line, and no other source, test or script file fails to compile. With that file excluded, the remaining 283 tests passed on 3.11.15, so there was no second 3.11-only defect hiding behind the collection error.",
+    "red": {"commit": "368bcfe", "outcome": "tests/test_supported_python.py fails on 3.13 and on 3.11.15 with exactly tests/test_canonical.py line 138; its 17 detector self-tests pass on both interpreters"},
+    "green": {"commit": "a9ac415", "outcome": "the alphabet is a module constant, the sequence of random draws is unchanged; 349 passed on 3.11.15 and on 3.13, and the installed-wheel check passed on 3.11.15"},
+    "decision": "requires-python stays >=3.11. The evidence points at a test-source defect, not at a need for newer Python, so the supported-version requirement was not changed. No test was weakened, skipped or removed.",
+    "new_guard": "test_supported_python scans src, tests and scripts for PEP 701 f-string forms (backslash, reused quote, line break or comment inside a replacement field) and PEP 695 generics or 'type' statements while requires-python is below 3.12. Its detector is checked against snippets that 3.11 rejects and accepts. It covers syntax only; standard-library API differences are covered by running the whole suite on 3.11 in CI and, now, locally.",
+    "note": "The 3.11 run here is an emulated x86-64 interpreter on an ARM64 host: it proves the 3.11 grammar and library behaviour, not Linux."
+  },
+  "review": {
+    "method": "One bounded synchronous rubber-duck review of the finished layer, given the invariants and the test evidence. Findings 1-7 were confirmed by running a reproduction; 8 was confirmed by a probe during the fix phase; 9 was a read-only suspicion that was analysed instead of changed. Every fix has its tests committed red first.",
+    "findings": [
+      {
+        "id": 1, "severity": "blocking",
+        "finding": "verify and backup did not reach artifacts named inside a ChartFit/AtlasHypothesis document, so a backup could drop evidence and still verify.",
+        "red": "52d1b76", "green": "61d8014",
+        "fix": "atlas.NESTED_REFS lists the refs inside each document schema; store.verify and backup follow them (problem code artifact_document)."
+      },
+      {
+        "id": 2, "severity": "blocking",
+        "finding": "The Evaluate guard compared the evaluator's byte digest only, so a differently-labelled ref over the same bytes passed.",
+        "red": "52d1b76", "green": "61d8014",
+        "fix": "The guard compares the full ArtifactRef (digest, length, media type, schema)."
+      },
+      {
+        "id": 3, "severity": "blocking",
+        "finding": "Projected Artifact entities were keyed by byte digest only, so one schema's ref could stand in for another's.",
+        "red": "52d1b76", "green": "61d8014",
+        "fix": "artifact_entity_id(ref) is keyed by the full ref; PROJECTOR_VERSION bumped to graph-projector/2."
+      },
+      {
+        "id": 4, "severity": "blocking",
+        "finding": "Derive could bind a Relation or Assertion id, which does not exist as an entity in snapshots, leaving a dangling incidence.",
+        "red": "863fd36", "green": "0e51239",
+        "fix": "Relation and Assertion records cannot be bound as incidences; assertions can still be about a relation id."
+      },
+      {
+        "id": 5, "severity": "important",
+        "finding": "CLI: run allocate --allocation null raised TypeError; ledger log --limit -1 raised ValueError; argparse usage errors printed text rather than the JSON contract.",
+        "red": "2adadbb", "green": "1d5b687",
+        "fix": "Typed UsageError JSON (exit 2); --limit must be >= 0; payloads.mapping makes allocation, cost, failure and attributes object-only and incidences list-only. A probe of 231 wrong-shaped JSON invocations found 28 uncaught exceptions before and 0 after. Ten of the added regression cases failed against the previous sources first."
+      },
+      {
+        "id": 6, "severity": "important",
+        "finding": "recorded_at could regress under a backward wall clock, and verify still passed.",
+        "red": "9f14afa", "green": "744fe97",
+        "fix": "Append clamps recorded_at to be non-decreasing; verify reports time_order, including for a re-hashed log."
+      },
+      {
+        "id": 7, "severity": "important",
+        "finding": "The producer was not in the request digest, so the same key and payload from another producer replayed instead of conflicting.",
+        "red": "9f14afa", "green": "744fe97",
+        "fix": "request_digest covers the producer; all front-ends share DEFAULT_PRODUCER so cross-front-end retries still replay."
+      },
+      {
+        "id": 8, "severity": "important",
+        "finding": "backup_store replayed the staged copy with the default schema, so a store with extended relation kinds could not be backed up (LedgerIntegrityError: unknown relation kind 'Promote').",
+        "red": "2adadbb", "green": "1d5b687",
+        "fix": "backup_store(source, destination, schema=None, registry=None). The CLI still uses the default schema and says so."
+      },
+      {
+        "id": 9, "severity": "minor",
+        "finding": "ArtifactStore.put(repair=False) has a check-then-os.replace window.",
+        "red": null, "green": null,
+        "disposition": "examined, accepted, NOT changed",
+        "analysis": "Bytes are verified before publication and the store is content-addressed, so replacing an object with identical verified bytes is idempotent. The only behavioural difference is that a corrupt object appearing in the window is overwritten with verified bytes rather than reported; on Windows a replace under a concurrent reader raises PermissionError, which is retried. A hard-link no-clobber publish was rejected: it adds filesystem-support complexity for no integrity gain."
+      }
+    ],
+    "decisions": [
+      "The epoch succession check compares component digests only; a byte-identical relabel is not a scientific change. Documented, not changed.",
+      "The CLI keeps the default schema; extension stores are verified and backed up through the library."
+    ],
+    "tests_added_by_review": 40,
+    "weakened_a_test": false
+  },
+  "intentional_limitations": [
+    "An owner rewriting and re-hashing the whole log, or deleting a tail with the head row, is undetectable without an externally pinned head.",
+    "WAL assumes a local filesystem.",
+    "The relation schema is code, not data.",
+    "declare_atlas support checks are not replay-verified.",
+    "No atlas composition.",
+    "The scientific-scope guard is structural.",
+    "Requirements are ledger-only.",
+    "-k auto idempotency keys are not retry-safe unless the echoed key is kept.",
+    "Backup verifies the copy; it does not authenticate the source.",
+    "The CLI uses the default graph schema only.",
+    "Linux and Python 3.12 results come from CI only; see ci_feedback for the first run, which failed on 3.11 and is fixed here."
+  ]
+}
