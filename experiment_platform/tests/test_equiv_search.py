@@ -122,3 +122,19 @@ def test_saved_weights_cannot_inherit_a_forged_complete_proof(tmp_path):
         forged = store.artifacts.put_json(manifest, schema=pkg.schema)
         with pytest.raises((InvalidPayload, GuardViolation)):
             open_core(store, forged)
+
+
+def test_factor_delivery_changes_a_real_applicable_generation_rule():
+    from cognitive_core.levers import resolve
+    from cognitive_core.levers.worker import Factors
+    from cognitive_core.search import proposals
+    reference = binding_ir()
+    costs = {}
+    for enabled in (False, True):
+        arm = {"id": str(enabled), "values": {"fusion": enabled, "sharing": False, "cells": False}}
+        payload, digest = resolve(arm, campaign="treatment-control")
+        worker = Factors(payload, digest)
+        choices = proposals(reference, worker)
+        costs[enabled] = min(cost(p["ir"])["stored_parameters"] for p in choices)
+        assert worker.receipt()["unused"] == []
+    assert costs[True] < costs[False]
