@@ -40,6 +40,8 @@ pub proof fn grid_facts(a: Set<int>, b: Set<int>)
         assert(rest.disjoint(row));
         lemma_set_disjoint_lens(rest, row);
         assert(a.len() == a.remove(x).len() + 1);
+        vstd::arithmetic::mul::lemma_mul_is_distributive_add_other_way(
+            b.len() as int, a.remove(x).len() as int, 1);
     }
 }
 
@@ -113,6 +115,13 @@ pub open spec fn valid_updates(u: Graph, es: Seq<Update>) -> bool {
     forall|i: int| 0 <= i < es.len() ==> u.contains((#[trigger] es[i]).1)
 }
 
+pub proof fn apply_push(g: Graph, es: Seq<Update>, step: Update)
+    ensures apply(g, es.push(step)) ==
+        if step.0 { apply(g, es).insert(step.1) } else { apply(g, es).remove(step.1) },
+{
+    assert(es.push(step).drop_last() =~= es);
+}
+
 pub proof fn update_effect(g: Graph, edges: Graph, u: Graph, add: bool)
     requires edges.subset_of(u),
     ensures
@@ -124,6 +133,7 @@ pub proof fn update_effect(g: Graph, edges: Graph, u: Graph, add: bool)
     if !edges.is_empty() {
         let e = edges.choose();
         update_effect(g, edges.remove(e), u, add);
+        apply_push(g, updates(edges.remove(e), add), (add, e));
         assert(edges.remove(e).insert(e) =~= edges);
         assert(valid_updates(u, updates(edges, add)));
         if add {
@@ -131,6 +141,9 @@ pub proof fn update_effect(g: Graph, edges: Graph, u: Graph, add: bool)
         } else {
             assert(g.difference(edges.remove(e)).remove(e) =~= g.difference(edges));
         }
+    } else {
+        assert(g.union(edges) =~= g);
+        assert(g.difference(edges) =~= g);
     }
 }
 
@@ -168,12 +181,14 @@ pub proof fn probe_reveals(v: Set<int>, g: Graph, e: Edge)
     let after = apply(g, probe(v, e).0);
     let q = probe(v, e).1;
     if e.0 != e.1 {
+        apply_push(g, clear, (true, (e.1, e.0)));
         assert(after =~= selected.insert((e.1, e.0)));
         if g.contains(e) {
             assert(after.contains((q.0, e.1)) && after.contains((e.1, q.1)));
         }
     } else if !v.remove(e.0).is_empty() {
         let t = v.remove(e.0).choose();
+        apply_push(g, clear, (true, (e.0, t)));
         assert(t != e.0);
         assert(after =~= selected.insert((e.0, t)));
         if g.contains(e) {
@@ -219,6 +234,13 @@ pub proof fn distinguishable_states<S>(
         subsets(grid(v, v)).contains(g) && subsets(grid(v, v)).contains(h)
         && encode(g) == encode(h) implies g == h by {
         if g != h {
+            assert(g.subset_of(grid(v, v)));
+            assert(h.subset_of(grid(v, v)));
+            assert(exists|e: Edge| g.contains(e) != h.contains(e)) by {
+                if forall|e: Edge| g.contains(e) == h.contains(e) {
+                    assert(g =~= h);
+                }
+            }
             let e = choose|e: Edge| g.contains(e) != h.contains(e);
             assert(grid(v, v).contains(e));
             probe_reveals(v, g, e);
@@ -259,6 +281,62 @@ pub proof fn relation_state_bits<S>(
     if bits < v.len() * v.len() {
         foundation::bits_strict(bits, v.len() * v.len());
     }
+}
+
+pub open spec fn execute<S>(s: S, step: spec_fn(S, Update) -> S, es: Seq<Update>) -> S
+    decreases es.len(),
+{
+    if es.len() == 0 { s } else { step(execute(s, step, es.drop_last()), es.last()) }
+}
+
+pub proof fn append_runs<S>(
+    g: Graph, s: S, step: spec_fn(S, Update) -> S, a: Seq<Update>, b: Seq<Update>,
+)
+    ensures
+        apply(g, a + b) == apply(apply(g, a), b),
+        execute(s, step, a + b) == execute(execute(s, step, a), step, b),
+    decreases b.len(),
+{
+    if b.len() == 0 {
+        assert(a + b =~= a);
+    } else {
+        assert((a + b).drop_last() =~= a + b.drop_last());
+        append_runs(g, s, step, a, b.drop_last());
+    }
+}
+
+// Exactness is the complete stream contract from reset, not a bit-recovery premise.
+// S includes every mutable information path; step/read are fixed deterministic functions.
+pub proof fn exact_stream_state_bits<S>(
+    v: Set<int>, states: Set<S>, initial: S, step: spec_fn(S, Update) -> S,
+    read: spec_fn(S, Edge) -> bool, bits: nat,
+)
+    requires
+        states.len() <= foundation::power(2, bits),
+        forall|es: Seq<Update>| valid_updates(grid(v, v), es)
+            ==> states.contains(#[trigger] execute(initial, step, es)),
+        forall|es: Seq<Update>, q: Edge| valid_updates(grid(v, v), es) && grid(v, v).contains(q)
+            ==> #[trigger] read(execute(initial, step, es), q) == two_hop(apply(Set::empty(), es), q),
+    ensures bits >= v.len() * v.len(),
+{
+    let encode = |g: Graph| execute(initial, step, updates(g, true));
+    let observe = |s: S, es: Seq<Update>, q: Edge| read(execute(s, step, es), q);
+    assert forall|g: Graph| g.subset_of(grid(v, v)) implies states.contains(encode(g)) by {
+        every_relation_reachable(v, g);
+    }
+    assert(exact(v, encode, observe)) by {
+        assert forall|g: Graph, es: Seq<Update>, q: Edge|
+            g.subset_of(grid(v, v)) && valid_updates(grid(v, v), es) && grid(v, v).contains(q)
+            implies observe(encode(g), es, q) == two_hop(apply(g, es), q) by {
+            every_relation_reachable(v, g);
+            let prefix = updates(g, true);
+            assert(valid_updates(grid(v, v), prefix + es));
+            append_runs(Set::empty(), initial, step, prefix, es);
+            assert(read(execute(initial, step, prefix + es), q)
+                == two_hop(apply(Set::empty(), prefix + es), q));
+        }
+    }
+    relation_state_bits(v, states, encode, observe, bits);
 }
 
 }

@@ -42,9 +42,21 @@
       "capacity_precision_horizon": "at most 2^(b*k+bypass) distinct codes, 2^r messages; exact full-message recovery",
       "proof": "foundation.rs",
       "premises_status": "UNKNOWN",
-      "premises": "application must establish code/message cardinalities and domain membership; uniform messages needed for success <= min(1,2^(b*k+bypass-r)); not an n*n lower bound on the old query task",
+      "premises": "application must establish code/message cardinalities and domain membership; uniform messages needed for success <= min(1,2^(b*k+bypass-r)); the separate two-hop-relation-state-lower-bound claim establishes the task-specific n^2 bound",
       "runtime_status": "EMPIRICAL",
       "runtime": "exact Fraction frontier calculator and explicit hidden-memory witness; Python cardinality calculator not formally refined"
+    },
+    {
+      "id": "two-hop-relation-state-lower-bound",
+      "theorem_status": "PROVED",
+      "property": "exact_stream_state_bits: exact deterministic independently addable/removable directed edges and length-two queries over n nodes require at least n^2 state bits",
+      "domain": "any finite node set; all 2^(n^2) relation states reachable by adds; common valid suffix removes every other edge, adds a bridge when needed, then queries to distinguish the selected edge",
+      "capacity_precision_horizon": "all finite update streams from reset; full mutable machine state has at most 2^bits values; bits>=n^2, hence at least 64 for n=8",
+      "proof": "relation.rs",
+      "premises_status": "UNKNOWN",
+      "premises": "the entire deterministic stream transition/readout contract must hold; all mutable information paths must be included in S, including hidden history, external memory, counters and side channels",
+      "runtime_status": "UNKNOWN",
+      "runtime": "mathematical reachability, suffix composition, power-set cardinality and full stream-to-capacity theorem checked; no physical runtime no-side-channel audit; not a floating-parameter or general-cognition lower bound"
     },
     {
       "id": "finite-error-margin",

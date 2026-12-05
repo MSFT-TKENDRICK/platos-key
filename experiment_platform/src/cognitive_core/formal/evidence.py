@@ -22,7 +22,7 @@ from .bounds import examples
 from .subject import FormalFailure, PINS, emit_core, load_subject
 
 SCHEMA = "formal.receipt/1"
-PROOF_COUNTS = {"foundation": 20, "core": 3}
+PROOF_COUNTS = {"foundation": 20, "core": 3, "relation": 35}
 NEGATIVES = {
     "gates": ("relu(1 - relu(1 - sum)) ==", "relu(sum) =="),
     "collision": ("decode(encode(x)) != x ||", "decode(encode(x)) != x &&"),
@@ -39,7 +39,10 @@ FAILURE_SITES = {
     "bad_margin": "ensures actual_winner > actual_rival",
     "bad_dual": "(-p * h1) * (-p * v1)",
     "bad_feedback": "assert(core(s, op, x, y).0 =~= reference(s, op, x, y).0)",
+    "bad_relation": "assert(after =~= selected.insert((e.1, e.0)))",
 }
+EXPECTED_COUNTS = {**PROOF_COUNTS, **{"bad_" + name: 20 for name in NEGATIVES},
+                   "bad_feedback": 3, "bad_relation": 35}
 
 
 def digest(data):
@@ -218,7 +221,8 @@ def check(verus, archive, output, *, timeout=90):
             target.write_bytes(data)
         foundation = source["formal/foundation.rs"].decode()
         generated = emit_core(subject.ir)
-        obligations = {"foundation": foundation, "core": generated}
+        relation = source["formal/relation.rs"].decode()
+        obligations = {"foundation": foundation, "core": generated, "relation": relation}
         for name, (before, after) in NEGATIVES.items():
             if foundation.count(before) != 1:
                 raise FormalFailure("negative control no longer targets exactly one expression: " + name)
@@ -226,6 +230,10 @@ def check(verus, archive, output, *, timeout=90):
         corrupt = copy.deepcopy(subject.ir)
         corrupt["next"][0], corrupt["next"][1] = corrupt["next"][1], corrupt["next"][0]
         obligations["bad_feedback"] = emit_core(corrupt)
+        before = "let clear = updates(grid(v, v).remove(e), false);"
+        if relation.count(before) != 1:
+            raise FormalFailure("relation negative no longer targets the common suffix")
+        obligations["bad_relation"] = relation.replace(before, "let clear = updates(grid(v, v), false);")
         for name, text in obligations.items():
             if re.search(r"\b(assume|admit|axiom|external_body|external_fn_specification)\b", text):
                 raise FormalFailure("untrusted proof escape in " + name)
@@ -236,7 +244,7 @@ def check(verus, archive, output, *, timeout=90):
             record = invoke(command, cwd=output, timeout=timeout)
             _json(output / (name + ".log.json"), record)
             summary = result(record, positive=name in PROOF_COUNTS,
-                             expected_count=3 if name in ("core", "bad_feedback") else 20,
+                             expected_count=EXPECTED_COUNTS[name],
                              failure_site=FAILURE_SITES.get(name))
             records.append({"name": name, "sha256": digest(path.read_bytes()),
                             "result": summary, "log": name + ".log.json"})
@@ -272,7 +280,7 @@ def inspect_receipt(folder):
         if (doc["schema"] != SCHEMA or doc["engineering"] != "CHECKED" or doc["subject"] != PINS
                 or doc["source_closure"] != {k: digest(v) for k, v in closure().items()}):
             raise FormalFailure("stale or misbound receipt/source closure")
-        expected_names = [*PROOF_COUNTS, *("bad_" + name for name in NEGATIVES), "bad_feedback"]
+        expected_names = list(EXPECTED_COUNTS)
         if [item["name"] for item in doc["obligations"]] != expected_names:
             raise FormalFailure("missing mandatory proof gates")
         required = {"examples.json", "runtime.json", "claims.json"}
@@ -290,7 +298,7 @@ def inspect_receipt(folder):
                     or item["sha256"] != doc["artifacts"][name + ".rs"]):
                 raise FormalFailure("misbound proof log or source")
             result(json.loads((root / item["log"]).read_text()), positive=name in PROOF_COUNTS,
-                   expected_count=3 if name in ("core", "bad_feedback") else 20,
+                   expected_count=EXPECTED_COUNTS[name],
                    failure_site=FAILURE_SITES.get(name))
         if doc["assumptions_sha256"] != doc["source_closure"]["formal/registry.json"]:
             raise FormalFailure("assumption binding mismatch")

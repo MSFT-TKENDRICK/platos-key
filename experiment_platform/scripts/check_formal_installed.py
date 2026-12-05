@@ -96,7 +96,7 @@ with tempfile.TemporaryDirectory(prefix="formal-installed-") as temp:
     run(["inspect", str(reopened)], work)
     with zipfile.ZipFile(archive_out, "a", zipfile.ZIP_DEFLATED) as z:
         z.writestr("archive-reopen.json", json.dumps(commands[-1], sort_keys=True, indent=2))
-    print(json.dumps({"engineering": "CHECKED", "scientific": "NOT_RUN", "gates": 8,
+    print(json.dumps({"engineering": "CHECKED", "scientific": "NOT_RUN", "gates": 10,
                       "installed_sabotages_rejected": 6,
                       "archive": str(archive_out),
                       "sha256": hashlib.sha256(archive_out.read_bytes()).hexdigest()}))

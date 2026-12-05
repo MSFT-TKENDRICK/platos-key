@@ -48,6 +48,7 @@ negative control, or changed identity can become a passing receipt.
 | Saved core step and stream induction | All 2^64 Boolean states and all 4*9*9 framed event classes; equality of all three outputs and all 64 feedback bits to independent relation equations; every finite stream by decreasing induction. UNKNOWN is the last code per field. |
 | Lowered gates | Counting true operands, ALL and saturated ANY integer identities and fan-in <=128 integer magnitude bounds; unary NONE is NOT, COPY is identity. |
 | Capacity | For finite sets and a deterministic encoder/decoder, recoverable messages <= codes. If there are 2^r messages and <=2^(b*k+bypass) codes, exact recovery requires r<=b*k+bypass. Same-code distinct messages cannot both be recovered. |
+| Actual two-hop task state | For any finite n-node universe, exact deterministic add/remove/length-two-query stream semantics with no uncounted mutable information path require >=n^2 state bits (64 when n=8). Reachability, the common distinguishing suffix, 2^(n^2) relation cardinality and the complete stream-to-state-capacity composition are machine-checked. This is not a floating-parameter lower bound. |
 | Finite error | Nonnegative integer error units and delta, rational L=p/d with p>=0,d>=1, and **every** local recurrence inequality. The proved result is d^T e_T<=N_T, with N_0=e_0 and N_(t+1)=p N_t+delta d^(t+1). This is the denominator-cleared geometric-sum envelope, not an infinite-time stability claim. |
 | Decision | Integer complete-logit pairwise errors <=beta and reference gap strictly >2beta preserve that reference winner. Apply to every rival. Reference correctness is a separate premise. |
 | Dual pairing | A square 2D signed permutation and positive rational scale p/q preserve the pairing with reciprocal covector scale q/p. This is a coordinate change, not independently trained model equivalence. |
@@ -58,6 +59,20 @@ the exact **state and output trace**, not just independent per-step answers.
 Boolean types and a 64-element next state establish the next step's precondition.
 The proof accepts every valid event; it is not safety by refusal. It includes
 unknown-code no-ops. Fresh all-false state defines mathematical reset.
+
+The task-specific state lower bound is a Myhill-Nerode argument, not an inference
+from sample tests. For differing edge (i,j), the common suffix removes all other
+edges. If i!=j it adds j->i and queries i->i. For a self-edge and another node t,
+it adds i->t and queries i->t; for a singleton node it queries the self-edge
+directly. In every case the exact length-two answer reveals the selected edge.
+All relation states are reachable by adds. The proof constructs the finite
+Cartesian edge universe and its power set and checks their cardinalities. It
+then derives an injective encoding from **full stream correctness from reset**,
+using prefix/suffix composition of both the reference and an arbitrary
+deterministic state transition. It does not assume an injective encoding or a
+bit-recovery oracle. The application premise that the real machine's counted S
+includes every mutable information path is **UNKNOWN**, not established by
+the existing 64-logical-bit field declaration.
 
 The saved tensor is independently re-certified by the existing Python translation
 validator against exact IR and certificate hashes. Actual subject: 575 affine
@@ -129,10 +144,12 @@ is part of this layer.
 
 ## Evidence
 
-The installed check executes 20 foundational obligations, three saved-core
-obligations, and six deliberately false files: unsaturated OR, overstrong
+The installed check executes three positive proof files (20 foundation,
+three saved-core, and 35 relation checks; the relation file rechecks the shared
+foundation) and seven deliberately false files: unsaturated OR, overstrong
 collision recovery, underestimated recurrence, non-strict margin, wrong dual
-scale and corrupted feedback. Each false file must fail on a verification
+scale, corrupted feedback and a distinguishing suffix that incorrectly deletes
+the selected edge too. Each false file must fail on its intended verification
 obligation after the corresponding positive file verifies, not on parsing or
 tool availability. The archive also records installed malformed/stale/misbound
 receipt checks, missing-tool rejection and fresh-process archive reopening.
