@@ -17,16 +17,17 @@
     {"trigger": "snapshot structural verification preceded its writer lock", "change": "Repeat command-side and Git consistency checks inside the writer lock; independently replay the copied ledger"},
     {"trigger": "CI pipeline could hide mount/assertion failure behind tee or a skip", "change": "Explicit bash pipefail plus required OVERLAY_POSITIVE and 1 passed markers"},
     {"trigger": "Windows snapshot paths exceeded Win32 path length", "change": "Extended filesystem paths and short staging names; normal native Git paths with per-command longpaths"},
-    {"trigger": "recursive leaf-only ls-tree omitted empty forbidden directories", "change": "Validate tree entries as well as blobs, including empty .git trees"}
+    {"trigger": "recursive leaf-only ls-tree omitted empty forbidden directories", "change": "Validate tree entries as well as blobs, including empty .git trees"},
+    {"trigger": "final closure audit reproduced oracle-component revocation failing to block release (RED 715b24e)", "change": "Include every full epoch component reference in the integration/evidence/activation closure, not only the epoch manifest; targeted regression passed"}
   ],
   "installed_composition": {
     "archive": "l4-installed-run.zip",
-    "archive_sha256": "5e7cc23c185dca8eec909772b94e50ed6c427340e611cffdc159514ed0960578",
+    "archive_sha256": "bcf72ff3a495da6f772cfac96abd1581462b93fbfe138e2ff0d43c3c295ef054",
     "commands": 29,
-    "evidence_sha256": "5f8278b02c12dc5d972fd4d9d9a8aa12bd25e9807f6833427de8d6ccc416e169",
-    "integration_commit": "8d6a3c2eb321522cfe3bc24be0e7bdb15f919a94",
+    "evidence_sha256": "a076b83fd7802cbab230325c5ee2f2c11f974c0c774d5d43681ff41063d05b06",
+    "integration_commit": "b9a522b855461b32b52ee971d89b29f88c18bffe",
     "original_lab_removed": true,
-    "owned_terminated_pid": 35164,
+    "owned_terminated_pid": 15108,
     "restored_output_sha256": "77dd79cc40b3e353df33ed0570d8a0fb4b738e2236b52541b5fef0677508b913",
     "scope": "Windows ARM64, Python 3.13.17, non-editable wheel; full ArtifactRefs, commands and ledger in archive"
   },
@@ -35,6 +36,7 @@
     "Reviewed broker suite: 40 passed, 1 explicitly Linux-only skip.",
     "Expanded complete suite: 450 passed; two Windows raw-import copies exposed read-only identical-object collisions. Fixed by retaining byte-identical existing quarantine objects and rejecting differing collisions. Both failed import tests then passed.",
     "Archived composition byte/receipt/restore-command verification passed.",
+    "Complete clean suite before final oracle-closure case: 453 passed, 1 mount-only skip. All five jobs at 75168f8 passed, including actual OverlayFS copy-up and all four installed-wheel compositions. The final added oracle-closure regression passed, and the installed composition was rerun with the final closure.",
     "Final-head matrix and actual Linux CoW proof are produced by the checked-in GitHub Actions workflow, not inferred from local Windows results."
   ],
   "limitations": [

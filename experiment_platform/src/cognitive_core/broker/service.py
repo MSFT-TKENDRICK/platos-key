@@ -191,7 +191,8 @@ class Lab:
             self.repo.git("update-ref", "--stdin", data=f"create {branch} {commit}\n".encode())
         if self.repo.tree(commit) != files:
             raise GuardViolation("integration branch differs from prepared closure")
-        refs = [registry_ref, loader, *_refs(registry), *_refs(self.store.artifacts.read_json(
+        refs = [registry_ref, loader, *register_epoch(self.store).components.values(),
+                *_refs(registry), *_refs(self.store.artifacts.read_json(
             ArtifactRef.from_dict(c["package"]))), ArtifactRef.from_dict(c["package"])]
         data = {"request": request, "candidate": candidate, "commit": commit, "tree": self.repo.tree_oid(commit),
                 "base": base, "package": c["package"], "registry": registry_ref.to_dict(),
