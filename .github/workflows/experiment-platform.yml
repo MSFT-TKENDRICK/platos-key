@@ -42,11 +42,21 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install the package and pinned test dependency
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e ".[dev,campaign]"
 
       # Includes the real two-process race (spawn context) and the separate-process CLI smoke tests.
       - name: Test
-        run: python -m pytest
+        run: |
+          python -m pytest tests/test_campaign.py -x --basetemp "$RUNNER_TEMP/campaign-tests"
+          python -m pytest --ignore=tests/test_campaign.py
+
+      - name: Preserve failed campaign diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: campaign-diagnostics-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/campaign-tests
+          if-no-files-found: warn
 
       # A non-editable install in a fresh environment: proves the built package, console script and
       # `python -m cognitive_core` work outside the source tree.
@@ -57,12 +67,22 @@ jobs:
           "$PY" -m pip install .
           "$PY" scripts/check_installed.py
           "$PY" scripts/record_lab.py --output "$RUNNER_TEMP/l4-installed-run.zip"
+          "$PY" scripts/record_campaign.py --work "$RUNNER_TEMP/l5-run" --prepare --baseline-archive "$RUNNER_TEMP/l4-installed-run.zip"
+          "$PY" -m pip install ".[campaign]"
+          "$PY" scripts/record_campaign.py --work "$RUNNER_TEMP/l5-run" --output "$RUNNER_TEMP/l5-installed-run.zip"
 
       - name: Preserve installed composition proof
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: l4-${{ matrix.os }}-${{ matrix.python-version }}
           path: ${{ runner.temp }}/l4-installed-run.zip
+          if-no-files-found: error
+
+      - name: Preserve installed measured search and restart proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l5-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l5-installed-run.zip
           if-no-files-found: error
 
   overlay:
