@@ -1,17 +1,24 @@
 """Installed L6 composition proof over the completed same-interpreter L5 archive."""
 
 import argparse
+import hashlib
 import json
 import os
+import platform
 import queue
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
+import zipfile
 from pathlib import Path
 
 
 EVENTS = [("add", 0, 1), ("add", 1, 2), ("query", 0, 2),
           ("remove", 1, 2), ("query", 0, 2)]
+CANDIDATE_IR = "dd08589294ca95af3002c661d4be53da553a324df2b74ab727b28ec3615b7b1f"
+CONTENDER_KEY = "l6-post-adoption-contender"
 
 
 def _installed():
@@ -34,7 +41,254 @@ def _crash_child(root, anchors, request):
         refinery.promote(request, after_git=pause)
 
 
-def _run(root, anchors, archive, work, output):
+def _contender(refinery):
+    """Deterministic static continuation from the exact current champion, not a search claim."""
+    from cognitive_core.artifacts import ArtifactRef
+    from cognitive_core.search import estimate, greedy_baseline
+
+    basis = refinery.proposal_basis()
+    champion = refinery.store.artifacts.read_json(ArtifactRef.from_dict(basis["comparator"]["ir"]))
+    contender, _ = greedy_baseline(champion)
+    return basis, contender, {"champion": list(estimate(champion)), "contender": list(estimate(contender)),
+                              "contender_ir_identical_to_champion": contender == champion}
+
+
+def _evidence_child(root, anchors):
+    from cognitive_core.compiled.package import build
+    from cognitive_core.compiled.schema import CONFIG
+    from cognitive_core.refine.service import Refinery
+
+    with Refinery.open(root, anchors=anchors) as refinery:
+        _, contender, _ = _contender(refinery)
+        begin = refinery.anchor.begin
+
+        def pause_after_intent(intent):
+            begin(intent)
+            print(json.dumps({"event_id": intent["event"]["event_id"],
+                              "command_key": intent["event"]["command_key"],
+                              "kind": intent["event"].get("kind")}, sort_keys=True), flush=True)
+            sys.stdin.read(1)
+
+        refinery.anchor.begin = pause_after_intent
+        with refinery.evidence_session() as session:
+            build(session, contender, CONFIG, key=CONTENDER_KEY, regime="supplied-coreir")
+
+
+def _kill_tree(pid):
+    import psutil
+
+    process = psutil.Process(pid)
+    owned = [process, *process.children(recursive=True)]
+    for item in owned:
+        item.kill()
+    psutil.wait_procs(owned, timeout=30)
+    return [item.pid for item in owned]
+
+
+def _anchor_view(anchors, store_id, location):
+    from cognitive_core.refine.anchor import AuthorityAnchor
+
+    path = Path(anchors) / (store_id + ".anchor.sqlite3")
+    identity = AuthorityAnchor.read_identity(path)
+    return identity, AuthorityAnchor(path, identity, location).snapshot()
+
+
+def _anchor_parity(refinery):
+    head = refinery.store.ledger.head()
+    current = refinery.anchor.snapshot()
+    if current["pending"] is not None or current["head"] != {"seq": head.seq, "event_hash": head.event_hash}:
+        raise RuntimeError("external authority anchor is not at exact parity with the ledger head")
+    return current["head"]
+
+
+def _post_adoption_continuation(root, anchors, store_id, promoted, transcript):
+    """Fresh post-adoption build/measure/proof/proposal on the live restored lineage."""
+    from cognitive_core import canonical
+    from cognitive_core.artifacts import ArtifactRef
+    from cognitive_core.compiled.package import build, measure
+    from cognitive_core.compiled.schema import CONFIG
+    from cognitive_core.errors import GuardViolation
+    from cognitive_core.proposers.development import development_proposal
+    from cognitive_core.refine.service import Refinery
+
+    with Refinery.open(root, anchors=anchors) as refinery:
+        before = _anchor_parity(refinery)
+        state = refinery.inspect()
+        consumed = len(refinery.store.ledger.subjects("refine/consumed/"))
+        confirmation = refinery.lab.record("state").data["confirmation_run"]
+
+    child_args = [sys.executable, str(Path(__file__).resolve()), "--evidence-child",
+                  "--root", str(root), "--anchors", str(anchors)]
+    process = subprocess.Popen(
+        child_args, env={k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "COGNITIVE_CORE_STORE")},
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
+    lines = queue.Queue()
+    threading.Thread(target=lambda: lines.put(process.stdout.readline()), daemon=True).start()
+    try:
+        raw = lines.get(timeout=600)
+        if not raw:
+            raise RuntimeError("evidence child exited before its write-ahead intent: " + process.stderr.read())
+        intent = json.loads(raw)
+        _, pending_view = _anchor_view(anchors, store_id, root)
+        pending = pending_view["pending"]
+        if (pending is None or pending["event"]["event_id"] != intent["event_id"]
+                or pending["event"]["command_key"] != intent["command_key"]
+                or pending["previous"] != before):
+            raise RuntimeError("evidence child did not stop after the exact durable anchor intent")
+        killed = _kill_tree(process.pid)
+        stdout, stderr = process.communicate(timeout=30)
+        transcript.append({"command": child_args, "intent": intent, "pending": pending,
+                           "killed_pids": killed, "returncode": process.returncode,
+                           "stdout": raw + stdout, "stderr": stderr,
+                           "killed_after_anchor_intent_before_ledger_commit": True})
+        if process.returncode == 0:
+            raise RuntimeError("evidence child unexpectedly completed instead of being killed")
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=30)
+
+    with Refinery.open(root, anchors=anchors) as refinery:
+        replayed = refinery.store.ledger.event_by_id(intent["event_id"])
+        keys = [event.command_key for event in refinery.store.ledger.events()]
+        if (replayed is None or replayed.command_key != intent["command_key"]
+                or keys.count(intent["command_key"]) != 1 or refinery.store.ledger.head().seq != before["seq"] + 1):
+            raise RuntimeError("killed evidence intent was not replayed exactly once on reopen")
+        recovered = _anchor_parity(refinery)
+    with Refinery.open(root, anchors=anchors) as refinery:
+        if _anchor_parity(refinery) != recovered:
+            raise RuntimeError("second reopen changed the recovered evidence lineage")
+        basis, contender, estimates = _contender(refinery)
+        if basis["comparator"]["ir"]["digest"] != CANDIDATE_IR or basis["root_ir"] != state["root_ir"]:
+            raise RuntimeError("controller basis is not the original root and exact promoted comparator")
+        with refinery.evidence_session() as session:
+            package = build(session, contender, CONFIG, key=CONTENDER_KEY, regime="supplied-coreir")
+        with refinery.evidence_session() as session:
+            receipt = measure(session, package, partition="development", key=CONTENDER_KEY)
+        measured = _anchor_parity(refinery)
+
+    with Refinery.open(root, anchors=anchors) as refinery:
+        if _anchor_parity(refinery) != measured:
+            raise RuntimeError("reopen changed the anchored post-adoption evidence")
+        with refinery.evidence_session() as session:
+            if (build(session, contender, CONFIG, key=CONTENDER_KEY, regime="supplied-coreir") != package
+                    or measure(session, package, partition="development", key=CONTENDER_KEY) != receipt):
+                raise RuntimeError("post-adoption build/measure replay was not idempotent")
+        if _anchor_parity(refinery) != measured:
+            raise RuntimeError("idempotent build/measure replay appended new evidence")
+        receipt_doc = refinery.store.artifacts.read_json(receipt, schema="binding.receipt/1")
+        run = refinery.store.plane.run(receipt_doc["run_id"])
+        proposing = refinery.store.ledger.event(run.created_seq)
+        if (run.state != "completed" or proposing.command_key
+                != "binding:v1:development:" + canonical.digest(CONTENDER_KEY)):
+            raise RuntimeError("post-adoption development run is not the exact frozen occurrence")
+        campaign = refinery.store.artifacts.put_json({
+            "schema": "refine.l6-continuation/1", "generator": "cognitive_core.search.greedy_baseline",
+            "start": basis["comparator"], "estimates": estimates, "occurrence": CONTENDER_KEY,
+        }, schema="refine.l6-continuation/1")
+        proposal = development_proposal(
+            refinery.store, basis, package=package, receipt=receipt, campaign=campaign,
+            provenance={"campaign_id": "l6-post-adoption-static-continuation",
+                        "producer": "scripts/record_refinement.py"})
+        try:
+            refinery.import_proposal(proposal)
+        except GuardViolation as exc:
+            rejection = str(exc)
+        else:
+            raise RuntimeError("static continuation unexpectedly improved the champion; review before promoting")
+        if "strictly improve" not in rejection or _anchor_parity(refinery) != measured:
+            raise RuntimeError("plateaued contender was not refused only by the strict objective")
+        executed = refinery.execute(EVENTS)
+        after = refinery.inspect()
+        if (executed["outputs"] != promoted["outputs"] or executed["package"] != promoted["package"]
+                or after["cycles"] != state["cycles"] or after["generation"] != state["generation"]
+                or after["comparator"] != state["comparator"]
+                or len(refinery.store.ledger.subjects("refine/consumed/")) != consumed
+                or refinery.lab.record("state").data["confirmation_run"] != confirmation):
+            raise RuntimeError("post-adoption evidence changed the executable authority or consumed looks")
+    return {
+        "basis": basis, "estimates": estimates, "package": package.to_dict(), "receipt": receipt.to_dict(),
+        "run_id": run.run_id, "run_state": run.state, "proposal_event_key": proposing.command_key,
+        "proposal": proposal.to_dict(), "campaign": campaign.to_dict(), "outcome": "plateau",
+        "rejection": rejection, "anchor_before": before, "anchor_after_replay": recovered,
+        "anchor_after_measure": measured, "killed_evidence_intent": intent,
+        "execution_after": executed, "cycles": after["cycles"], "generation": after["generation"],
+        "campaigns_consumed": consumed, "confirmation_run": confirmation,
+        "claim": "fresh frozen evidence path operates after adoption; the deterministic static "
+                 "continuation is a fixed point and is honestly refused, not a new search result",
+    }
+
+
+def _sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _environment():
+    import importlib.metadata
+
+    import cognitive_core
+
+    package = Path(cognitive_core.__file__).resolve().parent
+    return {
+        "python": sys.version, "implementation": platform.python_implementation(),
+        "executable": sys.executable, "platform": platform.platform(), "machine": platform.machine(),
+        "source_commit": os.environ.get("GITHUB_SHA"), "ci_run": os.environ.get("GITHUB_RUN_ID"),
+        "installed_package": str(package),
+        "installed_files": {path.relative_to(package).as_posix(): _sha256(path)
+                            for path in sorted(package.rglob("*.py"))},
+        "distributions": sorted(f"{item.metadata['Name']}=={item.version}"
+                                for item in importlib.metadata.distributions()),
+    }
+
+
+def _write_raw_archive(path, *, snapshot, anchor, proof, transcript):
+    """Retrievable evidence copy. The anchor is an inspection-only export, never a live authority."""
+    from cognitive_core import canonical
+    from cognitive_core.refine.backup import _read_manifest
+
+    members = {"l6-installed-proof.json": proof, "transcript.json": canonical.encode(transcript),
+               "environment.json": canonical.encode(_environment()),
+               "anchor-inspection.json": canonical.encode(anchor)}
+    files = {name: data for name, data in members.items()}
+    for item in sorted(Path(snapshot).rglob("*")):
+        if item.is_file():
+            files["snapshot/" + item.relative_to(snapshot).as_posix()] = item.read_bytes()
+    manifest = {
+        "schema": "refine.raw-evidence/1",
+        "authority": ("evidence copy only: the snapshot is the verified current backup at capture time and the "
+                      "anchor is a JSON export; active restore requires the independently retained live anchor "
+                      "and origin, so this archive cannot reset budgets, looks, releases or revocations"),
+        "files": {name: {"sha256": hashlib.sha256(data).hexdigest(), "length": len(data)}
+                  for name, data in sorted(files.items())},
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, data in sorted(files.items()):
+            archive.writestr(zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0)), data)
+        archive.writestr(zipfile.ZipInfo("manifest.json", (1980, 1, 1, 0, 0, 0)), canonical.encode(manifest))
+    check = Path(tempfile.mkdtemp(prefix="l6-raw-check-"))
+    try:
+        with zipfile.ZipFile(path) as archive:
+            archive.extractall(check)
+            stored = canonical.decode_canonical(archive.read("manifest.json"))
+        observed = {item.relative_to(check).as_posix(): {"sha256": _sha256(item), "length": item.stat().st_size}
+                    for item in check.rglob("*") if item.is_file() and item.name != "manifest.json"}
+        if stored != manifest or observed != manifest["files"]:
+            raise RuntimeError("raw L6 archive contents differ from their manifest")
+        _read_manifest(check / "snapshot")
+        subprocess.run(["git", "bundle", "list-heads", str(check / "snapshot" / "history.bundle")],
+                       check=True, capture_output=True)
+    finally:
+        shutil.rmtree(check)
+    return {"path": str(path), "sha256": _sha256(path), "manifest_sha256": canonical.digest(manifest),
+            "members": len(files) + 1}
+
+
+def _run(root, anchors, archive, work, output, raw_archive):
     import psutil
     from cognitive_core import canonical
     from cognitive_core.artifacts import ArtifactRef
@@ -258,12 +512,34 @@ def _run(root, anchors, archive, work, output):
             },
             "transcript": transcript,
         }
+        store_id = report["store_id"]
+    report["post_adoption_continuation"] = _post_adoption_continuation(
+        restored_root, anchors, store_id, promoted, transcript)
+    final_snapshot = work / "l6-final-snapshot"
+    with Refinery.open(restored_root, anchors=anchors) as refinery:
+        final_backup = backup(refinery, final_snapshot)
+        identity, anchor_state = _anchor_view(anchors, store_id, restored_root)
+        if anchor_state["head"] != final_backup["head"] or anchor_state["pending"] is not None:
+            raise RuntimeError("final snapshot is not current with the live authority anchor")
+    report["final_snapshot"] = final_backup
+    proof = canonical.encode(report)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_bytes(canonical.encode(report))
-    return {"proof": str(output), "lineage": report["lineage"],
-            "root_commit": report["root_commit"], "candidate_parameters": 1682,
+    output.write_bytes(proof)
+    anchor_export = {
+        "schema": "refine.anchor-inspection/1", "identity": identity, "state": anchor_state,
+        "live_anchor_file": Path(anchors).name + "/" + store_id + ".anchor.sqlite3",
+        "authority": "inspection-only JSON export; not an AuthorityAnchor database and not continuation authority",
+    }
+    raw = _write_raw_archive(raw_archive, snapshot=final_snapshot, anchor=anchor_export, proof=proof,
+                             transcript={"argv": sys.argv, "children": transcript})
+    continuation = report["post_adoption_continuation"]
+    return {"proof": str(output), "proof_sha256": _sha256(output), "raw_archive": raw,
+            "lineage": report["lineage"], "root_commit": report["root_commit"], "candidate_parameters": 1682,
             "campaigns_consumed": consumed, "restored_execution_equal": True,
-            "killed_after_git_before_completion": True}
+            "killed_after_git_before_completion": True,
+            "post_adoption": {"outcome": continuation["outcome"], "run_id": continuation["run_id"],
+                              "receipt": continuation["receipt"]["digest"],
+                              "anchor_after_measure": continuation["anchor_after_measure"]}}
 
 
 def main():
@@ -273,17 +549,24 @@ def main():
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--work", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--raw-archive", type=Path)
     parser.add_argument("--request")
     parser.add_argument("--promote-child", action="store_true")
+    parser.add_argument("--evidence-child", action="store_true")
     args = parser.parse_args()
     if args.promote_child:
         if not all((args.root, args.anchors, args.request)):
             parser.error("--promote-child requires --root, --anchors and --request")
         _crash_child(args.root, args.anchors, args.request)
         return
-    if not all((args.root, args.anchors, args.archive, args.work, args.output)):
-        parser.error("proof mode requires --root, --anchors, --archive, --work and --output")
-    print(json.dumps(_run(args.root, args.anchors, args.archive, args.work, args.output),
+    if args.evidence_child:
+        if not all((args.root, args.anchors)):
+            parser.error("--evidence-child requires --root and --anchors")
+        _evidence_child(args.root, args.anchors)
+        return
+    if not all((args.root, args.anchors, args.archive, args.work, args.output, args.raw_archive)):
+        parser.error("proof mode requires --root, --anchors, --archive, --work, --output and --raw-archive")
+    print(json.dumps(_run(args.root, args.anchors, args.archive, args.work, args.output, args.raw_archive),
                      sort_keys=True))
 
 
