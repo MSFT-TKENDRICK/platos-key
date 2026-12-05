@@ -108,6 +108,7 @@ def test_owned_process_kill_censors_once_and_continues_saved_frontier(tmp_path):
         line = lines.get(timeout=150)
         assert line, process.stderr.read()
         active = json.loads(line)
+        assert active["worker"]["ready_driver"]
         with Campaign.open(campaign, anchor=anchor) as c:
             completed = list(c.state["units"])
             frontier = c.state["arms"]["0"]["incumbent"]
@@ -145,3 +146,46 @@ def test_owned_process_kill_censors_once_and_continues_saved_frontier(tmp_path):
                 child.kill()
             process.kill()
             process.wait(timeout=15)
+
+
+def test_finish_projection_crash_reuses_durable_result_without_double_charge(tmp_path, monkeypatch):
+    from cognitive_core.campaign.journal import Journal
+    from cognitive_core.campaign import service
+    root, campaign, anchor = tmp_path / "lab", tmp_path / "campaign", tmp_path / "anchor.sqlite3"
+    confirmed(root)
+    original = Journal.save
+
+    def crash(self, event):
+        if event["kind"] == "UnitFinished":
+            raise RuntimeError("crash after projection before final checkpoint")
+        return original(self, event)
+
+    with Campaign.create(campaign, lab=root, anchor=anchor, seed=71, rounds=1, arms=[0]) as c:
+        with monkeypatch.context() as patch:
+            patch.setattr(Journal, "save", crash)
+            with pytest.raises(RuntimeError, match="after projection"):
+                c.run(max_units=1)
+    monkeypatch.setattr(service, "alive", lambda identity: False)
+    with Campaign.open(campaign, anchor=anchor) as c:
+        c.recover()
+        assert c.state["units"][0]["outcome"] == "completed"
+        assert c.state["units"][0]["cost"]["cpu_us"] is not None
+        final = c.inspect()
+        c.recover()
+        assert c.inspect() == final
+
+
+def test_creation_gap_rebuilds_allocation_provenance(tmp_path, monkeypatch):
+    root, campaign, anchor = tmp_path / "lab", tmp_path / "campaign", tmp_path / "anchor.sqlite3"
+    confirmed(root)
+    with monkeypatch.context() as patch:
+        def crash(*args):
+            raise RuntimeError("allocated but graph not yet projected")
+        patch.setattr(Campaign, "_project", crash)
+        with pytest.raises(RuntimeError, match="graph not yet"):
+            Campaign.create(campaign, lab=root, anchor=anchor, seed=71, rounds=1, arms=[0])
+    with Campaign.open(campaign, anchor=anchor) as c, Lab.open(root) as lab:
+        matches = [r for r in lab.store.graph.find_relations("Derive", {})
+                   if r["attributes"].get("campaign") == c.journal.identity
+                   and r["attributes"].get("stage") == "allocation"]
+        assert len(matches) == 1
