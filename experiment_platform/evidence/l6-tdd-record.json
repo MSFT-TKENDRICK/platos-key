@@ -1,0 +1,204 @@
+{
+  "schema": "layer-tdd-record/1",
+  "layer": "L6 versioned cost-only local refinement promotion",
+  "parent": {
+    "branch": "msft-tkendrick-measured-circuit-search-campaigns",
+    "commit": "ad9576013286918c4c039aa0d8b1e186b7645a73",
+    "pull_request": 5
+  },
+  "scope": {
+    "added_namespaces": ["cognitive_core/refine/", "cognitive_core/proposers/"],
+    "added_tests": [
+      "tests/test_refine_contract.py",
+      "tests/test_refine_registry.py",
+      "tests/test_refine_anchor.py",
+      "tests/test_refine_service.py",
+      "tests/test_l5_proposal_import.py"
+    ],
+    "other_changes": [
+      "pyproject.toml cognitive-core-refine console script",
+      "scripts/record_refinement.py",
+      "workflow installed L6 step and artifacts",
+      "docs/l6-refinement.md"
+    ],
+    "frozen_source_paths_changed": 0,
+    "existing_tests_changed": 0,
+    "check": "git diff --name-only ad95760 HEAD -- experiment_platform/src lists only refine/ and proposers/ files"
+  },
+  "inner_loops": [
+    {
+      "red_commit": "e6f6485",
+      "observed": "ModuleNotFoundError: No module named 'cognitive_core.refine'",
+      "green_commit": "bf5884e",
+      "proof": "versioned cost-only proposal contract: pinned original root, exact current comparator, strict lexicographic objective inside the immutable original-root envelope"
+    },
+    {
+      "kind": "feature_with_tests",
+      "commits": ["f23daab", "35120ea", "cb739c5", "c70d690"],
+      "observed": null,
+      "note": "tests were committed together with their implementation; no separately observed RED is claimed for these commits",
+      "proof": "replayable v2 registry events, write-ahead lineage anchor, adoption ownership-transfer fence, guarded promotion/crash/restore/revocation/rollback service and validated L5 finished-journal import"
+    },
+    {
+      "kind": "fix_with_regression_test",
+      "commit": "e29b862",
+      "observed": "release completion lost historical evidence refs on a second redeployment",
+      "proof": "regression test creates a second redeployment from a completed release; separate RED not committed"
+    },
+    {
+      "red_commit": "69ec3d8",
+      "observed": "GuardViolation: unanchored ledger event EntityDeclared after v2 ownership transfer (fresh frozen compiled.package.build/measure after adoption, then reopen)",
+      "green_commit": "3585d39",
+      "proof": "Refinery.evidence_session(): anchored write-ahead evidence ledger preserving original event kinds, occurrence keys and producer; crash before/after ledger commit replays exactly once; fresh post-adoption runs flow through development_proposal and import_proposal; concurrent replay race fixed with a regression test"
+    },
+    {
+      "red_commit": "c126746",
+      "observed": [
+        "AttributeError: AuthorityAnchor has no attribute 'finish_committed'",
+        "ledger event differs from its durable anchor intent",
+        "unanchored ledger event LabRevoked",
+        "DID NOT RAISE (evidence session accepted a foreign producer)",
+        "abandonment anchor cannot replay after Git state changed"
+      ],
+      "green_commit": "6342cc9",
+      "proof": "implementation-review findings 1-3 fixed: promote fences its Git ref transaction on unresolved anchored writes; optimistic anchor/ledger reconciliation; late finish accepted only inside the anchored prefix; evidence sessions accept only the replayable ledger producer"
+    }
+  ],
+  "outer_loops": [
+    {
+      "ci_run": 47543982300,
+      "observation": "adopted baseline fence state comparison failed in CI",
+      "refinement_commit": "f57a2e7",
+      "regression_test": "test_adopted_baseline_fence_accounts_for_the_v1_state_version"
+    },
+    {
+      "ci_run": 47544665479,
+      "observation": "NameError: EPOCH on ubuntu-latest / python 3.11",
+      "refinement_commit": "52d8b0a",
+      "regression_test": null
+    },
+    {
+      "ci_run": 47560195691,
+      "jobs": ["ubuntu-latest / python 3.11", "ubuntu-latest / python 3.13"],
+      "observation": "installed proof saw the killed evidence child exit with returncode 0",
+      "cause": "psutil wait reaped the direct child before Popen, so Popen got ECHILD",
+      "refinement_commit": "c66a571",
+      "verified_by": "both Ubuntu jobs green in CI 47562211168"
+    },
+    {
+      "ci_run": 47560195691,
+      "jobs": ["windows-latest / python 3.13"],
+      "observation": "sqlite3.OperationalError: disk I/O error reopening the ledger immediately after killing the promotion child",
+      "cause": "only the venv launcher PID was killed; communicate() returned at stdout EOF before the interpreter, killed asynchronously by the launcher job object, released its SQLite WAL handles",
+      "refinement_commit": "38e795f",
+      "refinement": "kill the root and all descendants, wait until every descendant has exited, let Popen reap the root, record killed_pids",
+      "verified_by": "windows-latest / python 3.13 green in CI 47562211168; local 25-iteration launcher kill/WAL reopen harness"
+    },
+    {
+      "ci_run": 47562211168,
+      "jobs": ["windows-latest / python 3.11 (job 145805840748)"],
+      "observation": "frozen L5 test_campaign.py::test_campaign_reopens_without_redo_and_rejects_stale_snapshot: subprocess.TimeoutExpired from campaign/meter.py process.wait(timeout=10) for unit-0004 after the worker had written its result and received the ACK",
+      "local_occurrences": [
+        "record_campaign unit-0136, source 8612e82, Windows ARM64 Python 3.13 venv",
+        "record_campaign unit-0069, source 38e795f, Windows ARM64 Python 3.13 venv"
+      ],
+      "local_conditions": "host CPU at 100% from unrelated concurrent workloads; the same machine completed the whole mirror in about 7 minutes earlier",
+      "status": "unfixed: frozen L5 source (campaign/meter.py, campaign/worker.py) is unchanged by L6",
+      "analysis": "the supervisor raises an uncaught TimeoutExpired when a completed, ACKed worker takes over 10 s to exit, instead of recording the unit; the exit delay cause is unproven",
+      "not_caused_by_l6": "the failing step runs before any L6 step, from unchanged L5 source and tests; the L6 diff adds only modules, a console script and later workflow steps",
+      "handling": "rerun the failed job; reported to the coordinator as a pre-existing frozen-L5 robustness defect"
+    }
+  ],
+  "implementation_review": {
+    "agent": "l6-impl-review",
+    "mode": "one bounded synchronous review of the real L6 implementation, separate from the earlier design review",
+    "findings": [
+      {
+        "id": 1,
+        "severity": "medium",
+        "summary": "promote ran its Git CAS without checking the anchor, so a peer's crashed abandon intent became unreplayable and wedged later opens",
+        "fail_closed": true
+      },
+      {
+        "id": 2,
+        "severity": "medium",
+        "summary": "non-atomic anchor snapshot versus ledger read and strict finish checks produced spurious concurrency failures",
+        "fail_closed": true
+      },
+      {
+        "id": 3,
+        "severity": "low",
+        "summary": "evidence appends accepted any producer, but replay reproduces only the ledger producer",
+        "fail_closed": true
+      }
+    ],
+    "resolution": "all three fixed: RED c126746, GREEN 6342cc9",
+    "script_and_workflow_verdict": "correct",
+    "limits": "a single bounded pass, not a formal proof; later script kill-race defects were found by CI outer loops, not by the review"
+  },
+  "final_local_focused_tests": {
+    "suites": ["tests/test_refine_anchor.py", "tests/test_refine_service.py", "tests/test_l5_proposal_import.py"],
+    "passed": 29,
+    "failed": 0,
+    "seconds": "624.30",
+    "source_commit": "6342cc9",
+    "note": "src/ and tests/ are unchanged after 6342cc9; L6 has 33 tests in total (3 contract, 1 registry, 4 anchor, 21 service, 4 L5 import)"
+  },
+  "installed_experiment": {
+    "script": "scripts/record_refinement.py",
+    "inputs": "the same job's real L5 run: historical lab, independently pinned refinement anchors and the l5-installed-run.zip archive from the same interpreter and environment",
+    "root": {
+      "parameters": 1825,
+      "rows": 623,
+      "edges": 1202,
+      "layers": 9,
+      "ir_sha256": "56cc8eecbd1e44212fdb0697d7db44fb28c7b80fee52c2d762e5edff3897d26f",
+      "package_sha256": "f747b73b410578cc9b0304f923c670a29a7250d98a825649ae6df5d111f00cca"
+    },
+    "promoted": {
+      "parameters": 1682,
+      "rows": 575,
+      "edges": 1107,
+      "layers": 9,
+      "weights_bytes": 14051,
+      "ir_sha256": "dd08589294ca95af3002c661d4be53da553a324df2b74ab727b28ec3615b7b1f",
+      "package_sha256": "6913a8368147ef0f2a4417b105dbe0b7a965d6299443b42859cdb6c280fb12cb",
+      "candidate_tree": "48a4b6b6e05998219c3f50fc502e3c4bd274e12d",
+      "trusted_loader_sha256": "f85b35eff701229b34b755ebdd508d6fe285bc30f50a3016ed8367010e6b4288"
+    },
+    "sequence": [
+      "adopt the completed L5 lineage's confirmed v1 root under an explicit v2 policy",
+      "independently rebuild and verify root and candidate bindings and recompute complete equivalence",
+      "commit real candidate and integration trees plus v2 registry",
+      "authorize the 1682 candidate once against the exact current main and comparator",
+      "kill the owned promotion process tree after the Git ref transaction and before ledger completion",
+      "reopen and reconcile twice with exactly one completion",
+      "activate and execute identical streams",
+      "forward-only rollback and re-promotion as operational paths, not optimization cycles",
+      "verified current backup, remove only the disposable lab, active restore elsewhere, reconcile and execute again",
+      "on the restored lineage: fresh post-adoption build and development evidence through Refinery.evidence_session, with a killed evidence child replayed exactly once",
+      "neutral greedy contender through development_proposal and import_proposal; it does not strictly improve the 1682 comparator, so the outcome is plateau",
+      "final verified snapshot whose head equals the live anchor head with no pending intent; raw evidence archive"
+    ],
+    "campaigns_consumed": 1,
+    "new_confirmations": 0,
+    "refinement_cycles": 1,
+    "per_job_identities": "each CI job's l6-<os>-<python> report and the delivery receipt record lineage, repo/store, commits, proof, authorization, operation and receipt ref",
+    "raw_evidence": "each CI job's l6-raw-<os>-<python> archive is an evidence copy, not live continuation authority"
+  },
+  "ci": {
+    "requirement": "final pushed head must pass all four Windows/Ubuntu Python 3.11/3.13 jobs and the unchanged genuine OverlayFS job",
+    "installed_proof": "each matrix job runs the real L5 campaign, then the L6 promotion, crash recovery, post-adoption continuation and active restore on that same lineage",
+    "final_head_run": "recorded in the delivery receipt after GitHub reports completion, not assumed green here"
+  },
+  "limits": [
+    "cost-only equivalence on the declared framed binary-state/input domain; no robustness or generalization claim",
+    "the promoted core ties the static greedy baseline; no search-superiority, meta-improver or inference-time claim",
+    "one L5 campaign unit has unknown actual CPU; no complete total-cost advantage claim",
+    "single trusted local operator/process; no malicious-owner isolation",
+    "an owner replacing both repository and external anchor is outside the trust boundary; no power-loss or distributed-atomicity claim",
+    "foreign Git drift fails closed and is not repaired automatically",
+    "frozen L5 supervisor can intermittently time out a completed worker's exit on Windows; observed, unfixed",
+    "new improvement after this promotion requires new generation work against the current comparator; that is L7"
+  ]
+}

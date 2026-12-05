@@ -209,3 +209,9 @@ The archive is an evidence copy. It cannot be actively restored on its own
 because the live SQLite anchor and origin are not in it, so it cannot reset
 budgets, looks, releases or revocations. Each CI lineage is disposable and is
 discarded with its runner.
+
+## Development record
+
+`evidence/l6-tdd-record.json` records the RED/GREEN commits, the CI outer
+loops, the bounded implementation-review findings and their fixes, and the
+observed but unfixed frozen-L5 Windows worker-exit timeout.
