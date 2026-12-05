@@ -172,15 +172,20 @@ def _decide(kind: str, view: StateView, p: dict):
         promotion = integration.data["mode"] == "promotion"
         release_refs = [*state.data["comparator_refs"], *intent.data["refs"]]
         candidate = view.require_subject(sid("candidate", integration.data["candidate"]))
+        target_release = candidate.data.get("target_release")
+        evidence = (view.require_subject(sid("evidence", intent.data["request"])).data["evidence"]
+                    if promotion else
+                    view.require_subject(sid("release", target_release), states=("completed",)).data["evidence"])
         authority_ancestry = ([*state.data["comparator_ancestry"], release_id]
                               if promotion else state.data["comparator_ancestry"])
         release = {"commit": intent.data["commit"], "request": intent.data["request"],
                    "ref": integration.data["package"], "refs": release_refs,
+                   "evidence": evidence,
                    "comparator": state.data["comparator"], "ancestry": release_refs,
                    "mode": integration.data["mode"], "generation": state.data["generation"] + 1,
                    "operation": p["operation"], "receipt_ref": intent.data["receipt_ref"],
                    "authority_ancestry": authority_ancestry,
-                   "target_release": candidate.data.get("target_release")}
+                   "target_release": target_release}
         view.require_absent(sid("release", release_id))
         return [PutSubject(intent.subject_id, intent.subject_kind, "completed", intent.data, intent.version),
                 _new("release", release_id, release, "completed"),

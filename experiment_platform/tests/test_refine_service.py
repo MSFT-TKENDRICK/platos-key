@@ -174,6 +174,11 @@ def test_forward_redeployment_evidence_replays_after_main_moves(promoted_root, t
         assert refinery.inspect()["cycles"] == 0
         assert refinery.inspect()["main"] == operation["commit"]
         assert refinery.record("evidence", "restore-root").data["evidence"] == evidence["evidence"]
+        release = refinery.record("release", "release-1").data
+        root_evidence = refinery.record("release", "root").data["evidence"]
+        assert release["evidence"] == root_evidence
+        redeployment = refinery.create_redeploy_candidate("replay-release", "release-1")
+        assert redeployment["proposal"] == root_evidence
 
 
 def test_revoked_original_root_oracle_blocks_inherited_serving(promoted_root, tmp_path):
