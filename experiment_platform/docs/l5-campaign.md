@@ -138,6 +138,9 @@ psutil samples the **process tree**, including Windows' real Python child behind
 its venv launcher. A CPU-burning child and timeout are positive controls.
 Units are microseconds and bytes; environment/hardware fingerprints are recorded.
 The ready-driver handshake makes the kill proof cover actual Python execution.
+Numeric DLLs load before the blocking stdin watcher: preserved Windows x64 CI
+stacks exposed a NumPy/CRT startup deadlock with the reverse order. Startup is
+still externally metered, and no NumPy/environment or frozen-source patch is used.
 Limits are sampled watchdog limits, not instantaneous kernel enforcement.
 
 Completed receipts report observed tree CPU up to the pre-ACK final sample and

@@ -37,11 +37,19 @@
       "observation": "Root psutil process CPU was 0 in a 250 ms CPU-burning positive control on Windows",
       "cause": "venv python.exe was a launcher; real Python work ran in its child",
       "refinement": "sample and terminate exact process tree, persist PID/create-time identities, never use os.times child zero",
-      "final_positive_control": {"cpu_us": 484375, "observed_processes": 2, "wall_us": 672107}
+      "final_positive_control": {"cpu_us": 531250, "observed_processes": 2, "wall_us": 720072}
     },
     {
       "observation": "Transient Windows PermissionError reading newly renamed worker result",
       "refinement": "retry only that transient read while continuing CPU/wall watchdog enforcement; no success fallback"
+    },
+    {
+      "observation": "Windows x64 CI workers timed out while local ARM64 and Linux passed",
+      "evidence": "CI run 47471802469 preserved faulthandler stacks: NumPy DLL initialization on the main thread, simultaneous blocking CRT stdin read in the EOF watcher",
+      "refinement_commit": "667d460",
+      "refinement": "load numeric DLLs before starting the blocking EOF watcher; externally meter startup and retain ready-driver/timeout controls without changing NumPy or any frozen bytes",
+      "local_targeted_regression": "2 passed after correction",
+      "diagnostics_commit": "1ba8ed8"
     },
     {
       "observation": "Bounded synchronous rubber-duck implementation review",
@@ -59,11 +67,12 @@
     }
   ],
   "final_local_focused_tests": {"passed": 31, "failed": 0, "seconds": "194.04"},
+  "local_full_suite_before_windows_DLL_fix": {"passed": 485, "skipped": 1, "seconds": "871.32", "skip": "separately authorized Linux OverlayFS job"},
   "installed_experiment": {
     "archive": "l5-installed-run.zip",
-    "archive_sha256": "e288f8d8d87064c36565d7fd5df4eef30cc754eecdfc24d46978e7656654b987",
-    "campaign_id": "8c946688fd614b388c9659c7e0d84203",
-    "spec_sha256": "62b991599133a8682bb41337961a73ab2d017b20ff16cbd1a6267b77382de158",
+    "archive_sha256": "e7f7f59959ebf188a0e08677c7fea5f9efc779040c200e6146218bd58f618cee",
+    "campaign_id": "b845faf1f560424d97e774ffe92f020c",
+    "spec_sha256": "8d6a9b71e2a24f6fd0caf735050f2158e33e3096bf859cf12e0586b88c2b9737",
     "sdk": "openfeature-sdk==0.10.0",
     "sdk_source_sha256": "5545424fd0dfe175f3e96aed5136ba424f6a719deae611740e8590f06465db98",
     "baseline_setup": "historical package/loader verified but environment differed; one explicitly declared engineering fixture established before search; reviewed rerun reused that same already-confirmed baseline without another look",
@@ -81,21 +90,21 @@
       "package_sha256": "6913a8368147ef0f2a4417b105dbe0b7a965d6299443b42859cdb6c280fb12cb",
       "ir_sha256": "dd08589294ca95af3002c661d4be53da553a324df2b74ab727b28ec3615b7b1f",
       "proof_sha256": "7b7059c809ce2d3583ee95e858e357464e9981aa3f4c5abe1c4cb5dbb3a148aa",
-      "development_receipt_sha256": "50fe080549cf11e976fd30e4e176fb97e2a0976b5c77d6f81d662d54d1f5dc43",
+      "development_receipt_sha256": "f2f57cc64481b13e92d14edd006918ff99a3da5767d635db0f798688e7180726",
       "development": {"correct": 416, "total": 416},
       "coverage": {"framed_tokens": 324, "endpoint_obligations": 21708, "supported_assignments": 2139404, "max_support": 15, "full_states_per_token": "18446744073709551616"}
     },
     "static_baseline_parameters": 1682,
     "interpretation": "143-parameter structural gain over confirmed root; ties greedy static baseline; later rounds plateau; no meta-improver or inference-speed win",
-    "closure_bytes": {"baseline_package": 96768, "best_package": 94937, "whole_experiment_artifacts": 2245440},
-    "measured_worker_cpu_us": 55671875,
-    "measured_preflight_cpu_us": 1031250,
-    "recorded_controller_cpu_us": 58968750,
+    "closure_bytes": {"baseline_package": 96768, "best_package": 94937, "whole_experiment_artifacts": 2245461},
+    "measured_worker_cpu_us": 75281250,
+    "measured_preflight_cpu_us": 1312500,
+    "recorded_controller_cpu_us": 83515625,
     "unknown_actual_cpu_units": 1,
-    "admission_cpu_debit_us": 175671875,
+    "admission_cpu_debit_us": 220109375,
     "censored_cpu_reservation_us": 60000000,
     "cost_claim": "admission debit includes a reservation, NOT complete measured CPU; no complete-cost advantage claim",
-    "timeout": {"outcome": "timeout", "cpu_us": null, "observed_cpu_lower_us": 93750, "wall_us": 247213},
+    "timeout": {"outcome": "timeout", "cpu_us": null, "observed_cpu_lower_us": 125000, "wall_us": 246572},
     "restart": {
       "actual_supervisor_killed": true, "actual_ready_driver_observed_dead": true,
       "rng_frontier_retrieval_preserved": true, "completed_artifacts_stable": true,
