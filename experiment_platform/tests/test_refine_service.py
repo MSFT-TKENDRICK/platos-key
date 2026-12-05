@@ -6,7 +6,7 @@ from cognitive_core.broker.service import Lab
 from cognitive_core.artifacts import ArtifactRef
 from cognitive_core.broker.events import sid as lab_sid
 from cognitive_core.compiled.ir import binding_ir
-from cognitive_core.compiled.package import build
+from cognitive_core.compiled.package import build, measure
 from cognitive_core.compiled.schema import CONFIG
 from cognitive_core.broker.git import closure
 from cognitive_core.errors import GuardViolation
@@ -167,6 +167,164 @@ def test_post_adoption_controller_evidence_is_anchored_and_proposable(promoted_r
         assert imported["comparator"] == "root"
         assert reopened.execute([{"operation": "add", "source": 1, "target": 3},
                                  {"operation": "query", "source": 1, "target": 3}])["outputs"]
+
+
+_KILL_AFTER_EVIDENCE_INTENT = """
+import os, sys
+from cognitive_core.compiled.package import build
+from cognitive_core.compiled.schema import CONFIG
+from cognitive_core.compiled.ir import binding_ir
+from cognitive_core.refine.service import Refinery
+from cognitive_core.search import greedy_baseline
+
+smaller, _ = greedy_baseline(binding_ir())
+with Refinery.open(sys.argv[1], anchors=sys.argv[2]) as refinery:
+    begin = refinery.anchor.begin
+
+    def begin_then_die(intent):
+        begin(intent)
+        print(intent["event"]["event_id"], intent["event"]["command_key"], flush=True)
+        os._exit(41)
+
+    refinery.anchor.begin = begin_then_die
+    with refinery.evidence_session() as session:
+        build(session, smaller, CONFIG, key="killed-contender", regime="supplied-coreir")
+"""
+
+
+def test_killed_post_adoption_evidence_intent_replays_exactly_once(promoted_root, tmp_path):
+    import subprocess
+    import sys
+
+    from cognitive_core.search import greedy_baseline
+
+    anchors = tmp_path / "anchors"
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        before = refinery.store.ledger.head()
+    killed = subprocess.run([sys.executable, "-c", _KILL_AFTER_EVIDENCE_INTENT, str(promoted_root), str(anchors)],
+                            capture_output=True, text=True, timeout=120)
+    assert killed.returncode == 41, killed.stderr
+    event_id, command_key = killed.stdout.split()
+    with Refinery.open(promoted_root, anchors=anchors) as recovered:
+        assert recovered.store.ledger.head().seq == before.seq + 1
+        assert recovered.store.ledger.event_by_id(event_id).command_key == command_key
+        assert recovered.anchor.snapshot()["pending"] is None
+        smaller, _ = greedy_baseline(binding_ir())
+        with recovered.evidence_session() as session:
+            first = build(session, smaller, CONFIG, key="killed-contender", regime="supplied-coreir")
+        with recovered.evidence_session() as session:
+            assert build(session, smaller, CONFIG, key="killed-contender", regime="supplied-coreir") == first
+        keys = [event.command_key for event in recovered.store.ledger.events()]
+        assert keys.count(command_key) == 1
+        assert len(keys) == len(set(keys))
+        head = recovered.store.ledger.head()
+        assert recovered.anchor.snapshot()["head"] == {"seq": head.seq, "event_hash": head.event_hash}
+
+
+class _WorkerStopped(BaseException):
+    pass
+
+
+def test_post_adoption_evidence_censors_stopped_runs_and_refuses_authority_writes(
+        promoted_root, tmp_path, monkeypatch):
+    from cognitive_core import canonical
+    from cognitive_core.binding.epoch import EPOCH
+    from cognitive_core.binding.protocol import recover_interrupted
+    from cognitive_core.compiled import package as compiled_package
+    from cognitive_core.proposers.development import development_proposal
+
+    anchors = tmp_path / "anchors"
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        basis = refinery.proposal_basis()
+        with refinery.evidence_session() as session:
+            package = build(session, binding_ir(), CONFIG, key="stopped", regime="supplied-coreir")
+
+            def stopped(*_args):
+                raise _WorkerStopped()
+
+            monkeypatch.setattr(compiled_package, "predict", stopped)
+            with pytest.raises(_WorkerStopped):
+                measure(session, package, partition="development", key="stopped")
+            monkeypatch.undo()
+            with pytest.raises(GuardViolation, match="explicit censor recovery"):
+                measure(session, package, partition="development", key="stopped")
+            proposal_key = "binding:v1:development:" + canonical.digest("stopped")
+            run_id = next(event.payload["run_id"] for event in session.ledger.events()
+                          if event.command_key == proposal_key)
+            receipt = recover_interrupted(session, run_id, reason="controller worker stopped")
+            assert session.plane.run(run_id).state == "censored"
+            assert session.plane.attempts(run_id)[0].outcome == "censored"
+
+            head = session.ledger.head()
+            spec = ArtifactRef.from_dict(session.plane.run(run_id).spec.to_dict())
+            refused = [
+                ("RefineProposed", {"forged": True}, "refine:forged"),
+                ("LabRevoked", {"ref": spec.to_dict()}, "forged-revocation"),
+                ("EntityDeclared", {"entity_id": "binding/Nomination/" + "0" * 64, "entity_kind": "Nomination"},
+                 "binding/Nomination/" + "0" * 64),
+                ("RunProposed", {"spec": spec.to_dict(), "epoch_id": EPOCH}, "binding:v1:confirmation:second-look"),
+            ]
+            for kind, payload, key in refused:
+                with pytest.raises(GuardViolation):
+                    session.ledger.append(kind, payload, command_key=key)
+            assert session.ledger.head() == head
+        assert refinery.anchor.snapshot()["pending"] is None
+
+    with Refinery.open(promoted_root, anchors=anchors) as reopened:
+        campaign = reopened.store.artifacts.put_json({"schema": "test.controller-generation/1"},
+                                                     schema="test.controller-generation/1")
+        proposal = development_proposal(reopened.store, basis, package=package, receipt=receipt,
+                                        campaign=campaign, provenance={"campaign_id": "test-controller"})
+        with pytest.raises(GuardViolation, match="exact passing development receipt"):
+            reopened.import_proposal(proposal)
+
+
+def test_direct_frozen_build_outside_the_evidence_session_still_fails_closed(promoted_root, tmp_path):
+    from cognitive_core.search import greedy_baseline
+
+    anchors = tmp_path / "anchors"
+    smaller, _ = greedy_baseline(binding_ir())
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        build(refinery.store, smaller, CONFIG, key="unanchored-contender", regime="supplied-coreir")
+    with pytest.raises(GuardViolation, match="unanchored ledger event"):
+        Refinery.open(promoted_root, anchors=anchors)
+
+
+def test_failed_refinement_append_leaves_no_pending_anchor_intent(promoted_root, tmp_path):
+    anchors = tmp_path / "anchors"
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        head = refinery.store.ledger.head()
+        with pytest.raises(Exception):
+            refinery._emit("RefineProposed", {"malformed": True}, "malformed-proposal")
+        assert refinery.anchor.snapshot()["pending"] is None
+        assert refinery.store.ledger.head() == head
+        assert refinery.inspect()["lineage"]
+    with Refinery.open(promoted_root, anchors=anchors) as reopened:
+        assert reopened.store.ledger.head() == head
+
+
+def test_reconciler_rereads_an_intent_its_owner_settled_while_it_waited(promoted_root, tmp_path):
+    anchors = tmp_path / "anchors"
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        reference = ArtifactRef.from_dict(refinery.record("state").data["root"])
+        seen, begin = [], refinery.anchor.begin
+        refinery.anchor.begin = lambda intent: (seen.append(intent), begin(intent))[1]
+        with pytest.raises(Exception):
+            refinery._emit("RefineProposed", {"malformed": True}, "abandoned-by-owner")
+        refinery.revoke(reference, reason="Committed and finished by its owner")
+    abandoned, committed = seen
+    with Refinery.open(promoted_root, anchors=anchors) as observer:
+        head = observer.anchor.snapshot()["head"]
+        assert observer._replay_pending(committed) is True
+        assert observer._replay_pending(abandoned) is False
+        assert observer.anchor.snapshot()["head"] == head
+        assert observer.anchor.snapshot()["pending"] is None
+        assert observer.inspect()["lineage"]
 
 
 def test_v1_loader_rejects_a_v2_registry_tree(promoted_root):

@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,7 +23,14 @@ from .contract import (
     objective, require_improvement, validate_proposal, validate_within_root_envelope,
 )
 from .events import STATE, live, refs as event_refs, sid
+from .evidence import EVIDENCE_KINDS, AnchoredLedger, admit_evidence, settle_intent
 from .registry import refine_registry
+
+_EMITTED_KINDS = frozenset({
+    "RefineAdopted", "RefineProposed", "RefineCandidate", "RefineRedeployCandidate", "RefineIntegration",
+    "RefineEvidence", "RefineAuthorized", "RefineIntent", "RefineCompleted", "RefineAbandoned",
+    "RefineActivated", "LabRevoked",
+})
 
 
 def _utc_now() -> str:
@@ -139,44 +147,8 @@ class Refinery:
             expected = pending["event"]
             event = self.store.ledger.event_by_id(expected["event_id"])
             if event is None:
-                if self.store.ledger.head().seq != pending["previous"]["seq"] \
-                        or self.store.ledger.head().event_hash != pending["previous"]["event_hash"]:
-                    raise GuardViolation("ledger advanced without the anchored event; lineage is ambiguous")
-                if expected["kind"] == "RefineAbandoned":
-                    operation = expected["payload"]["operation"]
-                    intent = self.record("operation", operation).data
-                    state = self.record("state").data
-                    if (state["pending"] != operation
-                            or self.repo.resolve(intent["receipt_ref"], missing=True) is not None
-                            or self.repo.resolve("refs/heads/main") != intent["base"]):
-                        raise GuardViolation("abandonment anchor cannot replay after Git state changed")
-                elif expected["kind"] == "RefineAdopted":
-                    payload = expected["payload"]
-                    old_state = self.lab.record("state").data
-                    promotion = self.lab.record("promotion", payload["root_promotion"]).data
-                    if (old_state["pending"] or old_state["active"] != payload["root_promotion"]
-                            or old_state["main"] != payload["main"]
-                            or self.repo.resolve("refs/heads/main") != payload["main"]
-                            or self.repo.resolve(promotion["receipt_ref"], missing=True) != payload["main"]):
-                        raise GuardViolation("adoption anchor cannot replay after the historical root changed")
-                elif expected["kind"] == "RefineCompleted":
-                    operation = expected["payload"]["operation"]
-                    intent = self.record("operation", operation).data
-                    state = self.record("state").data
-                    if (state["pending"] != operation
-                            or self.repo.resolve(intent["receipt_ref"], missing=True) != intent["commit"]
-                            or self.repo.resolve("refs/heads/main") != intent["commit"]):
-                        raise GuardViolation("completion anchor cannot replay without the exact Git receipt/main")
-                self._hooks["event"] = expected
-                try:
-                    self.store.ledger.append(expected["kind"], expected["payload"],
-                                             effective_at=expected["effective_at"],
-                                             caused_by=expected["caused_by"],
-                                             supersedes=expected["supersedes"],
-                                             command_key=expected["command_key"],
-                                             producer=expected["producer"])
-                finally:
-                    self._hooks.pop("event", None)
+                if not self._replay_pending(pending):
+                    return self._sync_anchor()
                 event = self.store.ledger.event_by_id(expected["event_id"])
                 if event is None:
                     raise GuardViolation("anchored event replay produced no durable ledger event")
@@ -197,6 +169,67 @@ class Refinery:
             raise GuardViolation(f"unanchored ledger event {event.kind} after v2 ownership transfer")
         if self.store.ledger.head() != ledger_head:
             raise GuardViolation("ledger changed during refinement anchor reconciliation")
+
+    def _replay_pending(self, pending):
+        """Replay one absent write-ahead event under the ledger lock, only for supported kinds.
+
+        Returns False when the intent's owner settled it while this process waited for the lock,
+        so the caller re-reads the anchor instead of replaying or failing on a stale intent.
+        """
+        expected = pending["event"]
+        with self.store.ledger.transact() as txn:
+            if self.store.ledger.event_by_id(expected["event_id"]) is not None:
+                return True
+            if self.anchor.snapshot()["pending"] != pending:
+                return False
+            head = self.store.ledger.head()
+            if {"seq": head.seq, "event_hash": head.event_hash} != pending["previous"]:
+                raise GuardViolation("ledger advanced without the anchored event; lineage is ambiguous")
+            if (expected["kind"] in _EMITTED_KINDS and expected["producer"] == "local-refinery/2"
+                    and str(expected["command_key"]).startswith("refine:")):
+                self._require_replayable_emit(expected)
+            elif expected["kind"] in EVIDENCE_KINDS and expected["producer"] == self.store.ledger.producer:
+                admit_evidence(expected["kind"], expected["payload"], expected["command_key"],
+                               caused_by=expected["caused_by"], supersedes=expected["supersedes"],
+                               effective_at=expected["effective_at"], view=txn.view,
+                               ledger=self.store.ledger, artifacts=self.store.artifacts)
+            else:
+                raise GuardViolation("anchored intent is not a replayable refinement or evidence event")
+            self._hooks["event"] = expected
+            try:
+                txn.append(expected["kind"], expected["payload"], effective_at=expected["effective_at"],
+                           caused_by=expected["caused_by"], supersedes=expected["supersedes"],
+                           command_key=expected["command_key"], producer=expected["producer"])
+            finally:
+                self._hooks.pop("event", None)
+        return True
+
+    def _require_replayable_emit(self, expected):
+        if expected["kind"] == "RefineAbandoned":
+            operation = expected["payload"]["operation"]
+            intent = self.record("operation", operation).data
+            state = self.record("state").data
+            if (state["pending"] != operation
+                    or self.repo.resolve(intent["receipt_ref"], missing=True) is not None
+                    or self.repo.resolve("refs/heads/main") != intent["base"]):
+                raise GuardViolation("abandonment anchor cannot replay after Git state changed")
+        elif expected["kind"] == "RefineAdopted":
+            payload = expected["payload"]
+            old_state = self.lab.record("state").data
+            promotion = self.lab.record("promotion", payload["root_promotion"]).data
+            if (old_state["pending"] or old_state["active"] != payload["root_promotion"]
+                    or old_state["main"] != payload["main"]
+                    or self.repo.resolve("refs/heads/main") != payload["main"]
+                    or self.repo.resolve(promotion["receipt_ref"], missing=True) != payload["main"]):
+                raise GuardViolation("adoption anchor cannot replay after the historical root changed")
+        elif expected["kind"] == "RefineCompleted":
+            operation = expected["payload"]["operation"]
+            intent = self.record("operation", operation).data
+            state = self.record("state").data
+            if (state["pending"] != operation
+                    or self.repo.resolve(intent["receipt_ref"], missing=True) != intent["commit"]
+                    or self.repo.resolve("refs/heads/main") != intent["commit"]):
+                raise GuardViolation("completion anchor cannot replay without the exact Git receipt/main")
 
     def abandon_uncommitted_anchor_write(self, *, reason):
         if self.anchor is None:
@@ -292,39 +325,79 @@ class Refinery:
         self._sync_anchor()
         command_key = "refine:" + key
         replay = None
-        with self.store.ledger.transact() as txn:
-            replay = next((event for event in self.store.ledger.events()
-                           if event.command_key == command_key), None)
-            if replay is not None:
-                if (replay.kind != kind or replay.payload != payload
-                        or replay.producer != "local-refinery/2" or replay.effective_at is not None
-                        or replay.caused_by or replay.supersedes):
-                    raise GuardViolation("refinement idempotency key was already used for different content")
-            else:
-                if guard is not None:
-                    guard(txn.view)
-                head = self.store.ledger.head()
-                previous = {"seq": head.seq, "event_hash": head.event_hash}
-                if self.anchor.snapshot()["head"] != previous:
-                    raise GuardViolation("ledger advanced after the anchored event preflight")
-                event_id = str(uuid.uuid4())
-                recorded_at = _utc_now()
-                if head.seq:
-                    last = self.store.ledger.event(head.seq)
-                    if recorded_at < last.recorded_at:
-                        recorded_at = last.recorded_at
-                event_data = _event_record(event_id, kind, payload, recorded_at, command_key)
-                self.anchor.begin({"previous": previous, "event": event_data})
-                self._hooks["event"] = event_data
-                try:
-                    result = txn.append(kind, payload, command_key=command_key, producer="local-refinery/2")
-                finally:
-                    self._hooks.pop("event", None)
+        begun = None
+        try:
+            with self.store.ledger.transact() as txn:
+                replay = next((event for event in self.store.ledger.events()
+                               if event.command_key == command_key), None)
+                if replay is not None:
+                    if (replay.kind != kind or replay.payload != payload
+                            or replay.producer != "local-refinery/2" or replay.effective_at is not None
+                            or replay.caused_by or replay.supersedes):
+                        raise GuardViolation("refinement idempotency key was already used for different content")
+                else:
+                    if guard is not None:
+                        guard(txn.view)
+                    head = self.store.ledger.head()
+                    previous = {"seq": head.seq, "event_hash": head.event_hash}
+                    if self.anchor.snapshot()["head"] != previous:
+                        raise GuardViolation("ledger advanced after the anchored event preflight")
+                    event_id = str(uuid.uuid4())
+                    recorded_at = _utc_now()
+                    if head.seq:
+                        last = self.store.ledger.event(head.seq)
+                        if recorded_at < last.recorded_at:
+                            recorded_at = last.recorded_at
+                    event_data = _event_record(event_id, kind, payload, recorded_at, command_key)
+                    intent = {"previous": previous, "event": event_data}
+                    self.anchor.begin(intent)
+                    begun = intent
+                    self._hooks["event"] = event_data
+                    try:
+                        result = txn.append(kind, payload, command_key=command_key, producer="local-refinery/2")
+                    except BaseException:
+                        self.anchor.abandon_uncommitted("refinement event append failed before commit",
+                                                        observed_head=previous)
+                        begun = None
+                        raise
+                    finally:
+                        self._hooks.pop("event", None)
+        except BaseException:
+            if begun is not None:
+                settle_intent(self.store.ledger, self.store.ledger.transact, self.anchor, begun)
+            raise
         if replay is not None:
             self._sync_anchor()
             return replay
-        self.anchor.finish(result.event)
+        self.anchor.finish(self.store.ledger.event_by_id(result.event.event_id))
         return result.event
+
+    def proposal_basis(self):
+        """Snapshot the pinned root and exact current comparator a controller must propose against."""
+        self._sync_anchor()
+        state = self.record("state").data
+        comparator = self.record("release", state["comparator"])
+        return {"schema": "refine.proposal-basis/1", "lineage": state["lineage"], "root_ir": state["root_ir"],
+                "comparator": {"release": state["comparator"], "ir": self._current_ir(comparator).to_dict()}}
+
+    @contextmanager
+    def evidence_session(self):
+        """Yield a store for frozen development compile/measure writes after adoption.
+
+        Each new ledger event is write-ahead anchored with its original frozen kind, payload and
+        command key; only development compile/evaluation evidence is admitted. The session grants
+        no proposal, release or confirmation authority: every result must still pass
+        ``import_proposal`` and the later authority stages.
+        """
+        self._sync_anchor()
+        self.record("state")
+        ledger = AnchoredLedger.attach(self.store, self.anchor)
+        try:
+            yield ExperimentStore(self.store.root, self.store.manifest, ledger, self.store.artifacts,
+                                  self.store.registry, self.store.schema)
+        finally:
+            ledger.close()
+        self._sync_anchor()
 
     def inspect(self):
         state = self.record("state")
@@ -343,7 +416,7 @@ class Refinery:
             "cognitive_core.broker.git", "cognitive_core.broker.events", "cognitive_core.broker.service",
             "cognitive_core.compiled.package", "cognitive_core.equiv", "cognitive_core.refine.anchor",
             "cognitive_core.refine.backup", "cognitive_core.refine.contract", "cognitive_core.refine.events",
-            "cognitive_core.refine.registry", "cognitive_core.refine.service",
+            "cognitive_core.refine.evidence", "cognitive_core.refine.registry", "cognitive_core.refine.service",
         )
         return _sources(self.store, list(modules))
 
