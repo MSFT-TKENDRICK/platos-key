@@ -327,6 +327,102 @@ def test_reconciler_rereads_an_intent_its_owner_settled_while_it_waited(promoted
         assert observer.inspect()["lineage"]
 
 
+def test_promote_refuses_its_git_transaction_while_an_anchored_write_is_unresolved(promoted_root, tmp_path):
+    anchors = tmp_path / "anchors"
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        _prepare_root_redeployment(refinery, "contended-root")
+        intent = refinery.intent("contended-root")
+        check_live, begin = refinery._check_live, refinery.anchor.begin
+
+        def peer_dies_after_its_abandonment_intent(pending):
+            begin(pending)
+            raise _WorkerStopped()
+
+        def peer_abandons_after_the_last_unlocked_live_check(references):
+            refinery._check_live = check_live
+            check_live(references)
+            refinery.anchor.begin = peer_dies_after_its_abandonment_intent
+            try:
+                with pytest.raises(_WorkerStopped):
+                    refinery.abandon(intent["operation"], reason="Peer stopped before its ledger commit")
+            finally:
+                refinery.anchor.begin = begin
+
+        refinery._check_live = peer_abandons_after_the_last_unlocked_live_check
+        with pytest.raises(GuardViolation, match="unresolved"):
+            refinery.promote("contended-root")
+        assert refinery.repo.resolve("refs/heads/main") == intent["base"]
+        assert refinery.repo.resolve(intent["receipt_ref"], missing=True) is None
+    with Refinery.open(promoted_root, anchors=anchors) as recovered:
+        assert recovered.record("operation", intent["operation"]).state == "abandoned"
+        assert [event.kind for event in recovered.store.ledger.events()].count("RefineAbandoned") == 1
+        assert recovered.anchor.snapshot()["pending"] is None
+
+
+def test_owner_finish_after_a_peer_settled_its_event_and_began_another_is_not_a_failure(
+        promoted_root, tmp_path):
+    anchors = tmp_path / "anchors"
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        first, second = (refinery.store.artifacts.put_json({"revocable": n}, schema="test.revocable/1")
+                         for n in (1, 2))
+        finish = refinery.anchor.finish
+
+        def peer_runs_before_the_owner_finishes(event):
+            refinery.anchor.finish = finish
+            with Refinery.open(promoted_root, anchors=anchors) as peer:
+                peer.anchor.finish = lambda _event: None
+                peer.revoke(second, reason="Peer commits but has not finished its anchor yet")
+            return finish(event)
+
+        refinery.anchor.finish = peer_runs_before_the_owner_finishes
+        assert refinery.revoke(first, reason="Owner finishes after its peer moved on")
+        assert refinery.inspect()["lineage"]
+        head = refinery.store.ledger.head()
+        state = refinery.anchor.snapshot()
+        assert state["pending"] is None
+        assert state["head"] == {"seq": head.seq, "event_hash": head.event_hash}
+        revoked = [event.payload["ref"] for event in refinery.store.ledger.events() if event.kind == "LabRevoked"]
+        assert revoked == [first.to_dict(), second.to_dict()]
+
+
+def test_reader_whose_anchor_snapshot_predates_a_committed_write_rereads_it(promoted_root, tmp_path):
+    anchors = tmp_path / "anchors"
+    with Refinery.open(promoted_root, anchors=anchors) as reader:
+        reader.adopt("root", reason="Opt in to verified local cost-only refinement")
+        revocable = reader.store.artifacts.put_json({"revocable": 3}, schema="test.revocable/1")
+        ledger_head = reader.store.ledger.head
+
+        def writer_commits_between_the_anchor_and_ledger_reads():
+            reader.store.ledger.head = ledger_head
+            with Refinery.open(promoted_root, anchors=anchors) as writer:
+                writer.revoke(revocable, reason="Writer commits after the reader's anchor snapshot")
+            return ledger_head()
+
+        reader.store.ledger.head = writer_commits_between_the_anchor_and_ledger_reads
+        reader._sync_anchor()
+        head = reader.store.ledger.head()
+        assert reader.anchor.snapshot()["head"] == {"seq": head.seq, "event_hash": head.event_hash}
+        assert reader.store.ledger.event(head.seq).kind == "LabRevoked"
+
+
+def test_evidence_session_refuses_a_foreign_producer_before_its_anchor_intent(promoted_root, tmp_path):
+    anchors = tmp_path / "anchors"
+    entity = "numeric/CompilerConfig/" + "1" * 64
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        head = refinery.store.ledger.head()
+        with refinery.evidence_session() as session:
+            with pytest.raises(GuardViolation, match="producer"):
+                session.ledger.append(
+                    "EntityDeclared",
+                    {"entity_id": entity, "entity_kind": "CompilerConfig", "artifact": None, "attributes": {}},
+                    command_key=entity, producer="foreign-controller/1")
+        assert refinery.store.ledger.head() == head
+        assert refinery.anchor.snapshot()["pending"] is None
+
+
 def test_v1_loader_rejects_a_v2_registry_tree(promoted_root):
     with Lab.open(promoted_root) as lab:
         integration = lab.record("integration", "root").data
