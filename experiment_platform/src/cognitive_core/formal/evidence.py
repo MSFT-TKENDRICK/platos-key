@@ -3,7 +3,6 @@
 import copy
 import hashlib
 import json
-import os
 from pathlib import Path
 import platform
 import re
@@ -13,6 +12,7 @@ from importlib.resources import files
 import zipfile
 
 import numpy as np
+from numpy._core import _multiarray_umath
 import psutil
 
 from .. import canonical
@@ -141,6 +141,12 @@ def result(record, *, positive, expected_count=None):
     return report
 
 
+def _binary_snapshot(state):
+    if any(value not in (0, 1) for value in state):
+        raise FormalFailure("nonbinary runtime state")
+    return [int(value) for value in state]
+
+
 def runtime_bridge(subject):
     """Engineering examples; intentionally never labeled a universal IEEE proof."""
     events = [("add", 0, 1), ("add", 1, 2), ("query", 0, 2), ("remove", 1, 2),
@@ -167,8 +173,8 @@ def runtime_bridge(subject):
             fresh = Episode(subject.ir, subject.weights, mode)
             if any(fresh.state) or fresh.step(("query", 0, 2)) != (1, 1, 0):
                 raise FormalFailure("fresh episode reset witness failed")
-            resets.append(list(fresh.state))
-        records[mode] = {"events": events, "outputs": outputs, "final_state": state,
+            resets.append(_binary_snapshot(fresh.state))
+        records[mode] = {"events": events, "outputs": outputs, "final_state": _binary_snapshot(state),
                          "malformed_preserved_state": 3, "fresh_resets": resets}
     # Cancellation without an absolute-sum bound is insufficient for arbitrary reduction order.
     bad_terms = np.asarray([2**24, 1, -(2**24), -1], dtype=np.float32)
@@ -181,6 +187,7 @@ def runtime_bridge(subject):
         "terms": [2**24, 1, -(2**24), -1], "integer_sum": 0, "sequential_binary32_sum": -1},
         "python": platform.python_version(), "numpy": np.__version__,
         "python_executable_sha256": digest(Path(sys.executable).read_bytes()),
+        "numpy_core_sha256": digest(Path(_multiarray_umath.__file__).read_bytes()),
         "numeric": "vector float32; scalar Python binary64 stored in array('f'); binary integer range only"}
 
 
@@ -235,7 +242,7 @@ def check(verus, archive, output, *, timeout=90):
         _json(output / "receipt.json", receipt)
         (output / "receipt.sha256").write_text(digest((output / "receipt.json").read_bytes()) + "\n")
         return receipt
-    except (FormalFailure, OSError, ValueError) as exc:
+    except (OSError, ValueError, TypeError) as exc:
         _json(output / "failure.json", {"schema": SCHEMA, "status": "UNKNOWN", "error": str(exc),
                                        "completed_obligations": records})
         raise
@@ -255,14 +262,27 @@ def inspect_receipt(folder):
         expected_names = [*PROOF_COUNTS, *("bad_" + name for name in NEGATIVES), "bad_feedback"]
         if [item["name"] for item in doc["obligations"]] != expected_names:
             raise FormalFailure("missing mandatory proof gates")
+        required = {"examples.json", "runtime.json", "claims.json"}
+        required.update("sources/" + name for name in doc["source_closure"])
+        required.update(name + suffix for name in expected_names for suffix in (".rs", ".log.json"))
+        if set(doc["artifacts"]) != required:
+            raise FormalFailure("incomplete artifact manifest")
         for name, expected in doc["artifacts"].items():
             path = (root / name).resolve()
             if not path.is_relative_to(root) or digest(path.read_bytes()) != expected:
                 raise FormalFailure("tampered or missing receipt artifact: " + name)
         for item in doc["obligations"]:
             name = item["name"]
+            if (item["log"] != name + ".log.json"
+                    or item["sha256"] != doc["artifacts"][name + ".rs"]):
+                raise FormalFailure("misbound proof log or source")
             result(json.loads((root / item["log"]).read_text()), positive=name in PROOF_COUNTS,
                    expected_count=PROOF_COUNTS.get(name))
+        if doc["assumptions_sha256"] != doc["source_closure"]["formal/registry.json"]:
+            raise FormalFailure("assumption binding mismatch")
+        for name, expected in doc["source_closure"].items():
+            if doc["artifacts"]["sources/" + name] != expected:
+                raise FormalFailure("source artifact differs from installed closure")
         if json.loads((root / "claims.json").read_text()) != json.loads(
                 files(__package__).joinpath("registry.json").read_text()):
             raise FormalFailure("claim or assumption drift")
