@@ -12,11 +12,13 @@ from ..broker.events import sid as lab_sid
 
 FIELDS = {
     "RefineAdopted": ("lineage", "policy", "authority", "root_request", "root_promotion", "root",
-                      "root_package", "main",
+                      "root_package", "root_ir", "main",
                       "checker", "envelope", "objective", "refs"),
     "RefineProposed": ("campaign", "proposal", "comparator", "refs"),
     "RefineCandidate": ("name", "proposal", "branch", "commit", "tree", "base",
                         "package", "source", "refs"),
+    "RefineRedeployCandidate": ("name", "target_release", "proposal", "branch", "commit", "tree",
+                                "base", "package", "source", "refs"),
     "RefineIntegration": ("request", "candidate", "mode", "commit", "tree", "base",
                           "comparator", "generation", "package", "registry", "loader",
                           "closure", "refs"),
@@ -74,16 +76,20 @@ def _decide(kind: str, view: StateView, p: dict):
         view.require_absent(STATE)
         live(view, refs(p))
         root_data = {"commit": p["main"], "request": p["root_request"], "ref": p["root_package"],
-                     "evidence": p["root"],
-                     "refs": p["refs"], "comparator": "root", "ancestry": ["root"]}
+                     "evidence": p["root"], "receipt_ref": promotion.data["receipt_ref"],
+                     "refs": p["refs"], "comparator": "root", "ancestry": ["root"],
+                     "authority_ancestry": ["root"], "mode": "root"}
         state = {"lineage": p["lineage"], "policy": p["policy"], "authority": p["authority"],
                  "root": p["root"], "root_request": p["root_request"], "checker": p["checker"],
                  "root_promotion": p["root_promotion"],
                  "root_package": p["root_package"],
+                 "root_ir": p["root_ir"],
+                 "root_receipt_ref": promotion.data["receipt_ref"],
                  "envelope": p["envelope"], "objective": p["objective"], "main": p["main"],
                  "root_commit": p["main"],
                  "comparator": "root", "active": "root", "pending": None, "generation": 0,
-                 "cycles": 0, "root_refs": p["refs"], "comparator_refs": p["refs"]}
+                 "cycles": 0, "root_refs": p["refs"], "comparator_refs": p["refs"],
+                 "comparator_ancestry": ["root"]}
         # Fence v1 command paths in every already-open handle. No v1 transition clears it.
         return [_new("release", "root", root_data, "completed"),
                 PutSubject(STATE, "refine-state", "active", state, 0),
@@ -106,6 +112,13 @@ def _decide(kind: str, view: StateView, p: dict):
             raise GuardViolation("candidate does not descend from a consumed proposal at the current main")
         view.require_absent(sid("candidate", p["name"]))
         live(view, refs(p))
+        return [_new("candidate", p["name"], p, "committed")]
+    if kind == "RefineRedeployCandidate":
+        target = view.require_subject(sid("release", p["target_release"]), states=("completed",))
+        if (p["base"] != state.data["main"] or p["package"] != target.data["ref"]):
+            raise GuardViolation("redeployment candidate is not the selected historical release at current main")
+        view.require_absent(sid("candidate", p["name"]))
+        live(view, refs(p) + refs(target.data))
         return [_new("candidate", p["name"], p, "committed")]
     if kind == "RefineIntegration":
         candidate = view.require_subject(sid("candidate", p["candidate"]), states=("committed",))
@@ -149,17 +162,25 @@ def _decide(kind: str, view: StateView, p: dict):
                            {**state.data, "pending": p["operation"]}, state.version)]
     if kind == "RefineCompleted":
         intent = view.require_subject(sid("operation", p["operation"]), states=("pending",))
-        if state.data["pending"] != p["operation"]:
-            raise GuardViolation("completion does not own the active operation fence")
+        if (state.data["pending"] != p["operation"] or state.data["main"] != intent.data["base"]
+                or state.data["comparator"] != intent.data["comparator"]
+                or state.data["generation"] != intent.data["generation"]):
+            raise GuardViolation("completion does not own the current comparator and operation fence")
         integration = view.require_subject(sid("integration", intent.data["request"]), states=("prepared",))
         live(view, refs(integration.data) + refs(intent.data))
         release_id = "release-" + str(state.data["generation"] + 1)
         promotion = integration.data["mode"] == "promotion"
         release_refs = [*state.data["comparator_refs"], *intent.data["refs"]]
+        candidate = view.require_subject(sid("candidate", integration.data["candidate"]))
+        authority_ancestry = ([*state.data["comparator_ancestry"], release_id]
+                              if promotion else state.data["comparator_ancestry"])
         release = {"commit": intent.data["commit"], "request": intent.data["request"],
                    "ref": integration.data["package"], "refs": release_refs,
                    "comparator": state.data["comparator"], "ancestry": release_refs,
-                   "mode": integration.data["mode"], "generation": state.data["generation"] + 1}
+                   "mode": integration.data["mode"], "generation": state.data["generation"] + 1,
+                   "operation": p["operation"], "receipt_ref": intent.data["receipt_ref"],
+                   "authority_ancestry": authority_ancestry,
+                   "target_release": candidate.data.get("target_release")}
         view.require_absent(sid("release", release_id))
         return [PutSubject(intent.subject_id, intent.subject_kind, "completed", intent.data, intent.version),
                 _new("release", release_id, release, "completed"),
@@ -168,6 +189,8 @@ def _decide(kind: str, view: StateView, p: dict):
                             "comparator": release_id if promotion else state.data["comparator"],
                             "generation": state.data["generation"] + 1,
                             "comparator_refs": release_refs if promotion else state.data["comparator_refs"],
+                            "comparator_ancestry": authority_ancestry if promotion
+                            else state.data["comparator_ancestry"],
                             "cycles": state.data["cycles"] + int(promotion)}, state.version)]
     if kind == "RefineAbandoned":
         intent = view.require_subject(sid("operation", p["operation"]), states=("pending",))
@@ -189,10 +212,11 @@ def _decide(kind: str, view: StateView, p: dict):
 
 def _validate(kind: str, payload: object) -> None:
     exact(payload, FIELDS[kind], kind)
-    for key in ("lineage", "root_request", "root_promotion", "request", "candidate", "name", "operation", "release"):
+    for key in ("lineage", "root_request", "root_promotion", "request", "candidate", "name", "operation",
+                "release", "target_release"):
         if key in payload:
             identifier(payload[key], key)
-    for key in ("reason", "branch", "commit", "tree", "base", "main", "receipt_ref", "mode"):
+    for key in ("reason", "branch", "commit", "tree", "base", "main", "receipt_ref", "mode", "comparator"):
         if key in payload:
             text(payload[key], key)
     for key in ("generation", "version"):
@@ -205,7 +229,7 @@ def _validate(kind: str, payload: object) -> None:
         raise GuardViolation("refs must be a list")
     for value in refs(payload):
         ref(value.to_dict(), "refinement dependency")
-    for key in ("evidence", "proof", "policy", "authority", "root", "root_package", "checker", "proposal",
+    for key in ("evidence", "proof", "policy", "authority", "root", "root_package", "root_ir", "checker", "proposal",
                 "campaign", "package", "registry", "loader", "authorization"):
         if key in payload:
             ref(payload[key], key)

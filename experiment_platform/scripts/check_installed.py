@@ -56,15 +56,25 @@ def main() -> int:
     entry = [e for e in distribution.entry_points if e.group == "console_scripts" and e.name == "cognitive-core"]
     if len(entry) != 1 or entry[0].value != "cognitive_core.cli:main":
         raise SystemExit(f"console script entry point not registered as expected: {entry!r}")
+    refine_entry = [e for e in distribution.entry_points
+                    if e.group == "console_scripts" and e.name == "cognitive-core-refine"]
+    if len(refine_entry) != 1 or refine_entry[0].value != "cognitive_core.refine.cli:main":
+        raise SystemExit(f"refinement entry point not registered as expected: {refine_entry!r}")
 
     script = console_script()
+    refine_script = script.with_name("cognitive-core-refine.exe" if sys.platform == "win32"
+                                     else "cognitive-core-refine")
+    if not refine_script.is_file():
+        raise SystemExit(f"refinement console script not found next to {sys.executable}")
     version = distribution.version
-    checks: dict[str, object] = {"version": version, "module": str(location), "script": str(script)}
+    checks: dict[str, object] = {"version": version, "module": str(location), "script": str(script),
+                                 "refinement_script": str(refine_script)}
 
     for label, command in (("console_script", [str(script)]), ("python_m", [sys.executable, "-m", "cognitive_core"])):
         out = run([*command, "--version"])["stdout"]
         if out != f"cognitive-core {version}":
             raise SystemExit(f"{label} --version printed {out!r}")
+    run([str(refine_script), "--help"])
 
     with tempfile.TemporaryDirectory(prefix="cognitive-core-installed-") as scratch:
         root = Path(scratch) / "store"

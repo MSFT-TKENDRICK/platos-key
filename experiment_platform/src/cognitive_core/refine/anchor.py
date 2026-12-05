@@ -11,6 +11,15 @@ from .. import canonical
 from ..errors import GuardViolation
 
 
+def _location(path) -> str:
+    value = str(Path(path).resolve())
+    if os.name == "nt" and value.startswith("\\\\?\\UNC\\"):
+        return "\\\\" + value[8:]
+    if os.name == "nt" and value.startswith("\\\\?\\"):
+        return value[4:]
+    return value
+
+
 def _durable(path: Path) -> None:
     fd = os.open(path, os.O_RDWR)
     try:
@@ -26,10 +35,24 @@ def _durable(path: Path) -> None:
 
 
 class AuthorityAnchor:
+    @staticmethod
+    def read_identity(path):
+        path = Path(path).resolve()
+        if not path.is_file():
+            raise GuardViolation("missing refinement authority anchor")
+        try:
+            with closing(sqlite3.connect(str(path), timeout=30.0)) as conn:
+                row = conn.execute("SELECT identity FROM authority WHERE id=1").fetchone()
+        except sqlite3.Error as exc:
+            raise GuardViolation(f"refinement authority anchor is unreadable: {exc}") from exc
+        if row is None:
+            raise GuardViolation("refinement authority anchor has no identity")
+        return canonical.decode_canonical(bytes(row[0]))
+
     def __init__(self, path, identity, location, *, initial_head=None):
         self.path = Path(path).resolve()
         self.identity = identity
-        self.location = str(Path(location).resolve())
+        self.location = _location(location)
         if self.path.exists():
             self._verify()
         elif initial_head is not None:
@@ -83,7 +106,7 @@ class AuthorityAnchor:
 
     def assert_location(self, location):
         state = self.snapshot()
-        if state["retired"] or state["location"] != str(Path(location).resolve()):
+        if state["retired"] or state["location"] != _location(location):
             raise GuardViolation("refinement anchor is not active at this original location")
 
     def begin(self, pending):
@@ -113,9 +136,16 @@ class AuthorityAnchor:
             row = conn.execute(
                 "SELECT seq, event_hash, pending, retired, location FROM authority WHERE id=1"
             ).fetchone()
-            if row is None or row[2] is None or row[3] or row[4] != self.location:
+            if row is None or row[3] or row[4] != self.location:
                 conn.execute("ROLLBACK")
                 raise GuardViolation("there is no active durable event to finish")
+            if row[2] is None:
+                if {"seq": row[0], "event_hash": row[1]} == {
+                        "seq": event.seq, "event_hash": event.event_hash}:
+                    conn.execute("COMMIT")
+                    return
+                conn.execute("ROLLBACK")
+                raise GuardViolation("refinement anchor advanced past a different event")
             pending = canonical.decode_canonical(bytes(row[2]))
             expected = pending["event"]
             actual = {
@@ -157,7 +187,7 @@ class AuthorityAnchor:
         _durable(self.path)
 
     def retire(self, *, location):
-        if str(Path(location).resolve()) != self.location:
+        if _location(location) != self.location:
             raise GuardViolation("retirement location does not match the anchored lineage")
         with closing(self._connect()) as conn:
             conn.execute("BEGIN IMMEDIATE")
@@ -168,3 +198,37 @@ class AuthorityAnchor:
             conn.execute("UPDATE authority SET retired=1 WHERE id=1")
             conn.execute("COMMIT")
         _durable(self.path)
+
+    def relocate(self, destination):
+        destination = _location(destination)
+        if Path(self.location).exists():
+            raise GuardViolation("relocation requires the original active lab location to be removed")
+        if not Path(destination).is_dir():
+            raise GuardViolation("relocation destination must be an existing restored lab directory")
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT location, retired, seq, event_hash, pending, relocation FROM authority WHERE id=1"
+            ).fetchone()
+            if row is None or row[1] or row[4] is not None:
+                conn.execute("ROLLBACK")
+                raise GuardViolation("cannot relocate a retired or incomplete refinement lineage")
+            if row[0] == destination:
+                relocation = None if row[5] is None else canonical.decode_canonical(bytes(row[5]))
+                if relocation is None or relocation["to"] != destination:
+                    conn.execute("ROLLBACK")
+                    raise GuardViolation("anchor destination has no matching durable relocation record")
+                conn.execute("COMMIT")
+                self.location = destination
+                return relocation
+            if row[0] != self.location:
+                conn.execute("ROLLBACK")
+                raise GuardViolation("anchor location changed before relocation")
+            head = {"seq": row[2], "event_hash": row[3]}
+            relocation = {"from": row[0], "to": destination, "head": head}
+            conn.execute("UPDATE authority SET location=?, relocation=? WHERE id=1",
+                         (destination, canonical.encode(relocation)))
+            conn.execute("COMMIT")
+        _durable(self.path)
+        self.location = destination
+        return relocation
