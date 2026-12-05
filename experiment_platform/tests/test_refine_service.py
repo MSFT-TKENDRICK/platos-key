@@ -130,6 +130,45 @@ def test_anchor_ledger_gap_replays_the_exact_revocation_once(promoted_root, tmp_
         assert replayed.store.ledger.head() == recovered_head
 
 
+def test_post_adoption_controller_evidence_is_anchored_and_proposable(promoted_root, tmp_path):
+    from cognitive_core import canonical
+    from cognitive_core.compiled.package import measure
+    from cognitive_core.proposers.development import development_proposal
+    from cognitive_core.search import greedy_baseline
+
+    anchors = tmp_path / "anchors"
+    smaller, _ = greedy_baseline(binding_ir())
+    with Refinery.open(promoted_root, anchors=anchors) as refinery:
+        refinery.adopt("root", reason="Opt in to verified local cost-only refinement")
+        basis = refinery.proposal_basis()
+        with refinery.evidence_session() as session:
+            outputs = {}
+            for name, ir in (("neutral", binding_ir()), ("contender", smaller)):
+                package = build(session, ir, CONFIG, key="post-adoption-" + name, regime="supplied-coreir")
+                outputs[name] = (package, measure(session, package, partition="development",
+                                                  key="post-adoption-" + name))
+        head = refinery.store.ledger.head()
+        assert refinery.anchor.snapshot()["pending"] is None
+        assert refinery.anchor.snapshot()["head"] == {"seq": head.seq, "event_hash": head.event_hash}
+
+    with Refinery.open(promoted_root, anchors=anchors) as reopened:
+        keys = {event.command_key for event in reopened.store.ledger.events()}
+        assert "binding:v1:development:" + canonical.digest("post-adoption-contender") in keys
+        campaign = reopened.store.artifacts.put_json(
+            {"schema": "test.controller-generation/1", "generation": 1}, schema="test.controller-generation/1")
+        proposals = {
+            name: development_proposal(reopened.store, basis, package=package, receipt=receipt,
+                                       campaign=campaign, provenance={"campaign_id": "test-controller"})
+            for name, (package, receipt) in outputs.items()
+        }
+        with pytest.raises(GuardViolation, match="strictly improve"):
+            reopened.import_proposal(proposals["neutral"])
+        imported = reopened.import_proposal(proposals["contender"])
+        assert imported["comparator"] == "root"
+        assert reopened.execute([{"operation": "add", "source": 1, "target": 3},
+                                 {"operation": "query", "source": 1, "target": 3}])["outputs"]
+
+
 def test_v1_loader_rejects_a_v2_registry_tree(promoted_root):
     with Lab.open(promoted_root) as lab:
         integration = lab.record("integration", "root").data
