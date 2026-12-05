@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cognitive-core"
 version = "0.1.0"
-description = "Cognitive-core experiment platform, layer 1: durable control ledger, artifacts, hypergraph projection and requirements."
+description = "Cognitive-core experiment platform: durable experiment records and a frozen bounded binding evaluator."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -18,6 +18,9 @@ cognitive-core = "cognitive_core.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"cognitive_core.binding" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

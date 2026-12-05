@@ -1,0 +1,33 @@
+{
+  "schema": "binding.freeze/1",
+  "epoch_sha256": "b05fbb6e61c59933c9c517dda2d467c4ca106ede0b754c29c8a0aea6a94ff00f",
+  "manifest": {
+    "schema": "cognitive_core.epoch",
+    "version": 1,
+    "lineage": "binding-task-v1",
+    "ordinal": 1,
+    "predecessor": null,
+    "components": {
+      "spec": {
+        "algorithm": "sha256", "digest": "adf8607b71072fd7b4e4ff64ddbd12a48604c7f3356e65c3bad52292c3332f32",
+        "length": 5717, "media_type": "application/json", "schema": "binding.contract/1"
+      },
+      "oracle": {
+        "algorithm": "sha256", "digest": "34ba02f492e2f4c1e2356d929ffa41918d525902a3ac45437fcb1461de49b0de",
+        "length": 7106, "media_type": "application/vnd.cognitive-core.ccj1+json", "schema": "binding.oracles/1"
+      },
+      "evaluator": {
+        "algorithm": "sha256", "digest": "5296f7ce49d195642d4cdc87d2b0eafd601d5fb27918483538eae11c03191512",
+        "length": 51039, "media_type": "application/vnd.cognitive-core.ccj1+json", "schema": "binding.evaluator/1"
+      },
+      "generator": {
+        "algorithm": "sha256", "digest": "e62aa3994fb5156bac79627196f8a394f40ef40987022856babdbf34189589e4",
+        "length": 3132, "media_type": "application/vnd.cognitive-core.ccj1+json", "schema": "binding.generator/1"
+      },
+      "decision_rule": {
+        "algorithm": "sha256", "digest": "23b4fad610083c3daf1139a0f0b029ac7172b49eeeffe8b80750a04bf77bb023",
+        "length": 3400, "media_type": "application/vnd.cognitive-core.ccj1+json", "schema": "binding.decision/1"
+      }
+    }
+  }
+}
