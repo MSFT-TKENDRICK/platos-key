@@ -75,15 +75,24 @@ def _evidence_child(root, anchors):
 
 
 def _kill_tree(process):
-    """Kill the owned child and its descendants; Popen reaps its own child so returncode stays real."""
+    """Kill the owned child and its descendants; Popen reaps its own child so returncode stays real.
+
+    A Windows venv launcher runs the real interpreter as a descendant whose stdout EOF can arrive
+    before its SQLite/WAL handles are released, so every descendant is waited to full exit here.
+    """
     import psutil
 
     root = psutil.Process(process.pid)
     descendants = root.children(recursive=True)
     for item in (root, *descendants):
-        item.kill()
+        try:
+            item.kill()
+        except psutil.NoSuchProcess:
+            pass
     # psutil waiting on the direct child would waitpid-reap it on POSIX and make Popen report 0.
-    psutil.wait_procs(descendants, timeout=30)
+    _, alive = psutil.wait_procs(descendants, timeout=30)
+    if alive:
+        raise RuntimeError("owned child descendants survived the kill: %r" % [item.pid for item in alive])
     return [root.pid, *(item.pid for item in descendants)]
 
 
@@ -291,7 +300,6 @@ def _write_raw_archive(path, *, snapshot, anchor, proof, transcript):
 
 
 def _run(root, anchors, archive, work, output, raw_archive):
-    import psutil
     from cognitive_core import canonical
     from cognitive_core.artifacts import ArtifactRef
     from cognitive_core.broker.service import Lab
@@ -392,10 +400,11 @@ def _run(root, anchors, archive, work, output, raw_archive):
                     or refinery.repo.resolve(intent["receipt_ref"]) != intent["commit"]
                     or refinery.record("state").data["pending"] != intent["operation"]):
                 raise RuntimeError("child did not stop in the exact Git-committed/ledger-pending window")
-        psutil.Process(process.pid).kill()
+        killed = _kill_tree(process)
         stdout, stderr = process.communicate(timeout=30)
         transcript.append({"command": child_args, "intent": intent, "returncode": process.returncode,
-                           "stdout": raw + stdout, "stderr": stderr, "killed_after_git_before_completion": True})
+                           "killed_pids": killed, "stdout": raw + stdout, "stderr": stderr,
+                           "killed_after_git_before_completion": True})
         if process.returncode == 0:
             raise RuntimeError("promotion child unexpectedly completed instead of being killed")
     finally:
