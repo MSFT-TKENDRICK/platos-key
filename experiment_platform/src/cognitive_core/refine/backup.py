@@ -140,7 +140,6 @@ def backup(refinery, destination):
         if stage.exists():
             remove_tree(stage)
 
-
 def _read_manifest(source):
     source = _filesystem(source)
     manifest_path = source / "snapshot.json"
