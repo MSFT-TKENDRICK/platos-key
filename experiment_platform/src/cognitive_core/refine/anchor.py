@@ -167,6 +167,23 @@ class AuthorityAnchor:
             conn.execute("COMMIT")
         _durable(self.path)
 
+    def finish_committed(self, event, ledger):
+        """Finish a committed ``event``, or confirm a peer already anchored it.
+
+        Writers finish after releasing the ledger lock, so a reconciling peer may have finished
+        this exact event and begun another intent first. That is settlement, not divergence, but
+        only when the event sits at its sequence inside the anchored ledger prefix.
+        """
+        try:
+            self.finish(event)
+        except GuardViolation:
+            head = self.snapshot()["head"]
+            anchored = ledger.event(head["seq"]) if head["seq"] >= event.seq else None
+            committed = ledger.event(event.seq) if anchored is not None else None
+            if (anchored is None or anchored.event_hash != head["event_hash"] or committed is None
+                    or (committed.event_id, committed.event_hash) != (event.event_id, event.event_hash)):
+                raise
+
     def abandon_uncommitted(self, reason, *, observed_head):
         if type(reason) is not str or not reason.strip():
             raise GuardViolation("anchor abandonment requires a reason")

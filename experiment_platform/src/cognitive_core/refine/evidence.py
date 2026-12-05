@@ -119,6 +119,8 @@ class _AnchoredTxn:
                                     effective_at=effective_at, command_key=command_key, producer=producer)
         if self.intent is not None:
             raise GuardViolation("an anchored evidence transaction commits at most one new event")
+        if producer is not None and producer != ledger.producer:
+            raise GuardViolation("post-adoption evidence must use the ledger's replayable producer")
         admit_evidence(kind, payload, command_key, caused_by=caused_by, supersedes=supersedes,
                        effective_at=effective_at, view=self._txn.view, ledger=ledger,
                        artifacts=ledger.evidence_artifacts)
@@ -190,7 +192,7 @@ class AnchoredLedger(Ledger):
             event = self.event_by_id(anchored.intent["event"]["event_id"])
             if event is None:
                 raise GuardViolation("committed anchored evidence event is missing from the ledger")
-            self.evidence_anchor.finish(event)
+            self.evidence_anchor.finish_committed(event, self)
 
     def _settle(self, intent):
         settle_intent(self, super().transact, self.evidence_anchor, intent)
@@ -207,7 +209,7 @@ def settle_intent(ledger, transact, anchor, intent) -> None:
             event = ledger.event_by_id(intent["event"]["event_id"])
             head = ledger.head()
             if event is not None:
-                anchor.finish(event)
+                anchor.finish_committed(event, ledger)
             elif {"seq": head.seq, "event_hash": head.event_hash} == intent["previous"]:
                 anchor.abandon_uncommitted("anchored transaction rolled back before commit",
                                            observed_head=intent["previous"])

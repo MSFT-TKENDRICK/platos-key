@@ -31,6 +31,9 @@ _EMITTED_KINDS = frozenset({
     "RefineEvidence", "RefineAuthorized", "RefineIntent", "RefineCompleted", "RefineAbandoned",
     "RefineActivated", "LabRevoked",
 })
+# Frozen v1 candidate bookkeeping that may follow adoption without its own anchor intent.
+_LEGACY_KINDS = frozenset({"LabCandidateRequested", "LabCandidateCommitted"})
+_SYNC_ATTEMPTS = 100
 
 
 def _utc_now() -> str:
@@ -135,40 +138,82 @@ class Refinery:
             },
         }
         self.anchor.begin(pending)
-        self.anchor.finish(event)
+        self.anchor.finish_committed(event, self.store.ledger)
 
-    def _sync_anchor(self):
-        if self.anchor is None:
-            raise GuardViolation("refinement lineage has no independently retained anchor")
-        self.anchor.assert_location(self.root)
-        state = self.anchor.snapshot()
-        pending = state["pending"]
-        if pending is not None:
-            expected = pending["event"]
-            event = self.store.ledger.event_by_id(expected["event_id"])
-            if event is None:
-                if not self._replay_pending(pending):
-                    return self._sync_anchor()
-                event = self.store.ledger.event_by_id(expected["event_id"])
-                if event is None:
-                    raise GuardViolation("anchored event replay produced no durable ledger event")
-            self.anchor.finish(event)
-            state = self.anchor.snapshot()
-        anchor_head = state["head"]
-        ledger_head = self.store.ledger.head()
+    def _require_anchored_prefix(self, anchor_head, ledger_head):
         if ledger_head.seq < anchor_head["seq"]:
             raise GuardViolation("ledger is behind the independently retained refinement anchor")
         if anchor_head["seq"]:
             anchored = self.store.ledger.event(anchor_head["seq"])
             if anchored is None or anchored.event_hash != anchor_head["event_hash"]:
                 raise GuardViolation("ledger prefix differs from the refinement authority anchor")
-        for event in self.store.ledger.events(after=anchor_head["seq"]):
-            if event.kind in ("LabCandidateRequested", "LabCandidateCommitted"):
+
+    def _anchor_legacy_tail(self):
+        """Under the ledger lock (where writers begin), anchor only frozen candidate bookkeeping."""
+        with self.store.ledger.transact():
+            state = self.anchor.snapshot()
+            if state["pending"] is not None:
+                return
+            self._require_anchored_prefix(state["head"], self.store.ledger.head())
+            for event in self.store.ledger.events(after=state["head"]["seq"]):
+                if event.kind not in _LEGACY_KINDS:
+                    raise GuardViolation(f"unanchored ledger event {event.kind} after v2 ownership transfer")
                 self._anchor_legacy_event(event)
+
+    def _sync_anchor(self):
+        """Reconcile the anchor with the ledger, rereading whenever a concurrent writer moves either.
+
+        Every v2 write begins its anchor intent before its ledger commit, so an anchor snapshot that
+        is unchanged after reading the ledger tail proves no anchored writer raced that read.
+        """
+        if self.anchor is None:
+            raise GuardViolation("refinement lineage has no independently retained anchor")
+        for _ in range(_SYNC_ATTEMPTS):
+            self.anchor.assert_location(self.root)
+            state = self.anchor.snapshot()
+            pending = state["pending"]
+            if pending is not None:
+                expected = pending["event"]
+                event = self.store.ledger.event_by_id(expected["event_id"])
+                if event is None:
+                    if not self._replay_pending(pending):
+                        continue
+                    event = self.store.ledger.event_by_id(expected["event_id"])
+                    if event is None:
+                        raise GuardViolation("anchored event replay produced no durable ledger event")
+                self.anchor.finish_committed(event, self.store.ledger)
                 continue
-            raise GuardViolation(f"unanchored ledger event {event.kind} after v2 ownership transfer")
-        if self.store.ledger.head() != ledger_head:
-            raise GuardViolation("ledger changed during refinement anchor reconciliation")
+            anchor_head = state["head"]
+            self._require_anchored_prefix(anchor_head, self.store.ledger.head())
+            tail = list(self.store.ledger.events(after=anchor_head["seq"]))
+            if not tail:
+                return
+            if self.anchor.snapshot() != state:
+                continue
+            for event in tail:
+                if event.kind not in _LEGACY_KINDS:
+                    raise GuardViolation(f"unanchored ledger event {event.kind} after v2 ownership transfer")
+            self._anchor_legacy_tail()
+        raise GuardViolation("refinement lineage kept changing during anchor reconciliation")
+
+    def _require_settled_anchor_locked(self):
+        """Under the ledger write lock, refuse Git mutation while any anchored write is unresolved.
+
+        A write-ahead intent with no ledger event belongs to a stopped peer; its replay guards read
+        Git, so moving main/receipt first could make that intent unreplayable and wedge the lineage.
+        """
+        self.anchor.assert_location(self.root)
+        state = self.anchor.snapshot()
+        committed = None
+        if state["pending"] is not None:
+            committed = self.store.ledger.event_by_id(state["pending"]["event"]["event_id"])
+            if committed is None:
+                raise GuardViolation(
+                    "an anchored lineage write is unresolved; reopen to reconcile before the Git transaction")
+        self._require_anchored_prefix(state["head"], self.store.ledger.head())
+        for event in self.store.ledger.events(after=state["head"]["seq"]):
+            if event.kind not in _LEGACY_KINDS and (committed is None or event.event_id != committed.event_id):
+                raise GuardViolation(f"unanchored ledger event {event.kind} fences the Git transaction")
 
     def _replay_pending(self, pending):
         """Replay one absent write-ahead event under the ledger lock, only for supported kinds.
@@ -234,17 +279,18 @@ class Refinery:
     def abandon_uncommitted_anchor_write(self, *, reason):
         if self.anchor is None:
             raise GuardViolation("refinement lineage has no authority anchor")
-        state = self.anchor.snapshot()
-        pending = state["pending"]
-        if pending is None:
-            raise GuardViolation("no uncommitted anchor event is pending")
-        if self.store.ledger.event_by_id(pending["event"]["event_id"]) is not None:
-            raise GuardViolation("anchored event already exists; reconcile instead of abandoning")
-        head = self.store.ledger.head()
-        observed = {"seq": head.seq, "event_hash": head.event_hash}
-        if observed != pending["previous"]:
-            raise GuardViolation("ledger advanced after the uncommitted anchor intent")
-        self.anchor.abandon_uncommitted(reason, observed_head=observed)
+        with self.store.ledger.transact():
+            state = self.anchor.snapshot()
+            pending = state["pending"]
+            if pending is None:
+                raise GuardViolation("no uncommitted anchor event is pending")
+            if self.store.ledger.event_by_id(pending["event"]["event_id"]) is not None:
+                raise GuardViolation("anchored event already exists; reconcile instead of abandoning")
+            head = self.store.ledger.head()
+            observed = {"seq": head.seq, "event_hash": head.event_hash}
+            if observed != pending["previous"]:
+                raise GuardViolation("ledger advanced after the uncommitted anchor intent")
+            self.anchor.abandon_uncommitted(reason, observed_head=observed)
 
     def adopt(self, root_request, *, reason):
         if type(reason) is not str or not reason.strip():
@@ -369,7 +415,7 @@ class Refinery:
         if replay is not None:
             self._sync_anchor()
             return replay
-        self.anchor.finish(self.store.ledger.event_by_id(result.event.event_id))
+        self.anchor.finish_committed(self.store.ledger.event_by_id(result.event.event_id), self.store.ledger)
         return result.event
 
     def proposal_basis(self):
@@ -1125,6 +1171,7 @@ class Refinery:
             if receipt is None:
                 if main != intent["base"]:
                     raise GuardViolation("main changed before the receipt/main Git transaction")
+                self._require_settled_anchor_locked()
                 self.repo.promote(intent["commit"], intent["base"], intent["receipt_ref"])
             elif receipt != intent["commit"] or main != intent["commit"]:
                 raise GuardViolation("Git receipt/main differ from the exact intent")
