@@ -74,15 +74,17 @@ def _evidence_child(root, anchors):
             build(session, contender, CONFIG, key=CONTENDER_KEY, regime="supplied-coreir")
 
 
-def _kill_tree(pid):
+def _kill_tree(process):
+    """Kill the owned child and its descendants; Popen reaps its own child so returncode stays real."""
     import psutil
 
-    process = psutil.Process(pid)
-    owned = [process, *process.children(recursive=True)]
-    for item in owned:
+    root = psutil.Process(process.pid)
+    descendants = root.children(recursive=True)
+    for item in (root, *descendants):
         item.kill()
-    psutil.wait_procs(owned, timeout=30)
-    return [item.pid for item in owned]
+    # psutil waiting on the direct child would waitpid-reap it on POSIX and make Popen report 0.
+    psutil.wait_procs(descendants, timeout=30)
+    return [root.pid, *(item.pid for item in descendants)]
 
 
 def _anchor_view(anchors, store_id, location):
@@ -135,7 +137,7 @@ def _post_adoption_continuation(root, anchors, store_id, promoted, transcript):
                 or pending["event"]["command_key"] != intent["command_key"]
                 or pending["previous"] != before):
             raise RuntimeError("evidence child did not stop after the exact durable anchor intent")
-        killed = _kill_tree(process.pid)
+        killed = _kill_tree(process)
         stdout, stderr = process.communicate(timeout=30)
         transcript.append({"command": child_args, "intent": intent, "pending": pending,
                            "killed_pids": killed, "returncode": process.returncode,
