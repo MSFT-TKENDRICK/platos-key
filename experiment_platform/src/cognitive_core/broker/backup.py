@@ -37,8 +37,9 @@ def _files(root):
     return result
 
 
-def verify_lab(lab):
-    lab.store.verify().raise_if_failed()
+def verify_lab(lab, *, verify_store=True):
+    if verify_store:
+        lab.store.verify().raise_if_failed()
     state = lab.record("state").data
     if state["pending"]:
         raise GuardViolation("unresolved intent must be reconciled before snapshot")
@@ -56,6 +57,8 @@ def verify_lab(lab):
         if lab.repo.tree_oid(record.data["commit"]) != record.data["tree"]:
             raise GuardViolation("snapshot integration tree changed")
     for record in lab.store.ledger.subjects(sid("promotion") + "/"):
+        if record.state == "abandoned" and lab.repo.resolve(record.data["receipt_ref"], missing=True) is None:
+            continue
         if record.state != "completed" or lab.repo.resolve(record.data["receipt_ref"]) != record.data["commit"]:
             raise GuardViolation("snapshot receipt/intent mismatch")
 
@@ -71,8 +74,7 @@ def backup(lab, destination):
         # Broker commands serialize via this writer. Compare refs before/after as
         # well: Git-only external edits do not participate in SQLite locking.
         with lab.store.ledger.transact():
-            if lab.record("state").data["pending"]:
-                raise GuardViolation("unresolved intent must be reconciled before snapshot")
+            verify_lab(lab, verify_store=False)
             head = lab.store.ledger.head()
             refs = _refs(lab.repo)
             inner = stage / "lab"
@@ -127,6 +129,9 @@ def restore(source, destination):
         from .service import Lab
         with Lab.open(stage) as restored:
             verify_lab(restored)
+            reservation = restored.store.ledger.subject("run/" + restored.record("state").data["confirmation_run"])
+            if reservation is None or reservation.state not in ("completed", "failed", "censored", "invalidated"):
+                raise GuardViolation("unconsumed or unfinished confirmation snapshot cannot be operationally restored")
             if restored.repo.identity != manifest["repo"] or _refs(restored.repo) != manifest["refs"]:
                 raise GuardViolation("snapshot Git identity/reference mismatch")
             restored.store.verify(Head(**manifest["head"])).raise_if_failed()

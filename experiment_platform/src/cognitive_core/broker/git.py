@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import uuid
@@ -53,9 +54,12 @@ def _run(directory: Path, args: tuple[str, ...], data: bytes | None = None) -> b
               "core.fsmonitor": "false", "gc.auto": "0", "maintenance.auto": "false",
               "core.longpaths": "true",
               "protocol.allow": "never", "protocol.file.allow": "always",
+              "transfer.fsckObjects": "true", "fetch.fsckObjects": "true",
               "core.logAllRefUpdates": "true", "core.quotePath": "false"}
     command = ["git", "--no-pager"]
     for k, v in config.items():
+        if os.name == "nt" and v.startswith("\\\\?\\"):
+            v = "\\\\" + v[8:] if v.startswith("\\\\?\\UNC\\") else v[4:]
         command.extend(("-c", f"{k}={v}"))
     def git_path(value):
         if os.name == "nt" and value.startswith("\\\\?\\"):
@@ -119,7 +123,7 @@ class GitRepository:
 
     def tree(self, commit: str) -> dict[str, bytes]:
         _oid(commit)
-        rows = self.git("ls-tree", "-rz", "--full-tree", commit).split(b"\0")
+        rows = self.git("ls-tree", "-rtz", "--full-tree", commit).split(b"\0")
         result: dict[str, bytes] = {}
         seen: set[str] = set()
         total = 0
@@ -170,16 +174,42 @@ class GitRepository:
                 "branch": branch, "worktree": str(worktree), "repo_id": self.identity["repo_id"]}
 
     def import_candidate(self, name: str, source: Path, commit: str, parent: str) -> dict:
+        verified = self.quarantine_tree(source, commit)
+        result = self.candidate(name, verified, parent)
+        return {**result, "imported_commit": commit}
+
+    def quarantine_tree(self, source: Path, commit: str) -> dict[str, bytes]:
         source = Path(source).resolve(strict=True)
         _oid(commit)
         quarantine = self.root / "quarantine"
         quarantine.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="import-", dir=quarantine) as temporary:
             repo = GitRepository.create(Path(temporary))
-            repo.git("fetch", "--no-tags", "--no-write-fetch-head", str(source), commit)
-            verified = repo.tree(commit)
-            result = self.candidate(name, verified, parent)
-            return {**result, "imported_commit": commit}
+            objects = source / "objects"
+            if (not objects.is_dir() or objects.is_symlink()
+                    or getattr(objects.lstat(), "st_file_attributes", 0) & 0x400):
+                raise GuardViolation("import requires a local Git object directory, not a transport URL")
+            total = 0
+            # Never invoke the sender's upload-pack or import its config/hooks/alternates.
+            # Copy bytes into broker-owned quarantine, then ask Git to verify the objects.
+            for path in objects.rglob("*"):
+                relative = path.relative_to(objects)
+                if (path.is_symlink() or getattr(path.lstat(), "st_file_attributes", 0) & 0x400
+                        or path.name in ("alternates", "http-alternates") or path.suffix == ".promisor"):
+                    raise GuardViolation("external object indirection is forbidden")
+                if path.is_file():
+                    total += path.stat().st_size
+                    if total > 64 * MAX_BLOB:
+                        raise GuardViolation("quarantine object-byte budget exceeded")
+                    target = repo.git_dir / "objects" / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    if target.exists():
+                        if target.read_bytes() != path.read_bytes():
+                            raise GuardViolation("quarantine object collision differs in bytes")
+                    else:
+                        shutil.copyfile(path, target)
+            repo.git("fsck", "--full", "--no-reflogs", commit)
+            return repo.tree(commit)
 
     def export(self, commit: str, destination: Path, storage: str) -> dict:
         if storage != "copy-allowed":

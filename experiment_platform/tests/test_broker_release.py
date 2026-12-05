@@ -10,7 +10,7 @@ from cognitive_core.broker.service import Lab
 from cognitive_core.compiled.ir import binding_ir
 from cognitive_core.compiled.package import build
 from cognitive_core.compiled.schema import CONFIG
-from cognitive_core.errors import GuardViolation, IdempotencyConflict, SubjectNotFound
+from cognitive_core.errors import GuardViolation, IdempotencyConflict, SubjectNotFound, IllegalTransition
 from _broker_workers import pause_after_git
 
 EPISODE = [
@@ -242,7 +242,7 @@ def test_abandoned_intent_clears_fence_without_resurrecting_old_worker(lab):
         lab.promote("release", key="intent")
     result = lab.promote("release", key="fresh")
     assert result["state"] == "completed"
-    with pytest.raises(GuardViolation):
+    with pytest.raises(IllegalTransition):
         lab.abandon(result["promotion_id"], reason="Cannot delete history", key="cancel-completed")
 
 
@@ -256,3 +256,32 @@ def test_imported_candidate_uses_same_ledger_and_closure_guards(lab, tmp_path):
     assert imported["source"]["commit"] == c["commit"]
     assert lab._candidate("imported")["commit"] == imported["commit"]
     assert lab.record("candidate", "imported").state == "committed"
+
+
+def test_real_development_run_cannot_impersonate_confirmation_evidence(lab):
+    lab.prepare("fake-release", "trial", key="fake-prepare")
+    development, = [r for r in lab.store.plane.runs()
+                    if lab.store.artifacts.read_json(r.spec)["partition"] == "development"]
+    attempt, = lab.store.plane.attempts(development.run_id)
+    evidence = lab.record("evidence", "release").data
+    with pytest.raises(GuardViolation, match="one-look"):
+        lab.store.ledger.append("LabEvidence", {
+            **evidence, "request": "fake-release", "run": development.run_id,
+            "receipt": attempt.result.to_dict(),
+        }, command_key="development-forgery", producer="trusted-evaluator")
+
+
+def test_actual_loader_rejects_an_internally_consistent_misrouting_tree(lab):
+    from cognitive_core import canonical
+    from cognitive_core.broker.git import closure
+    original = lab.record("integration", "release").data
+    files = lab.repo.tree(original["commit"])
+    registry = canonical.decode_canonical(files["registry.json"])
+    registry["default"] = "some-other-slot"
+    files["registry.json"] = canonical.encode(registry)
+    registry_ref = lab.store.artifacts.put_json(registry, schema="lab.registry/1")
+    commit = lab.repo.commit(files, original["base"], "Misrouted integration")
+    changed = {**original, "commit": commit, "tree": lab.repo.tree_oid(commit),
+               "registry": registry_ref.to_dict(), "closure": closure(files)}
+    with pytest.raises(GuardViolation, match="routing"):
+        lab._load(changed)

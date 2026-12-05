@@ -7,15 +7,16 @@ from ..kinds import EventKind, PutSubject
 from ..payloads import exact, identifier, ref, text
 
 FIELDS = {
-    "LabEnrolled": ("repo", "storage", "policy", "authority", "campaign", "epoch"),
-    "LabCandidateRequested": ("name", "package", "base", "refs"),
-    "LabCandidateCommitted": ("name", "commit", "tree", "branch", "base", "package", "repo_id"),
+    "LabEnrolled": ("repo", "storage", "policy", "authority", "campaign", "epoch", "confirmation_run"),
+    "LabCandidateRequested": ("name", "package", "base", "refs", "source"),
+    "LabCandidateCommitted": ("name", "commit", "tree", "branch", "base", "package", "repo_id", "source"),
     "LabIntegrationRequested": ("request", "candidate", "base"),
     "LabIntegration": ("request", "candidate", "commit", "tree", "base", "package", "registry", "refs", "closure"),
     "LabEvidence": ("request", "ref", "receipt", "run", "refs"),
     "LabAuthorized": ("request", "evidence", "authority", "reason", "ref"),
     "LabIntent": ("promotion_id", "request", "evidence", "authorization", "commit", "base", "receipt_ref", "version", "refs"),
     "LabCompleted": ("promotion_id",),
+    "LabAbandoned": ("promotion_id", "reason"),
     "LabActivated": ("promotion_id", "package"),
     "LabRevoked": ("ref", "reason"),
 }
@@ -57,7 +58,7 @@ def _decide(kind, view, p, meta):
         return [_new(view, "candidate", p["name"], p, "requested")]
     if kind == "LabCandidateCommitted":
         old = view.require_subject(sid("candidate", p["name"]), states=("requested",))
-        if any(old.data[k] != p[k] for k in ("name", "package", "base")) or p["repo_id"] != lab.data["repo"]["repo_id"]:
+        if any(old.data[k] != p[k] for k in ("name", "package", "base", "source")) or p["repo_id"] != lab.data["repo"]["repo_id"]:
             raise GuardViolation("candidate changed since branch intent")
         return [PutSubject(old.subject_id, old.subject_kind, "committed", p, old.version)]
     if kind == "LabIntegrationRequested":
@@ -71,7 +72,11 @@ def _decide(kind, view, p, meta):
             raise GuardViolation("integration differs from intent")
         return [PutSubject(old.subject_id, old.subject_kind, "prepared", p, old.version)]
     if kind == "LabEvidence":
-        view.require_subject(sid("integration", p["request"]), states=("prepared",))
+        integration = view.require_subject(sid("integration", p["request"]), states=("prepared",))
+        nominee = view.entity("binding/v1/nomination")
+        if (p["run"] != lab.data["confirmation_run"] or nominee is None
+                or nominee.data["artifact"] != integration.data["package"]):
+            raise GuardViolation("evidence must use the frozen nominee and reserved one-look run")
         view.require_subject("run/" + p["run"], states=("completed",))
         attempt = view.require_subject("attempt/" + p["run"] + "/1", states=("finished",))
         if attempt.data["result"] != p["receipt"] or attempt.data["outcome"] != "completed":
@@ -106,6 +111,13 @@ def _decide(kind, view, p, meta):
         return [PutSubject(intent.subject_id, intent.subject_kind, "completed", intent.data, intent.version),
                 PutSubject(lab.subject_id, lab.subject_kind, lab.state,
                            {**lab.data, "pending": None, "main": intent.data["commit"]}, lab.version)]
+    if kind == "LabAbandoned":
+        intent = view.require_subject(sid("promotion", p["promotion_id"]), states=("pending",))
+        if lab.data["pending"] != p["promotion_id"]:
+            raise GuardViolation("abandonment does not own the intent fence")
+        return [PutSubject(intent.subject_id, intent.subject_kind, "abandoned", intent.data, intent.version),
+                PutSubject(lab.subject_id, lab.subject_kind, lab.state,
+                           {**lab.data, "pending": None}, lab.version)]
     if kind == "LabActivated":
         intent = view.require_subject(sid("promotion", p["promotion_id"]), states=("completed",))
         integration = view.require_subject(sid("integration", intent.data["request"]))

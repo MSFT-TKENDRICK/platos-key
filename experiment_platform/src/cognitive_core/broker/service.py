@@ -58,6 +58,7 @@ class Lab:
             store.ledger.append("LabEnrolled", {
                 "repo": repo.identity, "storage": storage, "policy": policy.to_dict(), "authority": authority.to_dict(),
                 "campaign": campaign.to_dict(), "epoch": epoch.artifact.to_dict(),
+                "confirmation_run": store.plane.run_id_for("binding:v1:confirmation:one-look"),
             }, command_key="lab:enroll")
         return cls.open(root)
 
@@ -112,7 +113,7 @@ class Lab:
                 "epoch.ref.json": canonical.encode(epoch.artifact.to_dict()),
                 "treatment.ref.json": canonical.encode(treatment.to_dict())}
 
-    def create_candidate(self, name, package, *, key):
+    def create_candidate(self, name, package, *, key, source=None):
         files = self._package_files(package)
         base = self.repo.resolve("refs/heads/main")
         old = self.store.ledger.subject(sid("candidate", name))
@@ -120,7 +121,8 @@ class Lab:
             base = old.data["base"]
         refs = [package, *_refs(self.store.artifacts.read_json(package))]
         self._append("LabCandidateRequested", {"name": name, "package": package.to_dict(), "base": base,
-                                               "refs": [r.to_dict() for r in refs]}, key)
+                                               "refs": [r.to_dict() for r in refs],
+                                               "source": source or {"kind": "compiled-package"}}, key)
         if old is not None and old.state == "committed":
             return old.data
         branch = f"refs/heads/experiments/{name}"
@@ -131,9 +133,22 @@ class Lab:
         if self.repo.tree(commit) != files:
             raise GuardViolation("candidate branch differs from persisted source intent")
         data = {"name": name, "commit": commit, "tree": self.repo.tree_oid(commit), "branch": branch,
-                "base": base, "package": package.to_dict(), "repo_id": self.repo.identity["repo_id"]}
+                "base": base, "package": package.to_dict(), "repo_id": self.repo.identity["repo_id"],
+                "source": source or {"kind": "compiled-package"}}
         self._append("LabCandidateCommitted", data, key + ":commit")
         return data
+
+    def import_candidate(self, name, source, commit, package, *, key):
+        verified = self.repo.quarantine_tree(source, commit)
+        if verified != self._package_files(package):
+            raise GuardViolation("imported source/config/artifact references differ from compiled numeric package")
+        return self.create_candidate(name, package, key=key,
+                                     source={"kind": "quarantined-git", "commit": commit})
+
+    def overlay_candidate(self, name, destination, *, allow_mount=False):
+        from .storage import OverlayTree
+        candidate = self._candidate(name)
+        return OverlayTree(Path(destination), self.repo.tree(candidate["commit"]), allow_mount=allow_mount)
 
     def _candidate(self, name):
         candidate = self.record("candidate", name)
@@ -216,6 +231,9 @@ class Lab:
         if self.store.ledger.subject(sid("evidence", request)) is not None:
             raise GuardViolation("confirmation was consumed; no second look or retry")
         integration = self.record("integration", request).data
+        state = self.record("state").data
+        if state["pending"] or state["main"] != integration["base"] or self.repo.resolve("refs/heads/main") != integration["base"]:
+            raise GuardViolation("confirmation requires current expected base and no unresolved intent")
         package, _ = self._load(integration)
         candidate = self._candidate(integration["candidate"])
         state = self.record("state").data
@@ -263,6 +281,12 @@ class Lab:
         receipt = ArtifactRef.from_dict(doc["receipt"])
         report = self.store.artifacts.read_json(receipt)
         run = self.store.plane.run(report["run_id"])
+        proposal = self.store.ledger.event(self.store.ledger.subject("run/" + run.run_id).created_seq)
+        nominee = self.store.ledger.entity("binding/v1/nomination")
+        if (proposal.kind != "RunProposed" or proposal.command_key != "binding:v1:confirmation:one-look"
+                or run.run_id != state["confirmation_run"] or nominee is None
+                or nominee.data["artifact"] != package.to_dict()):
+            raise GuardViolation("evidence lacks the reserved one-look proposal and frozen nominee")
         attempt, = self.store.plane.attempts(run.run_id)
         spec = self.store.artifacts.read_json(run.spec)
         adapter = self.store.artifacts.read_json(ArtifactRef.from_dict(report["bindings"]["source"]))
@@ -304,6 +328,8 @@ class Lab:
         if old is not None:
             if old.data["request"] != request:
                 raise IdempotencyConflict("promotion key reused with changed payload")
+            if old.state == "abandoned":
+                raise GuardViolation("promotion intent was abandoned; old worker is fenced")
             return old.data
         evidence, doc = self._evidence(request)
         auth = self.record("authorization", request).data
@@ -329,6 +355,9 @@ class Lab:
         # Hold the command writer during the guarded external effect; revocation cannot
         # interleave between this final check and update-ref. Still NOT a distributed transaction.
         with self.store.ledger.transact() as txn:
+            current = txn.view.require_subject(sid("promotion", intent["promotion_id"]), states=("pending",))
+            if txn.view.require_subject(sid("state")).data["pending"] != current.data["promotion_id"]:
+                raise GuardViolation("promotion no longer owns the intent fence")
             live(txn.view, [ArtifactRef.from_dict(r) for r in intent["refs"]] +
                  [ArtifactRef.from_dict(intent["evidence"])])
             if self.repo.resolve(intent["receipt_ref"], missing=True) is None:
@@ -340,13 +369,19 @@ class Lab:
     def _evidence_bytes(self, intent):
         for r in [intent["evidence"], intent["authorization"], *intent["refs"]]:
             self.store.artifacts.verify(ArtifactRef.from_dict(r))
-        self._load(self.record("integration", intent["request"]).data)
+        integration = self.record("integration", intent["request"]).data
+        if closure(self.repo.tree(intent["commit"])) != integration["closure"]:
+            raise GuardViolation("receipt integration closure changed")
 
     def reconcile(self, identity):
         promotion = self.record("promotion", identity)
         intent = promotion.data
         target = self.repo.resolve(intent["receipt_ref"], missing=True)
         main = self.repo.resolve("refs/heads/main")
+        if promotion.state == "abandoned":
+            if target is not None:
+                raise GuardViolation("abandoned intent unexpectedly has a Git receipt")
+            return {**intent, "state": "abandoned"}
         if target is None:
             if main != intent["base"]:
                 raise GuardViolation("base advanced without matching receipt; unresolved intent remains fenced")
@@ -356,7 +391,37 @@ class Lab:
         self._evidence_bytes(intent)
         if promotion.state != "completed":
             self._append("LabCompleted", {"promotion_id": identity}, "complete:" + identity)
+        self._project_promotion(intent)
         return {**intent, "state": "completed"}
+
+    def _project_promotion(self, intent):
+        a = self.store.artifacts
+        integration = self.record("integration", intent["request"]).data
+        integrated = a.put_json(integration, schema="lab.integration/1")
+        receipt = a.put_json(intent, schema="lab.promotion/1")
+        parents = [("Integration", integrated), ("ReleaseEvidence", ArtifactRef.from_dict(intent["evidence"])),
+                   ("LocalAuthorization", ArtifactRef.from_dict(intent["authorization"])),
+                   ("ReleasePolicy", ArtifactRef.from_dict(self.record("state").data["policy"]))]
+        links = []
+        for direction, role, entries in (("in", "parent", parents), ("out", "child", [("PromotionReceipt", receipt)])):
+            for kind, ref in entries:
+                entity = f"broker/{kind}/{ref.digest}"
+                self.store.graph.declare_entity(entity, kind, artifact=ref, idempotency_key=entity)
+                links.append((direction, role, entity))
+        self.store.graph.assert_relation("broker/promote/" + intent["promotion_id"], "Derive", links,
+                                         attributes={"operation": "Promote", "repo_id": self.repo.identity["repo_id"],
+                                                     "git_receipt_ref": intent["receipt_ref"]},
+                                         idempotency_key="broker:promote:" + intent["promotion_id"])
+
+    def abandon(self, identity, *, reason, key):
+        with self.store.ledger.transact() as txn:
+            intent = txn.view.require_subject(sid("promotion", identity), states=("pending",)).data
+            if (self.repo.resolve(intent["receipt_ref"], missing=True) is not None
+                    or self.repo.resolve("refs/heads/main") != intent["base"]):
+                raise GuardViolation("cannot abandon an applied or conflicted Git effect; reconcile or investigate")
+            txn.append("LabAbandoned", {"promotion_id": identity, "reason": reason},
+                       command_key="lab:" + key, producer="local-broker/1")
+        return {**intent, "state": "abandoned"}
 
     def activate(self, identity, *, key):
         result = self.reconcile(identity)
@@ -377,7 +442,15 @@ class Lab:
         _, doc = self._evidence(result["request"])
         package, _ = self._load(doc["integration"])
         episode = open_core(self.store, package)
-        outputs = [list(episode.step(event)) for event in events]
+        with self.store.ledger.transact() as txn:
+            live(txn.view, [ArtifactRef.from_dict(r) for r in
+                           [result["evidence"], result["authorization"], *result["refs"]]])
+            state = txn.view.require_subject(sid("state")).data
+            if (state["active"] != identity or state["pending"]
+                    or self.repo.resolve("refs/heads/main") != result["commit"]
+                    or self.repo.resolve(result["receipt_ref"]) != result["commit"]):
+                raise GuardViolation("active receipt/selection changed before execution")
+            outputs = [list(episode.step(event)) for event in events]
         return {"package": package.to_dict(), "integration": result["commit"], "outputs": outputs,
                 "output_sha256": canonical.digest(outputs)}
 
@@ -413,8 +486,8 @@ class Lab:
         receipt = self.store.artifacts.read_json(ArtifactRef.from_dict(doc["receipt"]))
         self._append("LabEvidence", {"request": request, "ref": evidence.to_dict(), "receipt": doc["receipt"],
                                      "run": receipt["run_id"], "refs": refs}, key + ":reuse")
-        self.authorize(request, reason=reason, key=key + ":authorize")
-        return self.promote(request, key=key + ":promote")
+        return {"request": request, "evidence": evidence.to_dict(), "reason": reason,
+                "state": "awaiting-explicit-authorization"}
 
     def backup(self, destination):
         from .backup import backup

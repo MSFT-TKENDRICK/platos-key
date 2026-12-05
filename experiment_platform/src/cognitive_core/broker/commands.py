@@ -24,6 +24,12 @@ def add_commands(top, ref_arg, json_arg):
                    "commit a compiled package to a broker-owned experiment branch and worktree", write=True)
     p.add_argument("name")
     p.add_argument("--package", type=ref_arg, required=True)
+    p = group.leaf("import", lambda a, s: lab(s).import_candidate(a.name, a.source, a.commit, a.package, key=a.key),
+                   "quarantine a local Git commit and enroll only matching numeric data", write=True)
+    p.add_argument("name")
+    p.add_argument("source", type=Path)
+    p.add_argument("commit")
+    p.add_argument("--package", type=ref_arg, required=True)
     p = group.leaf("export-tree", lambda a, s: lab(s).export_candidate(a.name, a.destination),
                    "export validated raw blobs without Git metadata, filters or evaluator data")
     p.add_argument("name")
@@ -47,6 +53,10 @@ def add_commands(top, ref_arg, json_arg):
         p.add_argument("request")
     p = group.leaf("reconcile", lambda a, s: lab(s).reconcile(a.promotion), "reconcile a durable receipt with its ledger intent")
     p.add_argument("promotion")
+    p = group.leaf("abandon", lambda a, s: lab(s).abandon(a.promotion, reason=a.reason, key=a.key),
+                   "cancel an unapplied intent only with absent receipt and unchanged base", write=True)
+    p.add_argument("promotion")
+    p.add_argument("--reason", required=True)
     p = group.leaf("activate", lambda a, s: lab(s).activate(a.promotion, key=a.key),
                    "recheck evidence, routing, revocation and receipt before selection", write=True)
     p.add_argument("promotion")

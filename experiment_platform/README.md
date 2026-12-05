@@ -1,10 +1,13 @@
-# Cognitive-core experiment platform: layers 1 through 3
+# Cognitive-core experiment platform: layers 1 through 4
 
 The durable control plane hosts an independent frozen evaluator and a compiler
 for bounded directed relational memory. The initial core is a known program
 lowered to hand-constructed ReLU weights, not a trained model.
 
-Status: layer 3 of a six-layer stack. See [the compiler and saved runner](docs/l3-compiler.md)
+Status: layer 4 of a six-layer stack. See [the local Git broker](docs/l4-broker.md)
+for the first installed compile/evaluate/authorize/promote/recover/restore composition
+and its trusted-local limits. This is not yet repeated hill-climbing.
+See [the compiler and saved runner](docs/l3-compiler.md)
 for the package interface, evidence, and limits. See [the binding protocol](docs/l2-binding.md)
 for the evaluator entry points, evidence limits and restart behavior; see `docs/l1-design.md` for the L1
 formats, invariants, public interfaces and intentional limitations, and

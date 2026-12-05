@@ -35,6 +35,11 @@ def test_tree_modes_allowlist_and_case_are_git_object_checks(tmp_path):
         commit = repo.git("commit-tree", tree, data=b"hostile\n").strip().decode()
         with pytest.raises(GuardViolation):
             repo.tree(commit)
+        empty = repo.git("mktree", data=b"").strip().decode()
+        tree = repo.git("mktree", data=f"040000 tree {empty}\t.git\n".encode()).strip().decode()
+        commit = repo.git("commit-tree", tree, data=b"empty forbidden directory\n").strip().decode()
+        with pytest.raises(GuardViolation):
+            repo.tree(commit)
     tree = repo.git("mktree", data=f"160000 commit {repo.initial}\tconfig.json\n".encode()).strip().decode()
     commit = repo.git("commit-tree", tree, data=b"submodule\n").strip().decode()
     with pytest.raises(GuardViolation):
@@ -76,10 +81,13 @@ def test_controlled_git_raw_export_and_owned_worktree(tmp_path, monkeypatch):
         repo.export(candidate["commit"], tmp_path / "unspecified", "implicit-copy")
 
 
-def test_import_is_quarantined_and_recommitted_only_after_validation(tmp_path):
+def test_import_is_quarantined_and_recommitted_only_after_validation(tmp_path, monkeypatch):
     repo = GitRepository.create(tmp_path / "broker")
     other = GitRepository.create(tmp_path / "sender")
     good = other.candidate("good", {"config.json": b"{}\n"}, other.initial)
+    config = tmp_path / "transport-hook.gitconfig"
+    config.write_text("[uploadpack]\n packObjectsHook = false\n")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
     imported = repo.import_candidate("imported", other.git_dir, good["commit"], repo.initial)
     assert repo.tree(imported["commit"]) == {"config.json": b"{}\n"}
     blob = other.git("hash-object", "-w", "--stdin", data=b"../outside").strip().decode()
