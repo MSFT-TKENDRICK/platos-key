@@ -110,6 +110,12 @@ def execute(request):
 
 def main():
     request_path, result_path = map(Path, sys.argv[1:])
+    request = canonical.decode_canonical(request_path.read_bytes())
+    faulthandler.dump_traceback_later(10, repeat=False)
+    if request["kind"] not in ("cpu-control", "timeout-control"):
+        # Windows NumPy DLL initialization can acquire CRT stdio locks. Do it before
+        # the EOF watcher blocks on stdin; the external supervisor still meters startup.
+        import numpy
     ack = threading.Event()
 
     def parent_pipe():
@@ -122,9 +128,8 @@ def main():
     staged_ready = ready.with_suffix(".tmp")
     staged_ready.write_bytes(canonical.encode({"pid": os.getpid()}))
     staged_ready.replace(ready)
-    faulthandler.dump_traceback_later(10, repeat=False)
     try:
-        result = {"ok": True, "output": execute(canonical.decode_canonical(request_path.read_bytes()))}
+        result = {"ok": True, "output": execute(request)}
         if any(n == "openfeature" or n.startswith("openfeature.") for n in sys.modules):
             raise RuntimeError("worker illegally imported live OpenFeature SDK")
     except Exception as exc:
