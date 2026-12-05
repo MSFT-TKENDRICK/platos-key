@@ -175,6 +175,19 @@ def _source_identity():
     return {path.relative_to(package).as_posix(): canonical.sha256_hex(path.read_bytes()) for path in paths}
 
 
+def _expected_baseline_state(baseline_state, lineage):
+    if lineage is None:
+        return baseline_state
+    if type(lineage) is not str or not lineage or type(baseline_state) is not dict \
+            or type(baseline_state.get("version")) is not int:
+        raise GuardViolation("adopted refinement baseline identity or version is malformed")
+    return {
+        **baseline_state,
+        "pending": "refine/v2/" + lineage,
+        "version": baseline_state["version"] + 1,
+    }
+
+
 def import_l5_archive(store, archive_path, *, root_package, root_ir, comparator, lineage=None):
     journal_bytes, index, index_sha256 = _read_archive(archive_path)
     journal = read_finished_journal(journal_bytes, index)
@@ -196,11 +209,7 @@ def import_l5_archive(store, archive_path, *, root_package, root_ir, comparator,
     from ..broker.service import Lab
 
     lab = Lab(store.root.parent, store)
-    expected_state = baseline["state"]
-    if lineage is not None:
-        if type(lineage) is not str or not lineage:
-            raise GuardViolation("adopted refinement lineage identity is malformed")
-        expected_state = {**expected_state, "pending": "refine/v2/" + lineage}
+    expected_state = _expected_baseline_state(baseline["state"], lineage)
     if lab.inspect() != expected_state:
         raise GuardViolation("restored L4 repository/store state differs from the exact L5 campaign baseline")
     root_doc, _, _ = _verify(store, root_package)

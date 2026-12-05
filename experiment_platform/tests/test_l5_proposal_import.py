@@ -4,11 +4,26 @@ from zipfile import ZipFile
 import pytest
 
 from cognitive_core.errors import GuardViolation
-from cognitive_core.proposers.l5_journal import import_l5_archive, read_finished_journal, select_nominee
+from cognitive_core.proposers.l5_journal import (
+    _expected_baseline_state,
+    import_l5_archive,
+    read_finished_journal,
+    select_nominee,
+)
 from cognitive_core.artifacts import ArtifactRef
 from cognitive_core import canonical
 
 ARCHIVE = "evidence/l5-installed-run.zip"
+
+
+def test_adopted_baseline_fence_accounts_for_the_v1_state_version():
+    baseline = {"version": 17, "pending": None, "main": "historical-main", "git_refs": {}}
+    expected = _expected_baseline_state(baseline, "lineage-1")
+    assert expected == {
+        "version": 18, "pending": "refine/v2/lineage-1",
+        "main": "historical-main", "git_refs": {},
+    }
+    assert baseline["version"] == 17 and baseline["pending"] is None
 
 
 def test_engineering_fixture_journal_selects_the_best_search_arm_not_the_static_tie():

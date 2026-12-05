@@ -40,10 +40,13 @@ def test_adoption_transfers_ownership_and_fences_already_open_v1_handles(promote
     anchor_home = tmp_path / "independent-anchors"
     with Lab.open(promoted_root) as legacy:
         with Refinery.open(promoted_root, anchors=anchor_home) as refinery:
+            legacy_version = legacy.record("state").version
             adopted = refinery.adopt("root", reason="Opt in to cost-only equivalent refinement")
             assert adopted["comparator"] == "root"
             assert adopted["cycles"] == 0
             assert adopted["main"] == legacy.repo.resolve("refs/heads/main")
+            assert legacy.inspect()["pending"] == "refine/v2/" + adopted["lineage"]
+            assert legacy.inspect()["version"] == legacy_version + 1
             with pytest.raises(GuardViolation, match="unresolved"):
                 legacy.intent("root", key="legacy-after-adoption")
             with pytest.raises(GuardViolation, match="activation"):
