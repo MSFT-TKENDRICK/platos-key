@@ -49,3 +49,57 @@ def test_worker_and_numeric_runtime_do_not_import_openfeature():
     code = ("import sys; import cognitive_core.levers.worker; import cognitive_core.compiled.stream; "
             "assert not any(n == 'openfeature' or n.startswith('openfeature.') for n in sys.modules)")
     subprocess.run([sys.executable, "-c", code], check=True)
+
+
+@pytest.mark.parametrize("fault", ["no-provider", "not-ready", "missing", "default", "variant", "error", "drift", "hook"])
+def test_sdk_failures_cannot_be_silently_assigned_off(monkeypatch, fault):
+    import uuid
+    from openfeature import api
+    from openfeature.evaluation_context import EvaluationContext
+    from openfeature.flag_evaluation import Reason
+    from openfeature.hook import Hook
+    from openfeature.provider import ProviderStatus
+    from cognitive_core.levers.provider import StaticProvider, resolve_client
+
+    assignment = {"id": "off", "values": dict.fromkeys(("fusion", "sharing", "cells"), False)}
+    provider = StaticProvider(canonical.encode(assignment["values"]), "ctx")
+    domain = uuid.uuid4().hex
+    if fault != "no-provider":
+        api.set_provider_and_wait(provider, domain)
+    client = api.get_client(domain)
+    if fault == "not-ready":
+        monkeypatch.setattr(client, "get_provider_status", lambda: ProviderStatus.NOT_READY)
+    elif fault == "missing":
+        provider._export = b"{}"
+    elif fault == "hook":
+        class ContextChanger(Hook):
+            def before(self, context, hints):
+                return EvaluationContext(targeting_key="different")
+        client.add_hooks([ContextChanger()])
+    elif fault in ("default", "variant", "error", "drift"):
+        original = client.get_boolean_details
+
+        def changed(*args, **kwargs):
+            details = original(*args, **kwargs)
+            if fault == "default":
+                details.reason = Reason.DEFAULT
+            elif fault == "variant":
+                details.variant = "undeclared"
+            elif fault == "error":
+                details.error_message = "bad resolution"
+            else:
+                provider._export = b"{}"
+            return details
+        monkeypatch.setattr(client, "get_boolean_details", changed)
+    with pytest.raises(GuardViolation):
+        resolve_client(client, assignment, context="ctx")
+
+
+def test_mutating_live_provider_after_export_does_not_change_worker():
+    from openfeature import api
+    arm = allocate(seed=0)[0]
+    payload, digest = resolve(arm, campaign="immutable")
+    domain = canonical.decode(payload)["provider"]["domain"]
+    api.get_client(domain).provider._export = b"{}"
+    worker = Factors(payload, digest)
+    assert {key: worker.read(key) for key in arm["values"]} == arm["values"]
