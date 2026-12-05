@@ -1,12 +1,13 @@
 import copy
 import json
 from fractions import Fraction
+import sys
 
 import pytest
 
 from cognitive_core.formal.bounds import capacity, finite_error, examples
-from cognitive_core.formal.evidence import FormalFailure, inspect_receipt, result, runtime_bridge
-from cognitive_core.formal.subject import load_subject
+from cognitive_core.formal.evidence import FormalFailure, check, inspect_receipt, invoke, result, runtime_bridge
+from cognitive_core.formal.subject import emit_core, load_subject
 
 
 def test_exact_dimension_and_horizon_frontiers():
@@ -71,3 +72,49 @@ def test_a_parse_error_is_not_a_negative_control():
     with pytest.raises(FormalFailure):
         result({"timed_out": False, "exit_code": 1, "stdout": "{}", "stderr": "syntax error"},
                positive=False)
+
+
+def test_missing_verifier_records_unknown_not_a_skip(tmp_path):
+    out = tmp_path / "failed"
+    with pytest.raises(FormalFailure, match="missing"):
+        check(tmp_path / "missing", tmp_path / "missing.zip", out)
+    assert json.loads((out / "failure.json").read_text())["status"] == "UNKNOWN"
+    assert not (out / "receipt.json").exists()
+
+
+def test_unsupported_subject_interface_fails_before_proof():
+    wrong = copy.deepcopy(load_subject().ir)
+    wrong["fields"][0]["labels"][0] = "different"
+    with pytest.raises(FormalFailure, match="interface"):
+        emit_core(wrong)
+
+
+def test_scope_counterexamples_use_the_correct_domain_and_transition():
+    records = examples()
+    assert records["finite_domain_rank"]["distinct_scalar_codes"] == 256
+    assert records["jacobian_cancellation"]["second_moment"] == 1
+    assert records["jacobian_cancellation"]["square_of_mean"] == 0
+    assert records["wrong_transition_constant"]["incorrect_teacher_based_bound"] == "3"
+    assert records["wrong_transition_constant"]["student_based_bound_and_actual_error"] == "7"
+
+
+@pytest.mark.parametrize("change", [
+    {"verified": 0}, {"verified": True}, {"errors": True}, {"success": "unknown"},
+    {"encountered-vir-error": True}, {"is-verifying-entire-crate": False},
+    {"encountered-error": True},
+])
+def test_unknown_partial_and_unsupported_checker_reports_fail_closed(change):
+    summary = {"verified": 20, "errors": 0, "success": True, "encountered-error": False,
+               "encountered-vir-error": False, "is-verifying-entire-crate": True, **change}
+    record = {"exit_code": 0, "timed_out": False, "stderr": "",
+              "stdout": json.dumps({"verification-results": summary,
+                                    "verus": {"version": "0.2026.11.29.f823b28"}})}
+    with pytest.raises(FormalFailure):
+        result(record, positive=True, expected_count=20)
+
+
+def test_actual_process_timeout_is_unknown(tmp_path):
+    record = invoke([sys.executable, "-c", "import time; time.sleep(10)"], cwd=tmp_path, timeout=0.1)
+    assert record["timed_out"] and record["exit_code"] != 0
+    with pytest.raises(FormalFailure, match="timeout"):
+        result(record, positive=True, expected_count=20)

@@ -32,6 +32,14 @@ NEGATIVES = {
     "dual": ("(-p * h1) * (-q * v1) + (p * h0) * (q * v0)",
              "(-p * h1) * (-p * v1) + (p * h0) * (p * v0)"),
 }
+FAILURE_SITES = {
+    "bad_gates": "relu(sum) == if sum > 0",
+    "bad_collision": "decode(encode(x)) != x &&",
+    "bad_horizon": "envelope(p, d, delta, e[0], t) - 1",
+    "bad_margin": "ensures actual_winner > actual_rival",
+    "bad_dual": "(-p * h1) * (-p * v1)",
+    "bad_feedback": "assert(core(s, op, x, y).0 =~= reference(s, op, x, y).0)",
+}
 
 
 def digest(data):
@@ -112,7 +120,7 @@ def invoke(command, *, cwd, timeout):
             "timed_out": timed_out, "stdout": stdout, "stderr": stderr}
 
 
-def result(record, *, positive, expected_count=None):
+def result(record, *, positive, expected_count=None, failure_site=None):
     if record["timed_out"]:
         raise FormalFailure("checker timeout; result UNKNOWN")
     try:
@@ -135,7 +143,9 @@ def result(record, *, positive, expected_count=None):
         if (record["exit_code"] != 0 or not report["success"] or report["encountered-error"]
                 or report["errors"] != 0 or report["verified"] != expected_count):
             raise FormalFailure("positive obligation not fully verified; UNKNOWN")
-    elif (record["exit_code"] == 0 or report["success"] or report["errors"] < 1
+    elif (record["exit_code"] == 0 or report["success"] or report["errors"] != 1
+          or expected_count is None or report["verified"] != expected_count - 1
+          or failure_site is None or failure_site not in record["stderr"]
           or not re.search(r"assertion failed|postcondition not satisfied", record["stderr"])):
         raise FormalFailure("negative control was not rejected for a proof obligation; UNKNOWN")
     return report
@@ -186,6 +196,7 @@ def runtime_bridge(subject):
     return {"status": "EMPIRICAL", "records": records, "binary32_bad_order": {
         "terms": [2**24, 1, -(2**24), -1], "integer_sum": 0, "sequential_binary32_sum": -1},
         "python": platform.python_version(), "numpy": np.__version__,
+        "psutil": psutil.__version__,
         "python_executable_sha256": digest(Path(sys.executable).read_bytes()),
         "numpy_core_sha256": digest(Path(_multiarray_umath.__file__).read_bytes()),
         "numeric": "vector float32; scalar Python binary64 stored in array('f'); binary integer range only"}
@@ -224,7 +235,9 @@ def check(verus, archive, output, *, timeout=90):
                        "--rlimit", "10", "--output-json"]
             record = invoke(command, cwd=output, timeout=timeout)
             _json(output / (name + ".log.json"), record)
-            summary = result(record, positive=name in PROOF_COUNTS, expected_count=PROOF_COUNTS.get(name))
+            summary = result(record, positive=name in PROOF_COUNTS,
+                             expected_count=3 if name in ("core", "bad_feedback") else 20,
+                             failure_site=FAILURE_SITES.get(name))
             records.append({"name": name, "sha256": digest(path.read_bytes()),
                             "result": summary, "log": name + ".log.json"})
         _json(output / "examples.json", examples())
@@ -277,7 +290,8 @@ def inspect_receipt(folder):
                     or item["sha256"] != doc["artifacts"][name + ".rs"]):
                 raise FormalFailure("misbound proof log or source")
             result(json.loads((root / item["log"]).read_text()), positive=name in PROOF_COUNTS,
-                   expected_count=PROOF_COUNTS.get(name))
+                   expected_count=3 if name in ("core", "bad_feedback") else 20,
+                   failure_site=FAILURE_SITES.get(name))
         if doc["assumptions_sha256"] != doc["source_closure"]["formal/registry.json"]:
             raise FormalFailure("assumption binding mismatch")
         for name, expected in doc["source_closure"].items():

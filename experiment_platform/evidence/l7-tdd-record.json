@@ -1,0 +1,36 @@
+{
+  "schema": "formal.tdd/1",
+  "base": "f4c5b9b6e8ec4112d8c22d3e775b2a1fb50b2314",
+  "red_green": [
+    {
+      "red_commit": "985da6f",
+      "command": "python -m pytest experiment_platform\\tests\\test_formal.py -q",
+      "observed_red": "ModuleNotFoundError: No module named 'cognitive_core.formal.bounds'; exit 2",
+      "green_commit": "1679f21",
+      "observed_green": "4 passed; real Verus foundation 20 verified / 0 errors; saved-core 3 verified / 0 errors; six negative files rejected"
+    },
+    {
+      "red_commit": "fabbb26",
+      "command": "python -m pytest experiment_platform\\tests\\test_formal.py -q",
+      "observed_red": "TypeError: Object of type float32 is not JSON serializable; 1 failed, 9 passed",
+      "green_commit": "ce04109",
+      "observed_green": "10 passed; all eight installed-tool proof gates CHECKED; receipt reopened as ARCHIVED_ONLY"
+    }
+  ],
+  "tool_development": [
+    "Official Verus ARM64 ZIP SHA-256 matched the committed pin.",
+    "First verifier execution failed because required Rust 1.100.0 was absent; installed into session-scoped RUSTUP_HOME/CARGO_HOME.",
+    "A long left-associated reference expression overflowed the Rust stack; generated a balanced equivalent disjunction instead.",
+    "An expensive general nonlinear dual-pairing tactic exceeded a bounded run; replaced it by explicit checked associative/distributive lemmas, not an assumption.",
+    "No failed/timeout/malformed run produced a passing final receipt."
+  ],
+  "negative_controls": [
+    "unsaturated OR: 19 verified, 1 proof error",
+    "overstrong collision recovery: 19 verified, 1 proof error",
+    "underestimated finite horizon: 19 verified, 1 proof error",
+    "non-strict decision margin: 19 verified, 1 proof error",
+    "wrong covector scale: 19 verified, 1 proof error",
+    "corrupted feedback: 2 verified, 1 proof error"
+  ],
+  "scope": "Engineering and mathematical assurance only; no Vally evaluation/hill-climb, confirmation consumption or capability improvement."
+}
