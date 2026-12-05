@@ -1,6 +1,7 @@
 """Trusted stage driver. Mutable proposals are IR data, never Python callbacks."""
 
 import os
+import faulthandler
 import random
 import sys
 import threading
@@ -121,6 +122,7 @@ def main():
     staged_ready = ready.with_suffix(".tmp")
     staged_ready.write_bytes(canonical.encode({"pid": os.getpid()}))
     staged_ready.replace(ready)
+    faulthandler.dump_traceback_later(10, repeat=False)
     try:
         result = {"ok": True, "output": execute(canonical.decode_canonical(request_path.read_bytes()))}
         if any(n == "openfeature" or n.startswith("openfeature.") for n in sys.modules):
@@ -128,6 +130,7 @@ def main():
     except Exception as exc:
         result = {"ok": False, "error": {"type": type(exc).__name__, "message": str(exc),
                                          "traceback": traceback.format_exc()}}
+    faulthandler.cancel_dump_traceback_later()
     temporary = result_path.with_suffix(".tmp")
     temporary.write_bytes(canonical.encode(result))
     temporary.replace(result_path)

@@ -20,6 +20,13 @@ from cognitive_core.compiled.schema import CONFIG
 from cognitive_core.errors import GuardViolation
 
 
+def receipts(campaign):
+    from cognitive_core.store import ExperimentStore
+    from cognitive_core.artifacts import ArtifactRef
+    with ExperimentStore.open(campaign.state["store"]) as store:
+        return [store.artifacts.read_json(ArtifactRef.from_dict(u["result"])) for u in campaign.state["units"]]
+
+
 def confirmed(root):
     with Lab.init(root, storage="copy-allowed") as lab:
         package = build(lab.store, binding_ir(), CONFIG, key="declared-engineering-fixture")
@@ -56,8 +63,8 @@ def test_campaign_reopens_without_redo_and_rejects_stale_snapshot(tmp_path):
         before = lab.inspect()
     with Campaign.create(campaign, lab=root, anchor=anchor, seed=71, rounds=2, arms=[0]) as c:
         assert len(c.state["allocation"]) == 8
-        c.run(max_units=5)
-        assert any(u["outcome"] == "completed" for u in c.state["units"])
+        c.run(max_units=1)
+        assert any(u["outcome"] == "completed" for u in c.state["units"]), receipts(c)
         units = list(c.state["units"])
     stale = tmp_path / "stale"
     shutil.copytree(campaign, stale)
@@ -65,7 +72,7 @@ def test_campaign_reopens_without_redo_and_rejects_stale_snapshot(tmp_path):
         c.run()
         assert c.state["finished"]
         assert c.state["units"][:len(units)] == units
-        assert all(u["outcome"] == "completed" for u in c.state["units"])
+        assert all(u["outcome"] == "completed" for u in c.state["units"]), receipts(c)
         assert any(p["status"] == "verified" for p in c.state["arms"]["0"]["proposals"])
         assert any(p["status"] == "cache-hit" for p in c.state["arms"]["0"]["proposals"])
         assert c.state["arms"]["static"]["incumbent"]["objective"][0] < 1825
@@ -169,7 +176,7 @@ def test_finish_projection_crash_reuses_durable_result_without_double_charge(tmp
     monkeypatch.setattr(service, "alive", lambda identity: False)
     with Campaign.open(campaign, anchor=anchor) as c:
         c.recover()
-        assert c.state["units"][0]["outcome"] == "completed"
+        assert c.state["units"][0]["outcome"] == "completed", receipts(c)
         assert c.state["units"][0]["cost"]["cpu_us"] is not None
         final = c.inspect()
         c.recover()

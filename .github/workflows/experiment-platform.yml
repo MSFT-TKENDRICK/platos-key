@@ -46,7 +46,17 @@ jobs:
 
       # Includes the real two-process race (spawn context) and the separate-process CLI smoke tests.
       - name: Test
-        run: python -m pytest
+        run: |
+          python -m pytest tests/test_campaign.py -x --basetemp "$RUNNER_TEMP/campaign-tests"
+          python -m pytest --ignore=tests/test_campaign.py
+
+      - name: Preserve failed campaign diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: campaign-diagnostics-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/campaign-tests
+          if-no-files-found: warn
 
       # A non-editable install in a fresh environment: proves the built package, console script and
       # `python -m cognitive_core` work outside the source tree.
