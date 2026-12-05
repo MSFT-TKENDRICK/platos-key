@@ -25,7 +25,7 @@ POLICY = MappingProxyType({
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _PROPOSAL_FIELDS = frozenset({
     "schema", "root_ir", "comparator", "package", "proof", "campaign", "source",
-    "config", "attempt", "provenance", "outputs",
+    "config", "attempt", "provenance", "receipt", "outputs",
 })
 
 
@@ -62,19 +62,28 @@ def validate_proposal(value: object) -> dict:
     if type(value) is not dict or set(value) != _PROPOSAL_FIELDS or value["schema"] != PROPOSAL_SCHEMA:
         raise GuardViolation("proposal contract has unsupported schema or fields")
     root = value["root_ir"]
-    if type(root) is not dict or set(root) != {"digest"} or root["digest"] != ROOT_IR_SHA256:
+    if type(root) is not dict or set(root) != {"algorithm", "digest", "length", "media_type", "schema"} \
+            or root["digest"] != ROOT_IR_SHA256:
         raise GuardViolation("proposal must remain bound to the pinned original root IR")
     comparator = value["comparator"]
     if (type(comparator) is not dict or set(comparator) != {"release", "ir"}
             or type(comparator["release"]) is not str or not comparator["release"]
-            or type(comparator["ir"]) is not dict or set(comparator["ir"]) != {"digest"}):
+            or type(comparator["ir"]) is not dict
+            or set(comparator["ir"]) != {"algorithm", "digest", "length", "media_type", "schema"}
+            or comparator["ir"].get("schema") != "numeric.coreir/1"
+            or root.get("schema") != "numeric.coreir/1"):
         raise GuardViolation("proposal comparator binding is malformed")
-    references = [value[key] for key in _PROPOSAL_FIELDS - {"schema", "root_ir", "comparator"}]
+    if type(value["outputs"]) is not list or not value["outputs"]:
+        raise GuardViolation("proposal must include compiled output references")
+    references = [value[key] for key in _PROPOSAL_FIELDS - {"schema", "root_ir", "comparator", "outputs"}]
     references.extend((root, comparator["ir"]))
+    references.extend(value["outputs"])
     for reference in references:
-        refs = reference if type(reference) is list else [reference]
-        if not refs or any(type(ref) is not dict or set(ref) != {"digest"}
-                           or type(ref["digest"]) is not str or not _SHA256.fullmatch(ref["digest"])
-                           for ref in refs):
+        if (type(reference) is not dict or set(reference) !=
+                {"algorithm", "digest", "length", "media_type", "schema"}
+                or reference["algorithm"] != "sha256" or type(reference["digest"]) is not str
+                or not _SHA256.fullmatch(reference["digest"]) or type(reference["length"]) is not int
+                or reference["length"] < 0 or type(reference["media_type"]) is not str
+                or type(reference["schema"]) is not str):
             raise GuardViolation("proposal evidence references must be SHA-256 identities")
     return value

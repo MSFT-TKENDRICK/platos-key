@@ -11,7 +11,8 @@ from ..broker.events import sid as lab_sid
 
 
 FIELDS = {
-    "RefineAdopted": ("lineage", "policy", "authority", "root_request", "root", "main",
+    "RefineAdopted": ("lineage", "policy", "authority", "root_request", "root_promotion", "root",
+                      "root_package", "main",
                       "checker", "envelope", "objective", "refs"),
     "RefineProposed": ("campaign", "proposal", "comparator", "refs"),
     "RefineCandidate": ("name", "proposal", "branch", "commit", "tree", "base",
@@ -36,7 +37,7 @@ def sid(kind: str, identity: str = "") -> str:
 
 def refs(payload: dict) -> list[ArtifactRef]:
     result: list[ArtifactRef] = []
-    for key in ("policy", "authority", "root", "checker", "proposal", "campaign", "package",
+    for key in ("policy", "authority", "root", "root_package", "checker", "proposal", "campaign", "package",
                 "registry", "loader", "evidence", "proof", "authorization", "ref"):
         value = payload.get(key)
         if type(value) is dict and "digest" in value:
@@ -62,20 +63,25 @@ def _decide(kind: str, view: StateView, p: dict):
         lab = view.require_subject(lab_sid("state"))
         if lab.data.get("pending") or lab.data.get("main") != p["main"]:
             raise GuardViolation("v1 lab is pending or main differs from the adoption root")
-        promotion = view.require_subject(lab_sid("promotion", p["root_request"]), states=("completed",))
+        promotion = view.require_subject(lab_sid("promotion", p["root_promotion"]), states=("completed",))
         integration = view.require_subject(lab_sid("integration", p["root_request"]), states=("prepared",))
         view.require_subject(lab_sid("evidence", p["root_request"]))
         view.require_subject(lab_sid("authorization", p["root_request"]))
         if (promotion.data["commit"] != p["main"] or integration.data["commit"] != p["main"]
-                or promotion.data["request"] != p["root_request"]):
+                or promotion.data["request"] != p["root_request"]
+                or lab.data["active"] != p["root_promotion"]):
             raise GuardViolation("adoption root is not the completed v1 promotion of the current main")
         view.require_absent(STATE)
         live(view, refs(p))
-        root_data = {"commit": p["main"], "request": p["root_request"], "ref": p["root"],
+        root_data = {"commit": p["main"], "request": p["root_request"], "ref": p["root_package"],
+                     "evidence": p["root"],
                      "refs": p["refs"], "comparator": "root", "ancestry": ["root"]}
         state = {"lineage": p["lineage"], "policy": p["policy"], "authority": p["authority"],
                  "root": p["root"], "root_request": p["root_request"], "checker": p["checker"],
+                 "root_promotion": p["root_promotion"],
+                 "root_package": p["root_package"],
                  "envelope": p["envelope"], "objective": p["objective"], "main": p["main"],
+                 "root_commit": p["main"],
                  "comparator": "root", "active": "root", "pending": None, "generation": 0,
                  "cycles": 0, "root_refs": p["refs"], "comparator_refs": p["refs"]}
         # Fence v1 command paths in every already-open handle. No v1 transition clears it.
@@ -183,7 +189,7 @@ def _decide(kind: str, view: StateView, p: dict):
 
 def _validate(kind: str, payload: object) -> None:
     exact(payload, FIELDS[kind], kind)
-    for key in ("lineage", "root_request", "request", "candidate", "name", "operation", "release"):
+    for key in ("lineage", "root_request", "root_promotion", "request", "candidate", "name", "operation", "release"):
         if key in payload:
             identifier(payload[key], key)
     for key in ("reason", "branch", "commit", "tree", "base", "main", "receipt_ref", "mode"):
@@ -199,7 +205,7 @@ def _validate(kind: str, payload: object) -> None:
         raise GuardViolation("refs must be a list")
     for value in refs(payload):
         ref(value.to_dict(), "refinement dependency")
-    for key in ("evidence", "proof", "policy", "authority", "root", "checker", "proposal",
+    for key in ("evidence", "proof", "policy", "authority", "root", "root_package", "checker", "proposal",
                 "campaign", "package", "registry", "loader", "authorization"):
         if key in payload:
             ref(payload[key], key)

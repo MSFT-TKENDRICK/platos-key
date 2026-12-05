@@ -11,6 +11,11 @@ from cognitive_core.refine.contract import (
 )
 
 
+def artifact(digest, schema="numeric.coreir/1"):
+    return {"algorithm": "sha256", "digest": digest, "length": 1,
+            "media_type": "application/json", "schema": schema}
+
+
 def test_cost_objective_is_exact_lexicographic_order():
     assert OBJECTIVE == ("stored_parameters", "affine_rows", "edge_weights")
     assert objective({"stored_parameters": 1682, "affine_rows": 575, "edge_weights": 1107}) == (1682, 575, 1107)
@@ -31,19 +36,20 @@ def test_original_root_envelope_is_not_derived_from_current_comparator():
 def test_proposal_contract_is_versioned_and_binds_the_original_root():
     proposal = {
         "schema": "refine.proposal/1",
-        "root_ir": {"digest": "56cc8eecbd1e44212fdb0697d7db44fb28c7b80fee52c2d762e5edff3897d26f"},
-        "comparator": {"release": "root", "ir": {"digest": "b" * 64}},
-        "package": {"digest": "c" * 64},
-        "proof": {"digest": "d" * 64},
-        "campaign": {"digest": "e" * 64},
-        "source": {"digest": "f" * 64},
-        "config": {"digest": "1" * 64},
-        "attempt": {"digest": "2" * 64},
-        "provenance": {"digest": "3" * 64},
-        "outputs": [{"digest": "4" * 64}],
+        "root_ir": artifact("56cc8eecbd1e44212fdb0697d7db44fb28c7b80fee52c2d762e5edff3897d26f"),
+        "comparator": {"release": "root", "ir": artifact("b" * 64)},
+        "package": artifact("c" * 64),
+        "proof": artifact("d" * 64),
+        "campaign": artifact("e" * 64),
+        "source": artifact("f" * 64),
+        "config": artifact("1" * 64),
+        "attempt": artifact("2" * 64),
+        "provenance": artifact("3" * 64),
+        "receipt": artifact("5" * 64),
+        "outputs": [artifact("4" * 64)],
     }
     assert validate_proposal(proposal) == proposal
     with pytest.raises(GuardViolation, match="root"):
-        validate_proposal({**proposal, "root_ir": {"digest": "0" * 64}})
+        validate_proposal({**proposal, "root_ir": artifact("0" * 64)})
     with pytest.raises(GuardViolation, match="fields"):
         validate_proposal({**proposal, "producer": "trusted"})
