@@ -5,7 +5,7 @@ from fractions import Fraction
 import pytest
 
 from cognitive_core.formal.bounds import capacity, finite_error, examples
-from cognitive_core.formal.evidence import FormalFailure, inspect_receipt
+from cognitive_core.formal.evidence import FormalFailure, inspect_receipt, result, runtime_bridge
 from cognitive_core.formal.subject import load_subject
 
 
@@ -50,3 +50,24 @@ def test_archived_success_is_not_live_authority(tmp_path):
     receipt.write_text(json.dumps({"schema": "formal.receipt/1", "status": "PROVED"}))
     with pytest.raises(FormalFailure):
         inspect_receipt(tmp_path)
+
+
+def test_runtime_evidence_is_durable_json():
+    witness = runtime_bridge(load_subject())
+    assert json.loads(json.dumps(witness))["records"]["vector"]["malformed_preserved_state"] == 3
+
+
+@pytest.mark.parametrize("change", [
+    {"timed_out": True}, {"stdout": ""}, {"exit_code": 1},
+    {"stdout": '{"verification-results":{"success":true}}'},
+])
+def test_checker_failure_is_never_a_positive_proof(change):
+    record = {"exit_code": 0, "timed_out": False, "stderr": "", "stdout": "", **change}
+    with pytest.raises(FormalFailure):
+        result(record, positive=True, expected_count=20)
+
+
+def test_a_parse_error_is_not_a_negative_control():
+    with pytest.raises(FormalFailure):
+        result({"timed_out": False, "exit_code": 1, "stdout": "{}", "stderr": "syntax error"},
+               positive=False)
