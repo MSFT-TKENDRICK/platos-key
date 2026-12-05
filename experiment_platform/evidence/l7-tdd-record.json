@@ -15,6 +15,13 @@
       "observed_red": "TypeError: Object of type float32 is not JSON serializable; 1 failed, 9 passed",
       "green_commit": "ce04109",
       "observed_green": "10 passed; all eight installed-tool proof gates CHECKED; receipt reopened as ARCHIVED_ONLY"
+    },
+    {
+      "red_commit": "97d0093",
+      "command": "verus relation.rs --num-threads 1 --rlimit 10 --output-json",
+      "observed_red": "27 verified, 4 failing proof functions: grid cardinality, update effect, probe composition and state distinguishability",
+      "green_commit": "2d6a5ea",
+      "observed_green": "35 verified, 0 errors, including exact-stream reset/prefix/suffix composition and n^2 state-bit lower bound; invalid common suffix: 34 verified, 1 intended proof error"
     }
   ],
   "tool_development": [
@@ -30,7 +37,23 @@
     "underestimated finite horizon: 19 verified, 1 proof error",
     "non-strict decision margin: 19 verified, 1 proof error",
     "wrong covector scale: 19 verified, 1 proof error",
-    "corrupted feedback: 2 verified, 1 proof error"
+    "corrupted feedback: 2 verified, 1 proof error",
+    "selected edge incorrectly deleted by common suffix: 34 verified, 1 proof error"
   ],
+  "final_installed_archive": {
+    "file": "l7-installed-run.zip",
+    "sha256": "0d2d3710ccbf5734c417e63ea8a79d4f7b3c028cc8d7546d23b7eb58285bda25",
+    "proof_gates": 10,
+    "evidence_sabotages_rejected": 6,
+    "reopened": "fresh process outside checkout; ARCHIVED_ONLY",
+    "engineering": "CHECKED",
+    "scientific": "NOT_RUN"
+  },
+  "regression_context": {
+    "targeted": "26 passed",
+    "broad_run_from_repository_root": "521 passed, 1 explicit Linux-only skip, 3 cwd-sensitive L5 archive path failures",
+    "corrected_package_cwd": "test_l5_proposal_import.py: 4 passed; no code change needed",
+    "ci": "Final-head CI remains authoritative; initial workflow failed before jobs, corrected job env scoping enables pinned Linux proof execution."
+  },
   "scope": "Engineering and mathematical assurance only; no Vally evaluation/hill-climb, confirmation consumption or capability improvement."
 }
