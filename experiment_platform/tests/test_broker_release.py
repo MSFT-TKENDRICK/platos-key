@@ -184,7 +184,11 @@ def test_real_process_termination_after_git_before_ledger_completion(lab):
 
 def test_unchanged_closure_rollback_is_new_authorized_history_not_second_look(lab):
     first = lab.promote("release", key="promote")
-    second = lab.rollback(first["promotion_id"], "reselect", reason="Explicit local rollback selection", key="rollback")
+    lab.rollback(first["promotion_id"], "reselect", reason="Request rollback selection", key="rollback")
+    with pytest.raises(GuardViolation, match="authorization"):
+        lab.promote("reselect", key="second")
+    lab.authorize("reselect", reason="Explicit local rollback authorization", key="second-auth")
+    second = lab.promote("reselect", key="second")
     assert first["commit"] != second["commit"]
     assert lab.repo.tree_oid(first["commit"]) == lab.repo.tree_oid(second["commit"])
     lab.activate(second["promotion_id"], key="activate")
@@ -206,6 +210,7 @@ def test_censored_confirmation_is_not_retriable(tmp_path):
         package = build(lab.store, binding_ir(), CONFIG, key="compile")
         lab.create_candidate("trial", package, key="candidate")
         lab.prepare("release", "trial", key="prepare")
+        lab.backup(tmp_path / "unconsumed")
         def unavailable(*args):
             raise RuntimeError("explicit integration-runner outage")
         lab._predict = unavailable
@@ -215,3 +220,39 @@ def test_censored_confirmation_is_not_retriable(tmp_path):
             lab.confirm("release", key="retry")
         assert len(lab.store.plane.runs()) == 1
         assert lab.store.plane.runs()[0].state == "censored"
+        with pytest.raises(GuardViolation, match="unconsumed"):
+            Lab.restore(tmp_path / "unconsumed", tmp_path / "budget-reset")
+
+
+def test_revoked_authorization_blocks_execution_not_only_activation(lab):
+    result = lab.promote("release", key="promote")
+    lab.activate(result["promotion_id"], key="activate")
+    authorization = ArtifactRef.from_dict(lab.record("authorization", "release").data["ref"])
+    lab.revoke(authorization, reason="Selection consent withdrawn", key="withdraw")
+    with pytest.raises(GuardViolation, match="revoked"):
+        lab.execute(EPISODE)
+
+
+def test_abandoned_intent_clears_fence_without_resurrecting_old_worker(lab):
+    intent = lab.intent("release", key="intent")
+    lab.abandon(intent["promotion_id"], reason="Operator cancelled before effect", key="cancel")
+    assert lab.record("state").data["pending"] is None
+    assert lab.reconcile(intent["promotion_id"])["state"] == "abandoned"
+    with pytest.raises(GuardViolation, match="abandoned"):
+        lab.promote("release", key="intent")
+    result = lab.promote("release", key="fresh")
+    assert result["state"] == "completed"
+    with pytest.raises(GuardViolation):
+        lab.abandon(result["promotion_id"], reason="Cannot delete history", key="cancel-completed")
+
+
+def test_imported_candidate_uses_same_ledger_and_closure_guards(lab, tmp_path):
+    from cognitive_core.broker.git import GitRepository
+    original = lab.record("candidate", "trial").data
+    sender = GitRepository.create(tmp_path / "sender")
+    c = sender.candidate("return", lab.repo.tree(original["commit"]), sender.initial)
+    imported = lab.import_candidate("imported", sender.git_dir, c["commit"],
+                                   ArtifactRef.from_dict(original["package"]), key="imported")
+    assert imported["source"]["commit"] == c["commit"]
+    assert lab._candidate("imported")["commit"] == imported["commit"]
+    assert lab.record("candidate", "imported").state == "committed"

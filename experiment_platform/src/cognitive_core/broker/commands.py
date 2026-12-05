@@ -19,6 +19,7 @@ def add_commands(top, ref_arg, json_arg):
     def lab(s):
         return Lab(s.root.parent, s)
 
+    p = group.leaf("inspect", lambda a, s: lab(s).inspect(), "read command-side release state and actual Git refs")
     p = group.leaf("candidate", lambda a, s: lab(s).create_candidate(a.name, a.package, key=a.key),
                    "commit a compiled package to a broker-owned experiment branch and worktree", write=True)
     p.add_argument("name")

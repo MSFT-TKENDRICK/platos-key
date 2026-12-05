@@ -89,6 +89,13 @@ class Lab:
     def _append(self, kind, payload, key):
         return self.store.ledger.append(kind, payload, command_key="lab:" + key, producer="local-broker/1")
 
+    def inspect(self):
+        state = self.record("state")
+        return {**state.data, "version": state.version,
+                "git_refs": {line.split()[1]: line.split()[0] for line in
+                             self.repo.git("for-each-ref", "--format=%(objectname) %(refname)").decode().splitlines()},
+                "completed_promotions": sum(e.kind == "LabCompleted" for e in self.store.ledger.events())}
+
     def _installed_loader(self):
         return _sources(self.store, ["cognitive_core.broker." + name for name in
                                     ("__init__", "git", "storage", "events", "service", "backup", "commands", "cleanup")])
