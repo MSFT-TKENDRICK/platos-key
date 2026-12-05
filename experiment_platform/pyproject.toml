@@ -17,6 +17,7 @@ campaign = ["openfeature-sdk==0.10.0", "psutil==7.2.2"]
 [project.scripts]
 cognitive-core = "cognitive_core.cli:main"
 cognitive-core-stream = "cognitive_core.compiled.stream:main"
+cognitive-core-campaign = "cognitive_core.campaign.commands:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

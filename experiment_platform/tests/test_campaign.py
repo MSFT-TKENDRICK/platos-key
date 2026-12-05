@@ -1,8 +1,16 @@
 import shutil
+import json
+import queue
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
 
+import psutil
 import pytest
 
-from cognitive_core.campaign.meter import supervise
+from cognitive_core.campaign.meter import supervise, alive
 from cognitive_core.campaign.service import Campaign
 from cognitive_core.broker.service import Lab
 from cognitive_core.compiled.ir import binding_ir
@@ -56,6 +64,10 @@ def test_campaign_reopens_without_redo_and_rejects_stale_snapshot(tmp_path):
         c.run()
         assert c.state["finished"]
         assert c.state["units"][:len(units)] == units
+        assert all(u["outcome"] == "completed" for u in c.state["units"])
+        assert any(p["status"] == "verified" for p in c.state["arms"]["0"]["proposals"])
+        assert any(p["status"] == "cache-hit" for p in c.state["arms"]["0"]["proposals"])
+        assert c.state["arms"]["static"]["incumbent"]["objective"][0] < 1825
         finished = c.inspect()
         c.run()
         assert c.inspect() == finished
@@ -73,11 +85,63 @@ def test_missing_anchor_and_insufficient_budget_fail_closed(tmp_path):
     confirmed(root)
     anchor = tmp_path / "anchor.sqlite3"
     with Campaign.create(tmp_path / "campaign", lab=root, anchor=anchor, seed=3, rounds=1, arms=[0],
-                         budget={"units": 1, "cpu_us": 2_000_000, "wall_us": 2_000_000,
-                                 "unit_cpu_us": 1_000_000, "unit_wall_us": 1_000_000}) as c:
+                         budget={"units": 1, "cpu_us": 10_000_000, "wall_us": 30_000_000,
+                                 "unit_cpu_us": 2_000_000, "unit_wall_us": 5_000_000}) as c:
         c.run()
         assert c.state["stop"] == "budget-exhausted"
         assert len(c.state["units"]) == 1
     anchor.unlink()
     with pytest.raises(GuardViolation, match="checkpoint"):
         Campaign.open(tmp_path / "campaign", anchor=anchor)
+
+
+def test_owned_process_kill_censors_once_and_continues_saved_frontier(tmp_path):
+    root, campaign, anchor = tmp_path / "lab", tmp_path / "campaign", tmp_path / "checkpoint.sqlite3"
+    confirmed(root)
+    with Campaign.create(campaign, lab=root, anchor=anchor, seed=71, rounds=3, arms=[0]):
+        pass
+    command = [sys.executable, str(Path(__file__).with_name("_campaign_crash.py")), str(campaign), str(anchor)]
+    process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    lines = queue.Queue()
+    threading.Thread(target=lambda: lines.put(process.stdout.readline()), daemon=True).start()
+    try:
+        line = lines.get(timeout=150)
+        assert line, process.stderr.read()
+        active = json.loads(line)
+        with Campaign.open(campaign, anchor=anchor) as c:
+            completed = list(c.state["units"])
+            frontier = c.state["arms"]["0"]["incumbent"]
+            rng = c.state["arms"]["0"]["rng_state"]
+            retrieval = c.state["arms"]["0"]["retrieval"]
+            with pytest.raises(GuardViolation, match="alive"):
+                c.recover()
+        # This PID is the real owned supervisor, not Windows' outer venv launcher.
+        psutil.Process(active["supervisor"]["pid"]).kill()
+        process.communicate(timeout=15)
+        until = time.monotonic() + 10
+        while alive(active["worker"]) and time.monotonic() < until:
+            time.sleep(0.02)
+        assert not alive(active["worker"])
+        with Campaign.open(campaign, anchor=anchor) as c:
+            assert c.state["units"] == completed
+            assert c.state["arms"]["0"]["incumbent"] == frontier
+            assert c.state["arms"]["0"]["rng_state"] == rng
+            assert c.state["arms"]["0"]["retrieval"] == retrieval
+            c.recover()
+            recovered = c.inspect()
+            c.recover()
+            assert recovered == c.inspect()
+            assert c.state["charges"]["censored_units"] == 1
+            assert c.state["units"][-1]["cost"]["cpu_us"] is None
+            assert c.state["units"][-1]["reservation"]["cpu_us"] > 0
+            c.run()
+            assert c.state["finished"]
+            assert c.state["arms"]["0"]["round"] == 3
+            assert c.state["units"][:len(completed)] == completed
+            assert c.state["charges"]["censored_units"] == 1
+    finally:
+        if process.poll() is None:
+            for child in reversed(psutil.Process(process.pid).children(recursive=True)):
+                child.kill()
+            process.kill()
+            process.wait(timeout=15)
