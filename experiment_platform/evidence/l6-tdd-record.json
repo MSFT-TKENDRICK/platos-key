@@ -107,6 +107,12 @@
       "analysis": "the supervisor raises an uncaught TimeoutExpired when a completed, ACKed worker takes over 10 s to exit, instead of recording the unit; the exit delay cause is unproven",
       "not_caused_by_l6": "the failing step runs before any L6 step, from unchanged L5 source and tests; the L6 diff adds only modules, a console script and later workflow steps",
       "handling": "rerun the failed job; reported to the coordinator as a pre-existing frozen-L5 robustness defect"
+    },
+    {
+      "ci_run": 47564646413,
+      "head": "0193b91519ccb98bc9e61049c41172681a1a85a5",
+      "observation": "all five jobs green on the first attempt; the four l6-raw archives (8.1-8.2 MB each) verify against their manifests",
+      "local_mirror": "the same source tree completed the whole installed mirror once on Windows ARM64 CPython 3.13.17; that run is committed as evidence/l6-installed-run.zip"
     }
   ],
   "implementation_review": {
@@ -184,7 +190,19 @@
     "new_confirmations": 0,
     "refinement_cycles": 1,
     "per_job_identities": "each CI job's l6-<os>-<python> report and the delivery receipt record lineage, repo/store, commits, proof, authorization, operation and receipt ref",
-    "raw_evidence": "each CI job's l6-raw-<os>-<python> archive is an evidence copy, not live continuation authority"
+    "raw_evidence": "each CI job's l6-raw-<os>-<python> archive and the committed evidence/l6-installed-run.zip are evidence copies, not live continuation authority",
+    "committed_raw_evidence": {
+      "path": "evidence/l6-installed-run.zip",
+      "sha256": "0f180f00177d88bc51452af89de5124737fd37066880ec900f7e353ecbbc668f",
+      "manifest_sha256": "9fb243a963f7e87f048f0467c24aaf8d8055aecf21265fc2a3f09507e3f97c27",
+      "members": 443,
+      "source_tree": "133210562f943fc0d823809528940a317918280b",
+      "lineage": "091eceab60e2ee5ddef18339d6192a0a5199aa029d28518243b3b327f978cd1e",
+      "store_id": "e97dbfd9-17e8-445a-a13d-32f30f89bf6a",
+      "post_adoption_run": "ff33097f-2970-5fa9-a115-0dc2c270544c",
+      "post_adoption_outcome": "plateau",
+      "final_head": {"seq": 709, "event_hash": "8fe3fce2bcd21ea5eb77dc03021c0815eadaa9029cfdcb32beeace4ddf72d23e"}
+    }
   },
   "ci": {
     "requirement": "final pushed head must pass all four Windows/Ubuntu Python 3.11/3.13 jobs and the unchanged genuine OverlayFS job",

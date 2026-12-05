@@ -210,6 +210,27 @@ because the live SQLite anchor and origin are not in it, so it cannot reset
 budgets, looks, releases or revocations. Each CI lineage is disposable and is
 discarded with its runner.
 
+[`l6-installed-run.zip`](../evidence/l6-installed-run.zip) (SHA-256
+`0f180f00177d88bc51452af89de5124737fd37066880ec900f7e353ecbbc668f`) is the
+same kind of archive. It was recorded by the installed wheel of source tree
+`133210562f943fc0d823809528940a317918280b` on Windows ARM64 CPython 3.13.17,
+from lineage `091eceab60e2ee5ddef18339d6192a0a5199aa029d28518243b3b327f978cd1e`
+(store `e97dbfd9-17e8-445a-a13d-32f30f89bf6a`). It records:
+
+- one promotion, with a kill between Git and the ledger and exactly one completion;
+- one consumed campaign and no new confirmation;
+- a restore with identical outputs;
+- a post-adoption run `ff33097f-2970-5fa9-a115-0dc2c270544c` whose contender
+  plateaued;
+- a final head at seq 709 equal to the live anchor.
+
+That lineage's live anchor stays outside the repository.
+
+Equivalence-proof digests are environment-bound: the frozen checker identity
+(`equiv._identity`) includes the exact Python version and the checked-out
+checker source bytes. Proofs can therefore differ between OS/Python jobs.
+Each is recomputed and checked in the environment that adopts it.
+
 ## Development record
 
 `evidence/l6-tdd-record.json` records the RED/GREEN commits, the CI outer
