@@ -285,3 +285,11 @@ def test_actual_loader_rejects_an_internally_consistent_misrouting_tree(lab):
                "registry": registry_ref.to_dict(), "closure": closure(files)}
     with pytest.raises(GuardViolation, match="routing"):
         lab._load(changed)
+
+
+def test_epoch_component_revocation_invalidates_affected_release(lab):
+    from cognitive_core.binding.epoch import EPOCH
+    oracle = lab.store.plane.epoch(EPOCH).components["oracle"]
+    lab.revoke(oracle, reason="Frozen oracle invalidated", key="revoke-oracle")
+    with pytest.raises(GuardViolation, match="revoked"):
+        lab.promote("release", key="promote")
