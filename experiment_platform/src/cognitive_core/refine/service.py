@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .. import canonical
 from ..artifacts import ArtifactRef
+from ..binding.epoch import EPOCH
 from ..broker.service import Lab
 from ..errors import GuardViolation
 from ..broker.git import closure
