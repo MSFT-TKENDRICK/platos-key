@@ -1,6 +1,7 @@
 """Pinned static export through the actual OpenFeature client, with fail-closed preflight."""
 
 import importlib.metadata
+import sys
 import uuid
 from pathlib import Path
 
@@ -14,13 +15,27 @@ from .. import canonical
 from ..errors import GuardViolation
 from . import REGISTRY, validate_assignment
 
+SDK_SOURCE_SHA256 = "5545424fd0dfe175f3e96aed5136ba424f6a719deae611740e8590f06465db98"
+
 
 def sdk_identity():
     dist = importlib.metadata.distribution("openfeature-sdk")
     sources = {str(p): canonical.sha256_hex(Path(dist.locate_file(p)).read_bytes())
                for p in dist.files if str(p).startswith("openfeature/") and str(p).endswith(".py")}
-    if dist.version != "0.10.0" or not sources:
+    if dist.version != "0.10.0" or canonical.digest(sources) != SDK_SOURCE_SHA256:
         raise GuardViolation("unidentified or unpinned OpenFeature SDK")
+    for name, module in list(sys.modules.items()):
+        if name == "openfeature" or name.startswith("openfeature."):
+            relative = name.replace(".", "/")
+            candidates = [relative + ".py", relative + "/__init__.py"]
+            origin = getattr(module, "__file__", None)
+            if name == "openfeature" and origin is None:
+                if list(map(lambda p: Path(p).resolve(), module.__path__)) != [Path(dist.locate_file("openfeature")).resolve()]:
+                    raise GuardViolation("SDK namespace differs from pinned distribution")
+                continue
+            if not any(p in sources and origin and Path(origin).resolve() == Path(dist.locate_file(p)).resolve()
+                       for p in candidates):
+                raise GuardViolation("imported SDK differs from the pinned distribution")
     return {"distribution": "openfeature-sdk", "version": dist.version, "sources": sources,
             "sha256": canonical.digest(sources)}
 

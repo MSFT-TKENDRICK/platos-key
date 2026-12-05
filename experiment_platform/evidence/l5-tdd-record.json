@@ -1,0 +1,120 @@
+{
+  "schema": "layer-tdd-record/1",
+  "layer": 5,
+  "parent": "a848136b0a3f46f82be89ed43a085012b9b6887b",
+  "scope": "known-program development search; no L5 confirmation or lab-main promotion",
+  "inner_loops": [
+    {
+      "red_commit": "52e22b8",
+      "observed": "ModuleNotFoundError: No module named 'cognitive_core.levers'",
+      "green_commit": "e27e7d9",
+      "proof": "12 real SDK boundary tests, including fallback, readiness, type, missing-key, context-hook, drift, detached-byte and unknown-read controls"
+    },
+    {
+      "red_commit": "82df533",
+      "observed": "ModuleNotFoundError: No module named 'cognitive_core.equiv'",
+      "green_commit": "9d79866",
+      "proof": "complete step checker; non-binding generic rewrite/CEGIS; development-passing rare mutant; actual composed cost reduction"
+    },
+    {
+      "red_commit": "7c75b0f",
+      "observed": "ModuleNotFoundError: No module named 'cognitive_core.campaign'",
+      "green_commit": "14613eb",
+      "proof": "supervised stages, persisted RNG/frontier/retrieval, actual process kill, censorship, replay and stale snapshot rejection"
+    },
+    {
+      "red_commit": "56df470",
+      "observed": [
+        "IdempotencyConflict after graph projection but before UnitFinished checkpoint",
+        "missing allocation provenance after create/checkpoint interruption"
+      ],
+      "refinement": "checkpoint exact Finishing result before projection; reuse result and charge once; idempotently repair allocation on reopen",
+      "proof": "test_finish_projection_crash_reuses_durable_result_without_double_charge; test_creation_gap_rebuilds_allocation_provenance"
+    }
+  ],
+  "outer_loops": [
+    {
+      "observation": "Root psutil process CPU was 0 in a 250 ms CPU-burning positive control on Windows",
+      "cause": "venv python.exe was a launcher; real Python work ran in its child",
+      "refinement": "sample and terminate exact process tree, persist PID/create-time identities, never use os.times child zero",
+      "final_positive_control": {"cpu_us": 484375, "observed_processes": 2, "wall_us": 672107}
+    },
+    {
+      "observation": "Transient Windows PermissionError reading newly renamed worker result",
+      "refinement": "retry only that transient read while continuing CPU/wall watchdog enforcement; no success fallback"
+    },
+    {
+      "observation": "Bounded synchronous rubber-duck implementation review",
+      "passes": 1,
+      "findings_resolved": [
+        "durable finish publication gap",
+        "allocation projection gap",
+        "interruption proof must observe actual ready driver, not only Windows launcher",
+        "independent audit must bind proof IR to compiled package and evaluation, and incumbent to its own archive"
+      ],
+      "additional_refinements": [
+        "pin actual SDK source-bundle digest and imported module/namespace origins",
+        "retain assigned resolution failures in denominators; no off fallback"
+      ]
+    }
+  ],
+  "final_local_focused_tests": {"passed": 31, "failed": 0, "seconds": "194.04"},
+  "installed_experiment": {
+    "archive": "l5-installed-run.zip",
+    "archive_sha256": "e288f8d8d87064c36565d7fd5df4eef30cc754eecdfc24d46978e7656654b987",
+    "campaign_id": "8c946688fd614b388c9659c7e0d84203",
+    "spec_sha256": "62b991599133a8682bb41337961a73ab2d017b20ff16cbd1a6267b77382de158",
+    "sdk": "openfeature-sdk==0.10.0",
+    "sdk_source_sha256": "5545424fd0dfe175f3e96aed5136ba424f6a719deae611740e8590f06465db98",
+    "baseline_setup": "historical package/loader verified but environment differed; one explicitly declared engineering fixture established before search; reviewed rerun reused that same already-confirmed baseline without another look",
+    "python_numpy_identity_unchanged_by_sdk_install": true,
+    "source_closure_byte_unchanged": ["binding/", "compiled/", "broker/", "cognitive_core/__init__.py"],
+    "allocated_factorial_cells": 8,
+    "rounds_per_cell": 3,
+    "static_baseline": true,
+    "proposal_records": 51,
+    "proposal_outcomes": {"verified": 14, "cache-hit": 37},
+    "supervised_units": {"completed": 153, "censored": 1},
+    "root": {"parameters": 1825, "rows": 623, "edges": 1202, "layers": 9, "tensor_bytes": 15195, "state_bits": 64},
+    "best": {
+      "parameters": 1682, "rows": 575, "edges": 1107, "layers": 9, "tensor_bytes": 14051, "state_bits": 64,
+      "package_sha256": "6913a8368147ef0f2a4417b105dbe0b7a965d6299443b42859cdb6c280fb12cb",
+      "ir_sha256": "dd08589294ca95af3002c661d4be53da553a324df2b74ab727b28ec3615b7b1f",
+      "proof_sha256": "7b7059c809ce2d3583ee95e858e357464e9981aa3f4c5abe1c4cb5dbb3a148aa",
+      "development_receipt_sha256": "50fe080549cf11e976fd30e4e176fb97e2a0976b5c77d6f81d662d54d1f5dc43",
+      "development": {"correct": 416, "total": 416},
+      "coverage": {"framed_tokens": 324, "endpoint_obligations": 21708, "supported_assignments": 2139404, "max_support": 15, "full_states_per_token": "18446744073709551616"}
+    },
+    "static_baseline_parameters": 1682,
+    "interpretation": "143-parameter structural gain over confirmed root; ties greedy static baseline; later rounds plateau; no meta-improver or inference-speed win",
+    "closure_bytes": {"baseline_package": 96768, "best_package": 94937, "whole_experiment_artifacts": 2245440},
+    "measured_worker_cpu_us": 55671875,
+    "measured_preflight_cpu_us": 1031250,
+    "recorded_controller_cpu_us": 58968750,
+    "unknown_actual_cpu_units": 1,
+    "admission_cpu_debit_us": 175671875,
+    "censored_cpu_reservation_us": 60000000,
+    "cost_claim": "admission debit includes a reservation, NOT complete measured CPU; no complete-cost advantage claim",
+    "timeout": {"outcome": "timeout", "cpu_us": null, "observed_cpu_lower_us": 93750, "wall_us": 247213},
+    "restart": {
+      "actual_supervisor_killed": true, "actual_ready_driver_observed_dead": true,
+      "rng_frontier_retrieval_preserved": true, "completed_artifacts_stable": true,
+      "censored_once": true, "continued_rounds": true, "replay_no_new_work": true, "stale_snapshot_rejected": true
+    },
+    "original_lab_main_after_search": "07452d9a4a4989eeed373ba5eacfd537574f5e03",
+    "original_main_and_consumed_confirmation_unchanged": true
+  },
+  "ci": {
+    "requirement": "final pushed head must pass all four Windows/Ubuntu Python 3.11/3.13 jobs and the unchanged genuine OverlayFS job",
+    "installed_proof": "each matrix job restores its own confirmed L4 snapshot before SDK installation, then executes and archives the real L5 campaign",
+    "final_head_run": "recorded in the delivery receipt after GitHub reports completion, not assumed green here"
+  },
+  "limits": [
+    "single trusted local process; containment none",
+    "stage CPU measured through final pre-ACK sample; teardown and undetected short-lived subprocesses excluded",
+    "wall admission excludes downtime and inter-unit bookkeeping",
+    "unknown censored actual cost invalidates complete-cost claims",
+    "independent local checkpoint cannot stop owner rewriting both histories",
+    "versioned refinement promotion and generated improver comparisons remain L6 and L7"
+  ]
+}

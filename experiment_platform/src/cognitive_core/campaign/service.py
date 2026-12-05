@@ -81,13 +81,23 @@ class Campaign:
             manifest, ir, _ = _verify(baseline.store, package)
             report = baseline.store.artifacts.read_json(ArtifactRef.from_dict(manifest["certificate"]))
             env = _environment(baseline.store)
-            snapshots = []
+            snapshots, preflight = [], []
             for arm in allocation:
-                payload, _ = resolve(arm, campaign=canonical.digest({"root": str(Path(root).resolve()), "seed": seed}))
-                snapshots.append(baseline.store.artifacts.put(payload, CANONICAL_JSON_MEDIA_TYPE, "campaign.levers/1").to_dict())
+                try:
+                    payload, _ = resolve(arm, campaign=canonical.digest({"root": str(Path(root).resolve()), "seed": seed}))
+                except GuardViolation as exc:
+                    failure = baseline.store.artifacts.put_json(
+                        {"assignment": arm, "type": type(exc).__name__, "message": str(exc), "fallback": False},
+                        schema="campaign.preflight-failure/1")
+                    snapshots.append(None)
+                    preflight.append({"status": "resolution-failed", "ref": failure.to_dict()})
+                else:
+                    snapshot = baseline.store.artifacts.put(payload, CANONICAL_JSON_MEDIA_TYPE, "campaign.levers/1")
+                    snapshots.append(snapshot.to_dict())
+                    preflight.append({"status": "resolved", "ref": snapshot.to_dict()})
             spec = {"schema": "campaign.spec/1", "baseline": package.to_dict(), "reference": manifest["ir"],
                     "initial_lab_state": main, "environment": env.to_dict(), "hardware": environment(),
-                    "allocation": allocation, "snapshots": snapshots, "seed": seed, "rounds": rounds,
+                    "allocation": allocation, "snapshots": snapshots, "preflight": preflight, "seed": seed, "rounds": rounds,
                     "selected_indices": requested, "static_baseline": "greedy-fusion-sharing-fixed-point",
                     "grammar": GRAMMAR, "budget": budget, "implementation": source_identity(),
                     "unavailable_cells": [{"name": name, "status": "unavailable", "fallback": False} for name in UNAVAILABLE],
@@ -108,7 +118,8 @@ class Campaign:
                      "store": str(baseline.store.root), "allocation": allocation, "order": ids, "cursor": 0,
                      "arms": {key: {"round": 0, "incumbent": copy.deepcopy(initial), "archive": {}, "proposals": [],
                                     "rng_state": _lists(random.Random(seed).getstate()), "retrieval": None,
-                                    "improvements": [], "selections": []} for key in ids},
+                                    "improvements": [], "selections": [],
+                                    "preflight": None if key == "static" else preflight[int(key)]} for key in ids},
                      "queue": [], "units": [], "active": None, "finished": False, "stop": None,
                      "charges": {"cpu_us": 0, "wall_us": 0, "censored_units": 0, "unknown_cpu_units": 0},
                      "preflight_cost": {"cpu_us": (time.process_time_ns()-start_cpu)//1000,
@@ -118,7 +129,12 @@ class Campaign:
             state["charges"]["wall_us"] = state["preflight_cost"]["wall_us"]
             journal = Journal(root, anchor, initial=state)
             c = cls(journal)
-            c._project(baseline.store, "allocation", spec_ref, [package, *map(ArtifactRef.from_dict, snapshots)])
+            try:
+                c._project(baseline.store, "allocation", spec_ref,
+                           [package, *[ArtifactRef.from_dict(p["ref"]) for p in preflight]])
+            except BaseException:
+                journal.close()
+                raise
             return c
 
     @classmethod
@@ -132,6 +148,9 @@ class Campaign:
                 spec = store.artifacts.read_json(ArtifactRef.from_dict(c.state["spec"]))
                 if spec["implementation"] != source_identity() or spec["environment"] != _environment(store).to_dict():
                     raise GuardViolation("campaign source/environment changed; cannot resume in another regime")
+                c._project(store, "allocation", ArtifactRef.from_dict(c.state["spec"]),
+                           [ArtifactRef.from_dict(spec["baseline"]),
+                            *[ArtifactRef.from_dict(p["ref"]) for p in spec["preflight"]]])
             return c
         except BaseException:
             journal.close()
@@ -171,6 +190,9 @@ class Campaign:
         while self.state["cursor"] < len(self.state["order"]):
             key = self.state["order"][self.state["cursor"]]
             arm = self.state["arms"][key]
+            if arm["preflight"] is not None and arm["preflight"]["status"] != "resolved":
+                self.state["cursor"] += 1
+                continue
             if arm["round"] >= (1 if key == "static" else spec["rounds"]):
                 self.state["cursor"] += 1
                 continue
@@ -266,7 +288,14 @@ class Campaign:
         active = self.state["active"]
         task = active["task"]
         with ExperimentStore.open(self.state["store"]) as store:
-            ref = store.artifacts.put_json(result, schema="campaign.unit-result/1")
+            if "finishing" in active:
+                ref = ArtifactRef.from_dict(active["finishing"])
+                result = store.artifacts.read_json(ref)
+            else:
+                ref = store.artifacts.put_json(result, schema="campaign.unit-result/1")
+                active["finishing"] = ref.to_dict()
+                # Persist the exact result BEFORE the separately committed provenance effect.
+                self.journal.save({"kind": "Finishing", "id": active["id"], "result": ref.to_dict()})
             inputs = [ArtifactRef.from_dict(self.state["spec"]), ArtifactRef.from_dict(active["request"])]
             inputs += list(references(result))
             self._project(store, active["id"], ref, inputs)
@@ -289,6 +318,9 @@ class Campaign:
             return
         if alive(active["supervisor"]) or alive(active["worker"]):
             raise GuardViolation("lease owner or worker still alive; cannot censor or steal execution")
+        if "finishing" in active:
+            self._finish(None)
+            return
         self._finish({"outcome": "censored", "result": None,
                       "cost": {"cpu_us": None, "wall_us": None, "cpu_complete": False,
                                "observed_cpu_lower_us": None, "rss_sampled_peak_bytes": None},

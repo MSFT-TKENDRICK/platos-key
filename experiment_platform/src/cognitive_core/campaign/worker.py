@@ -117,6 +117,10 @@ def main():
         ack.set()
 
     threading.Thread(target=parent_pipe, daemon=True).start()
+    ready = request_path.with_suffix(".ready.json")
+    staged_ready = ready.with_suffix(".tmp")
+    staged_ready.write_bytes(canonical.encode({"pid": os.getpid()}))
+    staged_ready.replace(ready)
     try:
         result = {"ok": True, "output": execute(canonical.decode_canonical(request_path.read_bytes()))}
         if any(n == "openfeature" or n.startswith("openfeature.") for n in sys.modules):

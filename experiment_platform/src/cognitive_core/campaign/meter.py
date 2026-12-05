@@ -32,6 +32,8 @@ def alive(identity):
         return False
     if any(alive(child) for child in identity.get("descendants", [])):
         return True
+    if identity.get("ready_driver") is not None and alive(identity["ready_driver"]):
+        return True
     try:
         process = psutil.Process(identity["pid"])
         return (int(process.create_time()*1_000_000) == identity["created_us"]
@@ -73,9 +75,17 @@ def supervise(request, directory, *, cpu_limit_us, wall_limit_us, on_spawn=None)
                 rss = max(rss or 0, live_rss)
                 descendants = [{"pid": pid, "created_us": created} for pid, created in sorted(seen) if pid != process.pid]
                 identity = {**identity, "descendants": descendants}
-                if on_spawn and descendants != previous_tree:
+                ready = request_path.with_suffix(".ready.json")
+                if ready.exists():
+                    try:
+                        driver = canonical.decode_canonical(ready.read_bytes())
+                    except PermissionError:
+                        driver = None
+                    if driver is not None and driver["pid"] in {pid for pid, _ in current}:
+                        identity["ready_driver"] = process_identity(driver["pid"])
+                if on_spawn and identity != previous_tree:
                     on_spawn(identity)
-                    previous_tree = descendants
+                    previous_tree = identity
 
             def kill_tree():
                 # Windows venv executables are launchers. Killing only that PID misses real work.

@@ -6,6 +6,7 @@ import sys
 import threading
 import time
 from pathlib import Path
+from collections import Counter
 
 import psutil
 import pytest
@@ -189,3 +190,24 @@ def test_creation_gap_rebuilds_allocation_provenance(tmp_path, monkeypatch):
                    if r["attributes"].get("campaign") == c.journal.identity
                    and r["attributes"].get("stage") == "allocation"]
         assert len(matches) == 1
+
+
+def test_failed_sdk_resolution_retains_assigned_denominator_without_off_fallback(tmp_path, monkeypatch):
+    from cognitive_core.campaign import service
+    from cognitive_core.artifacts import ArtifactRef
+    root, campaign, anchor = tmp_path / "lab", tmp_path / "campaign", tmp_path / "anchor.sqlite3"
+    confirmed(root)
+    original = service.resolve
+
+    def unavailable(assignment, *, campaign):
+        if assignment["id"] == "arm-1":
+            raise GuardViolation("provider not ready")
+        return original(assignment, campaign=campaign)
+
+    monkeypatch.setattr(service, "resolve", unavailable)
+    with Campaign.create(campaign, lab=root, anchor=anchor, seed=71, rounds=1, arms=[0]) as c, Lab.open(root) as lab:
+        spec = lab.store.artifacts.read_json(ArtifactRef.from_dict(c.state["spec"]))
+        assert len(spec["allocation"]) == 8
+        assert Counter(p["status"] for p in spec["preflight"]) == {"resolved": 7, "resolution-failed": 1}
+        assert spec["snapshots"][0] is None
+        assert c.state["arms"]["0"]["preflight"]["status"] == "resolution-failed"

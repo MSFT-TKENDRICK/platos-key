@@ -109,7 +109,7 @@ def crash_child(work):
     with Campaign.open(work / "campaign", anchor=work / "independent-checkpoint.sqlite3") as campaign:
         def pause(controller, worker):
             active = controller.state["active"]
-            if active["task"] == {"arm": "0", "round": 1, "kind": "propose"}:
+            if active["task"] == {"arm": "0", "round": 1, "kind": "propose"} and worker.get("ready_driver"):
                 print(json.dumps(active), flush=True)
                 sys.stdin.read(1)
         campaign.run(on_spawn=pause)
@@ -161,6 +161,7 @@ def record(work, output):
         if not raw:
             raise RuntimeError("child never reached durable checkpoint: " + process.stderr.read())
         active = json.loads(raw)
+        assert active["worker"]["ready_driver"]
         before_crash = call("show")
         stale = work / "stale-campaign"
         shutil.copytree(campaign, stale)
@@ -211,17 +212,23 @@ def record(work, output):
             selected = ArtifactRef.from_dict(arm["incumbent"]["package"])
             manifest, ir, _ = _verify(lab.store, selected)
             report = a.read_json(ArtifactRef.from_dict(manifest["certificate"]))
+            assert (selected.to_dict() == baseline["package"]
+                    or selected.to_dict() in [c["package"] for c in arm["archive"].values()])
             proofs = []
             for candidate in arm["archive"].values():
+                compiled, _, _ = _verify(lab.store, ArtifactRef.from_dict(candidate["package"]))
+                assert compiled["ir"] == candidate["ir"]
                 proof = a.read_json(ArtifactRef.from_dict(candidate["proof"]))
                 verify_proof(a.read(ArtifactRef.from_dict(spec["reference"])),
                              a.read(ArtifactRef.from_dict(candidate["ir"])), proof)
                 measurement = a.read_json(ArtifactRef.from_dict(candidate["receipt"]))
                 assert measurement["pass"] and measurement["counts"] == {"correct": 416}
+                assert measurement["bindings"]["package"] == candidate["package"]
                 proofs.append({"ir": candidate["ir"], "proof": candidate["proof"], "receipt": candidate["receipt"],
                                "package": candidate["package"], "report": candidate["report"],
                                "coverage": {k: v for k, v in proof["coverage"].items() if k != "by_token"}})
             summary[key] = {"assignment": None if key == "static" else state["allocation"][int(key)],
+                            "preflight": arm["preflight"],
                             "rounds": arm["round"], "proposals": len(arm["proposals"]),
                             "statuses": dict(Counter(p["status"] for p in arm["proposals"])),
                             "incumbent": arm["incumbent"], "report": report, "proofs": proofs,
