@@ -1,0 +1,125 @@
+{
+  "rater": "a",
+  "scores": {
+    "H01-substrate-threshold-gates": {
+      "frontier_value": [3, "Escapes the measured ALL/ANY/NOT/COPY fixed point with substrate-native threshold rows, a solid new compiler capability for the platform, though threshold-logic synthesis with don't-cares is classical EDA (Muroga-era) rather than a new law."],
+      "signal_quality": [5, "Exact parameter count against the measured 1,682 baseline with exhaustive equivalence plus per-row binarity proof and a pre-registered <5% kill."],
+      "prior_plausibility": [5, "Hand-derived ~1,296 estimate exists, and signed threshold rows strictly subsume the current AND/OR/NOT gadgets, so the 1,682 network is already in the feasible set."],
+      "generality": [3, "Applies to any compiled Boolean circuit on the platform (several harnesses), but not to trained models or the full 100M core."],
+      "time_to_signal": [5, "Re-compiling and exhaustively checking a ~1.7k-parameter circuit is hours on the local CPU."],
+      "formalizability": [5, "Equivalence and binarity over the declared finite domain are exhaustively checkable and amenable to machine-checked proof."],
+      "confound_resistance": [4, "The equivalence proof blocks functional gaming, but parameter-counting conventions (zero weights, shared biases, sparsity) could still move the headline number."],
+      "strongest_objection": "Don't-care-exploiting threshold synthesis is decades-old EDA, so a ~23% gain on one 1.7k-parameter toy circuit may be a platform win rather than a frontier result, and depends on how parameters are counted."
+    },
+    "H02-exact-window-synthesis": {
+      "frontier_value": [2, "SAT-based exact multi-output resynthesis with satisfiability don't-cares is established (ABC/mockturtle, Haaswijk/Soeken/Riener), so this is applying known search to a toy circuit."],
+      "signal_quality": [4, "Exact parameter count against the 1,682 baseline with exhaustive equivalence and a pre-registered kill, though the prediction ('further reduction') is unquantified."],
+      "prior_plausibility": [3, "Literature shows exact window resynthesis typically finds a few percent beyond greedy rewriting, and 4-6-leaf windows exceed the 3-leaf operators that define the measured fixed point."],
+      "generality": [3, "Works for any compiled Boolean circuit in the platform's gate library, not for trained networks."],
+      "time_to_signal": [3, "Multi-output 6-leaf exact synthesis with SDCs across all windows can blow up, plausibly days rather than hours on a laptop CPU."],
+      "formalizability": [5, "Each window replacement is SAT-certified and global equivalence is exhaustively checkable; UNSAT proofs can certify window-level optimality."],
+      "confound_resistance": [4, "Equivalence checking prevents functional gaming; only cost-model/library choices can be tuned."],
+      "strongest_objection": "Expected gains are small and grammar-specific, and if threshold gates (H01) become the library the whole exact-synthesis encoding must be redone over threshold cells."
+    },
+    "H03-byte-interface-alignment": {
+      "frontier_value": [3, "A controlled byte-vs-BPE alignability result would be a new empirical contribution to Platonic-representation work and inform interface choice, but is a single comparative finding."],
+      "signal_quality": [2, "Three seeds per arm is weakly powered and cross-granularity Procrustes/mutual-kNN comparisons depend heavily on pooling choices, with no exact metric."],
+      "prior_plausibility": [2, "First principles cut both ways: a shared BPE vocabulary anchors embeddings across seeds, and equal-parameter byte models are usually weaker, which the Platonic hypothesis predicts lowers convergence."],
+      "generality": [4, "Interface choice affects every model family and the whole cognitive core design."],
+      "time_to_signal": [2, "Training >=12 small transformers from scratch (2 interfaces x 3 seeds x architectures) on CPU-only ARM is days to weeks."],
+      "formalizability": [2, "Purely empirical similarity metrics with no natural bound."],
+      "confound_resistance": [2, "Sequence-length, compute-per-byte, undertraining and the span-pooling scheme can each manufacture or erase the effect."],
+      "strongest_objection": "Byte and BPE models produce representations at different granularities, so any alignability difference may reflect the pooling/alignment protocol or unequal training quality rather than the interface itself."
+    },
+    "H04-alignment-dimension-law": {
+      "frontier_value": [4, "A predictive width law for rotation-map transfer error would directly size the <=100M core and be reusable by model-stitching/representation-transfer work, which currently lacks such laws."],
+      "signal_quality": [3, "Held-out-width prediction with a pre-registered 2x kill is credible, but only a handful of available widths makes functional-form selection fragile."],
+      "prior_plausibility": [3, "Perturbation/random-matrix arguments (signal rank k_eff plus noise) give sqrt(k_eff/d)-type forms from first principles, and the measured 9/31 vs 21/31 gap shows width-limited loss exists."],
+      "generality": [4, "Applies to any pair of model families with extractable hidden states."],
+      "time_to_signal": [4, "Hidden-state extraction and Procrustes fits on locally cached <=0.5B models take hours to a day on CPU."],
+      "formalizability": [3, "A conditional bound (e.g., Davis-Kahan/Procrustes perturbation under a spiked-noise model) is expressible, but the empirical law itself is not a theorem."],
+      "confound_resistance": [2, "Real width covaries with depth, data and capability across families, and PCA-truncation sweeps are artificial, so fits are easy to tilt."],
+      "strongest_objection": "With few natural widths that are confounded with model family and quality, a fitted curve risks being descriptive rather than a law that predicts transfer for an unseen 100M core."
+    },
+    "H05-neuralese-channel": {
+      "frontier_value": [2, "Latent/activation communication between (heterogeneous) LLMs already beats text in recent work (CIPHER, Ramesh & Li 2025 activation communication, Cache-to-Cache 2025); the per-bit framing is the only new angle."],
+      "signal_quality": [3, "Equal-bit text is a credible baseline with a pre-registered kill on 2 tasks, but bit accounting for float vectors is ambiguous and small-model task accuracy is noisy."],
+      "prior_plausibility": [2, "Text costs ~10-15 bits/token while one hidden state is thousands of bits, and the measured map transfers only 9/31 facts (vs 21/31 ceiling), so latent likely loses at equal bits."],
+      "generality": [3, "Method applies to any model pair with a fitted map, across several tasks."],
+      "time_to_signal": [3, "Days on CPU to fit maps, set up quantized channels and run two tasks with enough items."],
+      "formalizability": [2, "Rate-distortion framing allows only loose conditional bounds; the outcome is empirical."],
+      "confound_resistance": [2, "Precision, entropy coding and quantization choices for the latent side, and task selection, are easy to tune in the latent channel's favor."],
+      "strongest_objection": "At an honest equal bit budget, text is an extremely compressed channel and the fitted rotation is lossy, so the hypothesis is likely false or only 'true' via favorable bit accounting, and the non-per-bit version is already published."
+    },
+    "H06-sae-feature-transfer": {
+      "frontier_value": [3, "Feature-level transfer would be a solid platform capability, but cross-model SAE universality and feature transfer are already active literature (Lan et al. 2024, USAE 2025, model-stitching feature transfer 2025)."],
+      "signal_quality": [3, "Strong baseline and random/shuffled controls exist, but n=31 facts gives low power to detect gains over 9/31 unless the fact set is expanded."],
+      "prior_plausibility": [3, "Feature universality results and the measured above-control global-map transfer support that localizing to matched features can reduce interference."],
+      "generality": [3, "Applies to any model pair for which SAEs can be trained, at several layers."],
+      "time_to_signal": [3, "Training SAEs for two models on CPU (activation generation plus training) is days."],
+      "formalizability": [2, "Empirical intervention success; no natural bound."],
+      "confound_resistance": [3, "Random and shuffled controls exist, though selecting features using the evaluation facts risks leakage."],
+      "strongest_objection": "SAE training on CPU is costly and noisy, and with only 31 facts an apparent improvement over 9/31 is hard to distinguish from chance or from feature selection overfit to the test facts."
+    },
+    "H07-verified-circuit-grafting": {
+      "frontier_value": [4, "Proof-carrying exact modules inside an LM would be a distinctive hybrid capability beyond Neural Comprehension/Tracr-style compiled modules, directly serving the cognitive-core goal."],
+      "signal_quality": [3, "Exact 2-hop accuracy with a pre-registered 20-point kill is clear, but the base-model-at-chance baseline is weak without a fine-tuned same-size baseline."],
+      "prior_plausibility": [3, "Linear read/write of 8 entities in templated prompts is easy, but persisting a 64-bit recurrent state across token positions requires a side module, not just residual-stream insertion."],
+      "generality": [3, "The method generalizes to other compiled circuits and LMs, but each graft needs bespoke read/write maps."],
+      "time_to_signal": [3, "Days to build probes, a recurrent side path and templated 2-hop evals on a 0.5B model on CPU."],
+      "formalizability": [3, "The circuit is proven, but end-to-end correctness depends on empirical read/write maps, so only a conditional guarantee holds."],
+      "confound_resistance": [2, "On templated inputs the probe+circuit acts as an embedded tool call that bypasses the LM, so high accuracy can be achieved without meaningful integration."],
+      "strongest_objection": "The proof covers only the circuit, not the learned interface, and on synthetic templates the graft is effectively an internal tool call, so 'exact recall the model cannot learn' is untested without fine-tuned baselines and natural inputs."
+    },
+    "H08-bandit-operator-allocation": {
+      "frontier_value": [1, "Literally tuning operator scheduling inside a known fixed point of the current grammar."],
+      "signal_quality": [4, "Exact parameter count against 1,682 with exhaustive equivalence checking and a pre-registered tie kill."],
+      "prior_plausibility": [0, "Contradicted by measurement: 1,682 is a fixed point of exactly these operators and the existing search already ties static greedy."],
+      "generality": [1, "One fixture under one grammar."],
+      "time_to_signal": [5, "Hours to run on the local CPU."],
+      "formalizability": [4, "Outcome is exact and equivalence is exhaustively checkable, though no bound on optimality is produced."],
+      "confound_resistance": [4, "Equivalence checking prevents gaming the parameter count functionally."],
+      "strongest_objection": "The measured fixed point under these very operators, tying static greedy, already meets the pre-registered kill; reordering the same rewrites cannot escape it except via unlikely path dependence."
+    },
+    "H09-state-bit-compression": {
+      "frontier_value": [0, "Machine-checked Verus bound proves n^2 state bits are necessary, so no attainable result exists beyond re-confirming the theorem."],
+      "signal_quality": [5, "Outcome is settled by deterministic machine-checked proof."],
+      "prior_plausibility": [0, "Directly contradicted by the proven n^2 Myhill-Nerode lower bound for arbitrary n."],
+      "generality": [2, "Bound covers all n but only this relation-memory task family."],
+      "time_to_signal": [5, "Already resolved; zero further compute needed."],
+      "formalizability": [5, "Already a machine-checked theorem."],
+      "confound_resistance": [5, "Any claimed compression would have to violate a proven bound or quietly restrict the domain."],
+      "strongest_objection": "Proven impossible for arbitrary relations; any 'success' would require silently restricting the relation domain (e.g., sparsity), which changes the task."
+    },
+    "H10-ternary-weight-storage": {
+      "frontier_value": [1, "Lossless low-bit storage of small-integer weights is standard quantization bookkeeping that does not change parameter count or capability."],
+      "signal_quality": [5, "Exhaustive output equivalence gives a deterministic exact check with a zero-mismatch kill."],
+      "prior_plausibility": [5, "Essentially certain by construction since compiled weights are small integers (int8 exact even where ternary is not)."],
+      "generality": [2, "Only applies to integer-weight compiled circuits, not trained float models or the broader core."],
+      "time_to_signal": [5, "Minutes to hours on local hardware."],
+      "formalizability": [5, "Exact representability is trivially provable and exhaustively checkable."],
+      "confound_resistance": [4, "Outputs cannot be gamed, though byte counts depend on packing and metadata conventions."],
+      "strongest_objection": "Foregone and low-value: bytes of a ~1.7k-parameter circuit are not a bottleneck, and the result teaches nothing about compact cognition."
+    },
+    "H11-geometry-distillation": {
+      "frontier_value": [2, "Hidden-state/feature distillation (FitNets, DistilBERT cosine loss, TinyBERT, MiniLM, CRD) is well studied; the rotation-mapped concept subspace is an incremental variant."],
+      "signal_quality": [3, "Logit KD at equal compute with 3 seeds and a fixed eval-loss target is a credible, reasonably controlled baseline."],
+      "prior_plausibility": [2, "Literature shows modest gains from intermediate-representation distillation, so a >=1.5x sample-efficiency margin over logit KD is ambitious."],
+      "generality": [4, "If it works it applies to training the whole <=100M core from any teacher family."],
+      "time_to_signal": [2, "Multiple from-scratch training runs with teacher forward passes on a CPU-only laptop take days to weeks."],
+      "formalizability": [2, "Empirical sample-efficiency curves with no natural bound."],
+      "confound_resistance": [2, "Compute accounting (teacher passes, aux-loss cost), asymmetric hyperparameter tuning and cross-tokenizer logit-KD handicaps can tilt the comparison."],
+      "strongest_objection": "Feature distillation is a mature area with modest typical gains, and CPU-limited tiny-scale runs may show effects that do not survive fair compute accounting or scale."
+    },
+    "H12-bit-completion-objective": {
+      "frontier_value": [1, "Bits-per-byte is already the standard tokenizer-independent metric and its linear correlation with downstream ability is published (Huang et al. 2024, 'Compression represents intelligence linearly')."],
+      "signal_quality": [3, "Rank agreement against downstream benchmarks is measurable, but with ~10 local small models and noisy small-model benchmarks the statistics are weak."],
+      "prior_plausibility": [4, "Already measured in the literature, and per-token loss is trivially non-comparable across tokenizers, so BPB winning is near-certain."],
+      "generality": [4, "Tokenizer independence applies to any model family."],
+      "time_to_signal": [4, "Scoring a fixed byte stream with cached small models takes hours; downstream evals add about a day."],
+      "formalizability": [2, "Token-to-byte loss conversion is exact math, but the ranking-agreement claim is empirical."],
+      "confound_resistance": [2, "Contamination of the fixed byte stream, benchmark choice and small model count can drive rank agreement."],
+      "strongest_objection": "The comparison against per-token loss is a strawman with a foregone answer already in the literature, and the next-bit training component is not needed to test the stated prediction."
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "gated_out": {
+    "H02-exact-window-synthesis": [
+      "frontier_value"
+    ],
+    "H03-byte-interface-alignment": [
+      "signal_quality",
+      "weighted_quality"
+    ],
+    "H05-neuralese-channel": [
+      "weighted_quality"
+    ],
+    "H06-sae-feature-transfer": [
+      "weighted_quality"
+    ],
+    "H08-bandit-operator-allocation": [
+      "frontier_value",
+      "prior_plausibility",
+      "weighted_quality"
+    ],
+    "H09-state-bit-compression": [
+      "frontier_value",
+      "prior_plausibility",
+      "weighted_quality"
+    ],
+    "H10-ternary-weight-storage": [
+      "frontier_value"
+    ],
+    "H11-geometry-distillation": [
+      "weighted_quality"
+    ],
+    "H12-bit-completion-objective": [
+      "frontier_value",
+      "weighted_quality"
+    ]
+  },
+  "rater_disagreements": {
+    "H03-byte-interface-alignment": {
+      "signal_quality": [
+        4,
+        2,
+        2
+      ],
+      "generality": [
+        5,
+        4,
+        3
+      ]
+    },
+    "H04-alignment-dimension-law": {
+      "formalizability": [
+        5,
+        3,
+        4
+      ]
+    },
+    "H05-neuralese-channel": {
+      "frontier_value": [
+        5,
+        2,
+        3
+      ]
+    },
+    "H06-sae-feature-transfer": {
+      "signal_quality": [
+        4,
+        3,
+        2
+      ]
+    },
+    "H07-verified-circuit-grafting": {
+      "confound_resistance": [
+        4,
+        2,
+        2
+      ]
+    },
+    "H09-state-bit-compression": {
+      "frontier_value": [
+        2,
+        0,
+        0
+      ]
+    },
+    "H11-geometry-distillation": {
+      "frontier_value": [
+        5,
+        2,
+        3
+      ]
+    },
+    "H12-bit-completion-objective": {
+      "frontier_value": [
+        3,
+        1,
+        1
+      ],
+      "signal_quality": [
+        4,
+        3,
+        2
+      ]
+    }
+  },
+  "decision": [
+    "H01-substrate-threshold-gates",
+    "H04-alignment-dimension-law",
+    "H07-verified-circuit-grafting"
+  ],
+  "quality": {
+    "H01-substrate-threshold-gates": [
+      4.15,
+      0.6
+    ],
+    "H04-alignment-dimension-law": [
+      3.75,
+      0.384
+    ],
+    "H07-verified-circuit-grafting": [
+      3.2,
+      0.288
+    ]
+  },
+  "v1_generic": {
+    "models": {
+      "Qwen/Qwen2.5-0.5B": {
+        "layer": 14,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.141,
+        "mean_offdiag_cos_raw": 0.9922,
+        "mean_offdiag_cos_centred": 0.6205,
+        "max_offdiag_cos_centred": 0.8086
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "layer": 19,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.1497,
+        "mean_offdiag_cos_raw": 0.9961,
+        "mean_offdiag_cos_centred": 0.6117,
+        "max_offdiag_cos_centred": 0.7815
+      }
+    },
+    "cross_model_rsa_spearman": 0.904,
+    "latent_map_valid": true,
+    "selection_trace": [
+      {
+        "id": "H01-substrate-threshold-gates",
+        "logdet": 2.8702,
+        "novelty": 1.0
+      },
+      {
+        "id": "H05-neuralese-channel",
+        "logdet": 4.8814,
+        "novelty": 0.8136
+      }
+    ],
+    "subcampaign_candidates": {
+      "H02-exact-window-synthesis": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.795,
+        "novelty_vs_selected": 0.5882,
+        "reason": "novelty below threshold"
+      },
+      "H03-byte-interface-alignment": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.761,
+        "novelty_vs_selected": 0.6122,
+        "reason": "novelty below threshold"
+      },
+      "H04-alignment-dimension-law": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.693,
+        "novelty_vs_selected": 0.6719,
+        "reason": "novelty below threshold"
+      },
+      "H06-sae-feature-transfer": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6708,
+        "novelty_vs_selected": 0.6823,
+        "reason": "novelty below threshold"
+      },
+      "H07-verified-circuit-grafting": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7706,
+        "novelty_vs_selected": 0.562,
+        "reason": "novelty below threshold"
+      },
+      "H11-geometry-distillation": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6993,
+        "novelty_vs_selected": 0.6035,
+        "reason": "novelty below threshold"
+      },
+      "H12-bit-completion-objective": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6676,
+        "novelty_vs_selected": 0.6729,
+        "reason": "novelty below threshold"
+      }
+    },
+    "selected_geometry": {
+      "Qwen/Qwen2.5-0.5B": {
+        "max_abs_pairwise_cos": 0.5747,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8183
+        ],
+        "axes_orthogonality_error": 2.220446049250313e-16
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "max_abs_pairwise_cos": 0.5814,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8136
+        ],
+        "axes_orthogonality_error": 1.1102230246251565e-16
+      }
+    }
+  },
+  "v2_generic_domain": {
+    "models": {
+      "Qwen/Qwen2.5-0.5B": {
+        "layer": 14,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.1547,
+        "mean_offdiag_cos_raw": 0.9922,
+        "mean_offdiag_cos_centred": 0.5967,
+        "max_offdiag_cos_centred": 0.796
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "layer": 19,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.1796,
+        "mean_offdiag_cos_raw": 0.9961,
+        "mean_offdiag_cos_centred": 0.5576,
+        "max_offdiag_cos_centred": 0.7447
+      }
+    },
+    "cross_model_rsa_spearman": 0.9052,
+    "latent_map_valid": true,
+    "selection_trace": [
+      {
+        "id": "H01-substrate-threshold-gates",
+        "logdet": 2.8702,
+        "novelty": 1.0
+      },
+      {
+        "id": "H05-neuralese-channel",
+        "logdet": 4.9713,
+        "novelty": 0.8452
+      }
+    ],
+    "subcampaign_candidates": {
+      "H02-exact-window-synthesis": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7704,
+        "novelty_vs_selected": 0.6051,
+        "reason": "novelty below threshold"
+      },
+      "H03-byte-interface-alignment": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7298,
+        "novelty_vs_selected": 0.6489,
+        "reason": "novelty below threshold"
+      },
+      "H04-alignment-dimension-law": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6631,
+        "novelty_vs_selected": 0.6855,
+        "reason": "novelty below threshold"
+      },
+      "H06-sae-feature-transfer": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6326,
+        "novelty_vs_selected": 0.699,
+        "reason": "novelty below threshold"
+      },
+      "H07-verified-circuit-grafting": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7392,
+        "novelty_vs_selected": 0.6071,
+        "reason": "novelty below threshold"
+      },
+      "H11-geometry-distillation": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6617,
+        "novelty_vs_selected": 0.6506,
+        "reason": "novelty below threshold"
+      },
+      "H12-bit-completion-objective": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6226,
+        "novelty_vs_selected": 0.7042,
+        "reason": "novelty below threshold"
+      }
+    },
+    "selected_geometry": {
+      "Qwen/Qwen2.5-0.5B": {
+        "max_abs_pairwise_cos": 0.5344,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8452
+        ],
+        "axes_orthogonality_error": 8.881784197001252e-16
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "max_abs_pairwise_cos": 0.5078,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8615
+        ],
+        "axes_orthogonality_error": 1.1102230246251565e-15
+      }
+    }
+  },
+  "v3_pool_ref_blind": {
+    "models": {
+      "Qwen/Qwen2.5-0.5B": {
+        "layer": 14,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.4398,
+        "mean_offdiag_cos_raw": 0.9922,
+        "mean_offdiag_cos_centred": -0.0637,
+        "max_offdiag_cos_centred": 0.3365
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "layer": 19,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.4755,
+        "mean_offdiag_cos_raw": 0.9961,
+        "mean_offdiag_cos_centred": -0.0579,
+        "max_offdiag_cos_centred": 0.2961
+      }
+    },
+    "cross_model_rsa_spearman": 0.8181,
+    "latent_map_valid": true,
+    "selection_trace": [
+      {
+        "id": "H01-substrate-threshold-gates",
+        "logdet": 2.8462,
+        "novelty": 1.0
+      },
+      {
+        "id": "H04-alignment-dimension-law",
+        "logdet": 5.4878,
+        "novelty": 0.9982
+      },
+      {
+        "id": "H07-verified-circuit-grafting",
+        "logdet": 7.7982,
+        "novelty": 0.9782
+      }
+    ],
+    "subcampaign_candidates": {},
+    "selected_geometry": {
+      "Qwen/Qwen2.5-0.5B": {
+        "max_abs_pairwise_cos": 0.0604,
+        "alignment_with_own_axis": [
+          1.0,
+          0.9982,
+          0.9989
+        ],
+        "axes_orthogonality_error": 2.220446049250313e-15
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "max_abs_pairwise_cos": 0.1979,
+        "alignment_with_own_axis": [
+          1.0,
+          0.9996,
+          0.9782
+        ],
+        "axes_orthogonality_error": 1.1102230246251565e-15
+      }
+    }
+  }
+}

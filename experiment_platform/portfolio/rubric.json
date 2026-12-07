@@ -1,0 +1,21 @@
+{
+  "schema": "research-rubric/1",
+  "scale": "0-5 integer per criterion; every score must cite evidence",
+  "criteria": {
+    "frontier_value": {"weight": 0.25, "anchors": {"1": "tuning inside a known fixed point", "3": "solid new capability for this platform", "5": "new law, capability or bound others would build on"}},
+    "signal_quality": {"weight": 0.20, "anchors": {"1": "anecdotal or LLM-judged only", "3": "credible baseline and powered statistics", "5": "deterministic proof or exact metric against a credible baseline with a pre-registered kill criterion"}},
+    "prior_plausibility": {"weight": 0.15, "anchors": {"0": "contradicted by a proven bound or measured fixed point", "3": "supported by literature or first principles", "5": "hand-derived or already partially measured"}},
+    "generality": {"weight": 0.15, "anchors": {"1": "one fixture only", "3": "several harnesses", "5": "any model family or the whole 100M cognitive core"}},
+    "time_to_signal": {"weight": 0.10, "anchors": {"1": "weeks or unavailable compute", "3": "days on local hardware", "5": "hours on local hardware"}},
+    "formalizability": {"weight": 0.10, "anchors": {"1": "no bound expressible", "3": "conditional or empirical bound", "5": "machine-checkable theorem or exhaustive proof"}},
+    "confound_resistance": {"weight": 0.05, "anchors": {"1": "easy to game or leak", "3": "controls exist", "5": "metric cannot be gamed without failing proof"}}
+  },
+  "gates": {
+    "frontier_value_min": 3,
+    "signal_quality_min": 3,
+    "prior_plausibility_min": 2,
+    "weighted_quality_min": 3.2
+  },
+  "hypothesized_value": "EV index = (prior_plausibility/5) * (frontier_value/5) * (signal_quality/5); reported beside weighted quality",
+  "rule": "Gates are applied BEFORE orthogonality. A low-value direction is never admitted to fill an orthogonal slot."
+}

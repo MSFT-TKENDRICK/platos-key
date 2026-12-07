@@ -1,0 +1,125 @@
+{
+  "rater": "b",
+  "scores": {
+    "H01-substrate-threshold-gates": {
+      "frontier_value": [3, "Breaks the measured ALL/ANY/NOT/COPY fixed point by changing the gate grammar, which is a real new compiler capability, but threshold-logic synthesis with don't-cares is decades old (Muroga-style), so it is not a new law."],
+      "signal_quality": [5, "Exact parameter count against the measured 1682 baseline, exhaustive equivalence plus per-row binarity proof, and a pre-registered <5% kill."],
+      "prior_plausibility": [4, "A hand derivation already points to ~1296 params, but it is unproven and binarity obligations under signed thresholds could fail on some rows."],
+      "generality": [2, "Applies to compiled Boolean circuits with one-hot inputs; the don't-care gains are specific to this input encoding and say little about trained 100M weights."],
+      "time_to_signal": [5, "Compiling and exhaustively checking a ~1.7k-param circuit is hours of CPU work."],
+      "formalizability": [5, "Equivalence and binarity over the finite declared domain are exhaustively checkable and machine-provable."],
+      "confound_resistance": [4, "Proof obligations block functional cheating, though the parameter-counting convention (zeros, shared biases) needs to be fixed in advance."],
+      "strongest_objection": "A ~23% shrink of a 1.7k-parameter toy circuit using a classical threshold-logic trick may not tell us anything about building a 100M cognitive core."
+    },
+    "H02-exact-window-synthesis": {
+      "frontier_value": [2, "SAT-based exact synthesis of small multi-output windows with SDCs is standard EDA (ABC, Soeken/Haaswijk/Mishchenko), so this is engineering transfer, not frontier."],
+      "signal_quality": [4, "Deterministic gate/parameter counts with exhaustive window enumeration and a clear kill, though the prediction 'further reduction' has no quantitative target."],
+      "prior_plausibility": [3, "Exact resynthesis usually beats greedy rewriting by a few percent in gate count, but gate-count gains may not map cleanly to stored NN parameters."],
+      "generality": [2, "Limited to compiled Boolean networks; no bearing on learned or aligned representations."],
+      "time_to_signal": [4, "SAT on 4-6 leaf multi-output windows is tractable in hours to a day on a laptop."],
+      "formalizability": [4, "Each window has a SAT optimality certificate and global equivalence is checkable, but window-local optimality is not global minimality."],
+      "confound_resistance": [4, "Equivalence checking prevents functional cheating; only the gate-to-parameter cost model is a tunable assumption."],
+      "strongest_objection": "This is off-the-shelf logic synthesis that usually gives single-digit-percent gains in a cost model different from parameters, so success would be incremental."
+    },
+    "H03-byte-interface-alignment": {
+      "frontier_value": [3, "Whether tokenization helps or hurts cross-model convergence is an open, interface-relevant question beyond the Platonic Representation Hypothesis work, and the answer would inform the core's I/O design."],
+      "signal_quality": [2, "Procrustes residual and mutual-kNN with only 3 seeds per arm, and byte and BPE models do not share comparison units, so the metric depends on pooling choices."],
+      "prior_plausibility": [2, "No strong first-principles or literature reason to expect byte models to align better; they may spend capacity on low-level, seed-specific segmentation."],
+      "generality": [3, "Spans multiple seeds and architectures if run as designed."],
+      "time_to_signal": [2, "Training multiple seeds x arms x architectures from scratch on a CPU-only ARM64 laptop takes days to weeks, and the models would be tiny."],
+      "formalizability": [2, "Purely empirical comparison with no bound attached."],
+      "confound_resistance": [2, "Differences in sequence length, compute per unit, alignment granularity, and the kNN k/pooling choices can all produce or erase the effect."],
+      "strongest_objection": "Byte and BPE models represent different units at different lengths, so any alignment difference is likely an artifact of how representations are pooled and matched, especially at CPU-trainable scale."
+    },
+    "H04-alignment-dimension-law": {
+      "frontier_value": [3, "A validated width law for transfer error would size the <=100M core and others could reuse it, but two model pairs is thin evidence for a law."],
+      "signal_quality": [3, "Held-out width prediction with a quantitative kill (>2x error, unstable form) is credible, though the number of distinct widths and pairs available locally is small."],
+      "prior_plausibility": [4, "First principles (Eckart-Young spectral-tail and random-projection arguments) predict a tail- or sqrt(k/d)-type form."],
+      "generality": [4, "If it holds, it applies to any model pair and directly to choosing the core's width."],
+      "time_to_signal": [4, "Can be measured in hours on cached <=0.5B models via projections; real width sweeps would take longer."],
+      "formalizability": [4, "A conditional spectral-tail bound on rotation-plus-scale error is expressible and partly provable."],
+      "confound_resistance": [3, "Held-out widths are a control, but simulating width by PCA truncation makes the law close to a tautology."],
+      "strongest_objection": "If width is emulated by truncating existing representations the 'law' reduces to the Eckart-Young spectral tail, and genuinely trained widths are too few on local hardware to tell candidate functional forms apart."
+    },
+    "H05-neuralese-channel": {
+      "frontier_value": [3, "Rotation-map latent channels between heterogeneous small models are a modest twist on a crowded 2024-26 literature (CIPHER, activation communication, Cache-to-Cache, cross-family KV alignment)."],
+      "signal_quality": [2, "Task success is measurable, but 'equal bits' between a quantized float vector and entropy-coded text is an arbitrary accounting choice with no proof behind it."],
+      "prior_plausibility": [2, "The fitted map transfers only 9/31 facts (vs 21/31 self-swap), so the channel is lossy, and heavy quantization to match a short text budget erodes it further."],
+      "generality": [3, "Could be tested on several model pairs and tasks."],
+      "time_to_signal": [3, "Days of CPU work with <=0.5B models on two tasks."],
+      "formalizability": [2, "At best loose information-theoretic framing; no machine-checkable bound."],
+      "confound_resistance": [2, "Bit budgets, quantization schemes, and text prompt quality are all easy to tune in the latent channel's favor."],
+      "strongest_objection": "Without a principled equal-bit accounting the comparison can be gamed, and with a map that carries only ~30% of facts, any win more likely reflects channel engineering than a fact about Neuralese."
+    },
+    "H06-sae-feature-transfer": {
+      "frontier_value": [3, "Feature-level transfer of interventions through a fitted map goes somewhat beyond the existing SAE-universality and crosscoder work, which focuses on similarity rather than causal transfer."],
+      "signal_quality": [2, "Controls exist, but n=31 fact items gives little power to separate a modest gain over 9/31 from noise."],
+      "prior_plausibility": [3, "Literature supports partial SAE feature universality, but SAE reconstruction error and dead/split features may cancel the precision gain."],
+      "generality": [3, "Applicable to any model pair with trained SAEs."],
+      "time_to_signal": [3, "Training adequate SAEs for two models on CPU plus matching takes days."],
+      "formalizability": [2, "Empirical counts only."],
+      "confound_resistance": [2, "With 31 items, choosing features, layers, and thresholds after seeing items is an easy leakage path unless a held-out split is pre-registered."],
+      "strongest_objection": "Picking SAE features after seeing the same 31 facts makes overfitting likely, so a small gain over 9/31 would not be credible without a much larger, held-out fact set."
+    },
+    "H07-verified-circuit-grafting": {
+      "frontier_value": [4, "A provably correct module the LM causally uses would be a substantial cognitive-core capability, though Tracr-injection (2025) already distills compiled algorithms into pretrained LMs."],
+      "signal_quality": [3, "2-hop accuracy against a base-model baseline is exact, but the proof covers only the circuit and the 'cannot learn at its size' claim has no fine-tuned control."],
+      "prior_plausibility": [2, "Reliably reading entity/relation one-hots out of the residual stream at >=95% is doubtful given 9/31 mapped transfer, and Tracr-injection reports far weaker generalization on non-trivial tasks."],
+      "generality": [3, "The method could extend to other compiled modules and LMs, but only one circuit is planned."],
+      "time_to_signal": [2, "Building and training read/write interfaces plus evaluation on CPU is likely one to several weeks."],
+      "formalizability": [3, "The circuit is machine-verified, but the end-to-end guarantee is only conditional on an unverified learned interface."],
+      "confound_resistance": [2, "A task-trained read/write adapter may supply most of the gain, making this tool use with a probe rather than evidence the circuit helps."],
+      "strongest_objection": "The real difficulty is the unverified learned interface into and out of the circuit, so even success amounts to probe-mediated tool use, and the base model is never shown to be unable to learn the task by fine-tuning."
+    },
+    "H08-bandit-operator-allocation": {
+      "frontier_value": [1, "Reordering the same rewrite operators is tuning inside a measured fixed point of the current gate grammar."],
+      "signal_quality": [4, "Exact parameter count against 1682 with equivalence checking and a clear tie-means-kill rule."],
+      "prior_plausibility": [1, "The circuit is a measured fixed point of this grammar, so only non-confluent ordering effects could help; that is near-contradicted rather than strictly impossible."],
+      "generality": [1, "One fixture and one operator set."],
+      "time_to_signal": [5, "Hours of CPU."],
+      "formalizability": [4, "Equivalence over the finite domain is exhaustively checkable."],
+      "confound_resistance": [4, "Equivalence checking prevents false gains."],
+      "strongest_objection": "The grammar has already been driven to a fixed point by the same operators, so a bandit scheduler can at best stumble on a marginally different local optimum, which has no frontier value."
+    },
+    "H09-state-bit-compression": {
+      "frontier_value": [0, "Contradicted by the machine-checked Verus n^2 lower bound for exact two-hop answers, so nothing remains to discover."],
+      "signal_quality": [5, "The deciding signal is a deterministic machine-checked proof."],
+      "prior_plausibility": [0, "Directly contradicted by the proven n^2 state-bit lower bound for arbitrary finite n."],
+      "generality": [1, "Single relation fixture."],
+      "time_to_signal": [5, "The answer is already in hand."],
+      "formalizability": [5, "Already formalized and proven in Verus."],
+      "confound_resistance": [5, "A proof cannot be gamed."],
+      "strongest_objection": "It is already refuted: the Verus proof shows exact two-hop queries need at least n^2 state bits, so any claimed sub-n^2 encoding must be inexact or out of domain."
+    },
+    "H10-ternary-weight-storage": {
+      "frontier_value": [1, "Storing small-integer weights exactly in int8 or ternary is true by construction and well established (BitNet, standard quantization), so it adds no knowledge."],
+      "signal_quality": [4, "Bit-identical outputs over the exhaustive domain give an exact check, but the baseline (float32 storage) is a strawman."],
+      "prior_plausibility": [5, "Guaranteed by the integer construction; essentially certain."],
+      "generality": [2, "Only compiled integer networks benefit; trained core weights are not small integers."],
+      "time_to_signal": [5, "Hours or less."],
+      "formalizability": [5, "Exact representability and output identity are trivially provable or exhaustively checkable."],
+      "confound_resistance": [4, "Output identity cannot be faked, though switching the metric from parameters to bytes moves the goalposts."],
+      "strongest_objection": "It is a bookkeeping change, not research, since lossless low-bit storage of integer weights is guaranteed and changes the metric rather than the model."
+    },
+    "H11-geometry-distillation": {
+      "frontier_value": [3, "Rotation-mapped concept-subspace distillation could become a core training objective, but hidden-state and representation distillation (FitNets, TinyBERT, MiniLM, REPA) are well established."],
+      "signal_quality": [3, "Sample efficiency to a fixed eval loss against logit KD across 3 seeds is a credible baseline with a kill, though power is modest."],
+      "prior_plausibility": [3, "Literature shows feature or representation alignment can speed training, but a >=1.5x gain over strong logit KD at equal compute is ambitious."],
+      "generality": [4, "As a training objective it applies to the whole 100M core and to other teacher-student pairs."],
+      "time_to_signal": [2, "From-scratch training with 3 seeds x 2 arms on a CPU-only laptop takes days to weeks at very small scale."],
+      "formalizability": [2, "Empirical efficiency ratio only."],
+      "confound_resistance": [3, "Seeds and a KD baseline exist, but teacher-forward compute accounting and auxiliary-loss weight tuning can tilt the result."],
+      "strongest_objection": "Representation distillation is well-trodden and gains seen at tiny CPU scale often vanish at realistic scale, so 'beats logit KD' would be weak evidence for the core."
+    },
+    "H12-bit-completion-objective": {
+      "frontier_value": [1, "Bits-per-byte is already the standard tokenizer-independent metric, and its linear correlation with downstream ability is published (e.g., 'Compression Represents Intelligence Linearly', 2024)."],
+      "signal_quality": [2, "Rank agreement over few heterogeneous small models has low power, and per-token loss is a strawman baseline because it is known to be incomparable across tokenizers."],
+      "prior_plausibility": [4, "Almost certainly true for the scoring claim given prior literature, though training on next-bit prediction is less supported."],
+      "generality": [4, "Applies to any model family with a computable byte likelihood."],
+      "time_to_signal": [4, "Scoring cached models takes hours, and small downstream evals take about a day."],
+      "formalizability": [2, "Empirical rank-correlation result only."],
+      "confound_resistance": [2, "Choice of byte stream, contamination, and downstream benchmark set strongly shape rank agreement."],
+      "strongest_objection": "A win over per-token loss is guaranteed and already published under the bits-per-byte name, so the result is uninformative."
+    }
+  }
+}
