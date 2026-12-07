@@ -1,0 +1,7 @@
+{
+  "width": {
+    "command": "python -m unittest platos_key.test_width -v",
+    "red": "ModuleNotFoundError: No module named 'platos_key.width' (exit 1)",
+    "green": "2 tests OK: full-width affine recovery under independent bases; discarded target energy remains in held-out residual"
+  }
+}
