@@ -11,6 +11,24 @@ from .law import PLAN, analyze, read_archive
 from .width import basis, fit_point, row_metrics
 
 
+def jl_single_vector_check():
+    # For even d,D-d the beta CDF is a finite binomial sum.
+    D, d, rho = 960, 128, .5
+    a, n = d//2, D//2-1
+    def binomial_sum(indices, x):
+        return math.fsum(math.exp(math.log(math.comb(n, j)) + j*math.log(x) +
+                                  (n-j)*math.log1p(-x)) for j in indices)
+    exact_numeric = (binomial_sum(range(a, n+1), (1-rho)*d/D)
+                     + binomial_sum(range(a), (1+rho)*d/D))
+    t = rho/(2+rho)
+    h = t*t/4-t**3/6
+    bound = min(1., 2*(math.exp(-d*h)+math.exp(-D*h)))
+    if not 0 < exact_numeric <= bound < 1:
+        raise ValueError("failed finite-dimensional JL probability check")
+    return {"D": D, "d": d, "N": 1, "rho": rho, "beta_tail_probability": exact_numeric,
+            "chernoff_upper": bound}
+
+
 def audit(raw):
     results = {}
     for pair in PLAN["pairs"]:
@@ -87,7 +105,8 @@ if __name__ == "__main__":
     args = p.parse_args()
     raw = read_archive(args.archive)
     report, bounds = analyze(raw), audit(raw)
-    for name, result in (("analysis", report), ("numeric-bounds", bounds), ("effect-vector", effect(report, bounds))):
+    for name, result in (("analysis", report), ("numeric-bounds", bounds), ("jl-probability", jl_single_vector_check()),
+                         ("effect-vector", effect(report, bounds))):
         (args.outdir/f"h04-{name}.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n",
                                                    encoding="utf-8", newline="\n")
     print(report["verdict"], report["family"], "control gate", report["controls_pass"])

@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import math
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -124,7 +125,8 @@ def analyze(raw):
         pair = raw[name]
         meta[name] = {k: len(v) for k, v in pair["splits"].items()}
         meta[name].update(n_joint_test=len(pair["jointly_recalled_test"]), n_swaps=len(pair["swaps"]))
-        subjects = [raw["facts"]["facts"][i]["subject"].strip().casefold() for i in pair["splits"]["test"]]
+        subjects = [unicodedata.normalize("NFC", raw["facts"]["facts"][i]["subject"].strip()).casefold()
+                    for i in pair["splits"]["test"]]
         for method in PLAN["methods"]:
             g = name+"/"+method
             points = sorted((p for p in pair["points"] if p["method"] == method), key=lambda p:p["d"])

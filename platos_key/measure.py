@@ -148,17 +148,22 @@ def measure(pair, facts, out):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    p.add_argument("stage", choices=["facts", *PLAN["models"], *PLAN["pairs"], "seal"])
+    p.add_argument("stages", nargs="+", choices=["facts", *PLAN["models"], *PLAN["pairs"], "seal"])
     args = p.parse_args()
     out = args.out
     out.mkdir(exist_ok=True, parents=True)
     torch.manual_seed(42)
     torch.set_num_threads(2)
     pilot.TEMPLATES.update(EXTRA)
-    if args.stage == "facts":
+    for stage in args.stages:
+        run_stage(out, stage)
+
+
+def run_stage(out, stage):
+    if stage == "facts":
         facts, sources = pilot.load_facts()
         save(out / "facts.json", {"facts": facts, "sources": sources, "templates": pilot.TEMPLATES})
-    elif args.stage == "seal":
+    elif stage == "seal":
         names = ["facts.json", *(n+ext for n in PLAN["models"] for ext in (".json", ".npy")),
                  *(n+".json" for n in PLAN["pairs"])]
         save(out / "manifest.json", {"sha256": {n: hashlib.sha256((out/n).read_bytes()).hexdigest()
@@ -168,10 +173,10 @@ def main():
                                      "device": "cpu", "threads": 2, "dtype": "float32"})
     else:
         facts = json.loads((out / "facts.json").read_bytes())["facts"]
-        if args.stage in PLAN["models"]:
-            extract(args.stage, facts, out)
+        if stage in PLAN["models"]:
+            extract(stage, facts, out)
         else:
-            measure(args.stage, facts, out)
+            measure(stage, facts, out)
 
 
 if __name__ == "__main__":

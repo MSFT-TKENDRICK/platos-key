@@ -13,5 +13,10 @@
     "red": "rank_one.rs: postcondition not satisfied; 1 verified, 1 errors (left-associated multiplication)",
     "green": "Explicit squared term: 2 verified, 0 errors. Deliberate false bound: 0 verified, 1 errors; postcondition not satisfied.",
     "receipt": "h04-verus.json"
+  },
+  "vally": {
+    "command": "python -m unittest platos_key.test_vally -v",
+    "red": "AssertionError: ValueError not raised; a full pass-rate grid silently omitted the cosine metric",
+    "green": "1 test OK; require every expected custom metric, rejecting duplicates and incomplete records"
   }
 }

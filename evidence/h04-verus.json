@@ -9,7 +9,7 @@
         "--rlimit",
         "10"
       ],
-      "sha256": "6c651272e7bad092661d6974ec3a803d7abd0c34d9ee699737093b74fd8cdd0b",
+      "sha256": "cbe151460d118e735dcbc54d1eba12bac5cc69332b5739e2710938991be9459f",
       "exit": 0,
       "log": "verification results:: 2 verified, 0 errors\n"
     },
@@ -21,7 +21,7 @@
         "--rlimit",
         "10"
       ],
-      "sha256": "6f5ce304e31fc3144b7a5178beb27fbb05c6afd7d96af22412e00d0c4c6031b8",
+      "sha256": "207c8b282e09f8479c9bcce9b67fa9321ed3b95b266da84b54cf45cbfb7e7589",
       "exit": 1,
       "log": "verification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n --> false_tail.rs:5:13\n  |\n4 | proof fn false_tail()\n  |       --------------- at the end of the function body\n5 |     ensures 9*0*0 + 1*1 >= 2*1*1,\n  |             ^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n"
     }

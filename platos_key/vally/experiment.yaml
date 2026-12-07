@@ -1,0 +1,14 @@
+name: h04-predict-width
+evals: [eval.yaml]
+vary: [/defaults/executor]
+baseline: rank
+variants:
+  rank:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, rank]}}
+  tail:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, tail]}}
+  underreport:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, underreport]}}
