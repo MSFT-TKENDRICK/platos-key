@@ -1,0 +1,51 @@
+{
+  "layer": 4,
+  "parent": "a6fae6486c6698e0b12a6c0983b80578477ae036",
+  "scope": "one declared integrated engineering verification, not hill-climbing",
+  "red_green": [
+    {"red": "test_broker_git.py failed collection: no cognitive_core.broker", "red_commit": "645557d", "green": "23 passed, 1 Linux-only skip on Windows", "green_commit": "9dc6b0c"},
+    {"red": "test_broker_release.py failed collection: no broker.service", "red_commit": "dcdd906", "green": "12 passed, including real terminated-process reconciliation and removed-original restore", "green_commit": "7557b0d"},
+    {"red": "Bounded synchronous rubber-duck review followed by 5 reproduced regression failures", "red_commit": "f37bb77", "counterexamples": ["revoking authorization did not block execute", "restore admitted an unconsumed confirmation snapshot", "rollback authorized/promoted implicitly", "no unapplied-intent cancellation API", "quarantine import did not enter the command ledger"]},
+    {"red": "Hostile ambient uploadpack.packObjectsHook=false made import fail with git-pack-objects died with error and bad pack header", "amendment": "Quarantine local object bytes, forbid alternates/reparse points/partial-clone indirection, verify with git fsck, and never invoke sender upload-pack"}
+  ],
+  "outer_loop_amendments": [
+    {"trigger": "actual authorization revocation counterexample", "change": "Execution rechecks intent authorization/evidence/closure revocation and active refs under command writer"},
+    {"trigger": "actual pre-confirmation backup/restore replay counterexample", "change": "Operational restore requires a terminal consumed confirmation reservation; no fresh-store/epoch reset"},
+    {"trigger": "intent could fence forever before any Git effect", "change": "Explicit abandonment only for absent receipt and unchanged base; old worker rechecks pending fence"},
+    {"trigger": "rollback command bypassed the separately visible approval step", "change": "Rollback prepares identical-closure evidence only; a separate authorize and promote are mandatory"},
+    {"trigger": "real development result was insufficiently distinguished from the reserved confirmation run", "change": "Check reserved one-look run ID, actual RunProposed key, completed attempt and frozen nominee"},
+    {"trigger": "snapshot structural verification preceded its writer lock", "change": "Repeat command-side and Git consistency checks inside the writer lock; independently replay the copied ledger"},
+    {"trigger": "CI pipeline could hide mount/assertion failure behind tee or a skip", "change": "Explicit bash pipefail plus required OVERLAY_POSITIVE and 1 passed markers"},
+    {"trigger": "Windows snapshot paths exceeded Win32 path length", "change": "Extended filesystem paths and short staging names; normal native Git paths with per-command longpaths"},
+    {"trigger": "recursive leaf-only ls-tree omitted empty forbidden directories", "change": "Validate tree entries as well as blobs, including empty .git trees"},
+    {"trigger": "final closure audit reproduced oracle-component revocation failing to block release (RED 715b24e)", "change": "Include every full epoch component reference in the integration/evidence/activation closure, not only the epoch manifest; targeted regression passed"}
+  ],
+  "installed_composition": {
+    "archive": "l4-installed-run.zip",
+    "archive_sha256": "bcf72ff3a495da6f772cfac96abd1581462b93fbfe138e2ff0d43c3c295ef054",
+    "commands": 29,
+    "evidence_sha256": "a076b83fd7802cbab230325c5ee2f2c11f974c0c774d5d43681ff41063d05b06",
+    "integration_commit": "b9a522b855461b32b52ee971d89b29f88c18bffe",
+    "original_lab_removed": true,
+    "owned_terminated_pid": 15108,
+    "restored_output_sha256": "77dd79cc40b3e353df33ed0570d8a0fb4b738e2236b52541b5fef0677508b913",
+    "scope": "Windows ARM64, Python 3.13.17, non-editable wheel; full ArtifactRefs, commands and ledger in archive"
+  },
+  "validation_notes": [
+    "Initial complete suite: 447 passed, 1 explicitly Linux-only skip.",
+    "Reviewed broker suite: 40 passed, 1 explicitly Linux-only skip.",
+    "Expanded complete suite: 450 passed; two Windows raw-import copies exposed read-only identical-object collisions. Fixed by retaining byte-identical existing quarantine objects and rejecting differing collisions. Both failed import tests then passed.",
+    "Archived composition byte/receipt/restore-command verification passed.",
+    "Complete clean suite before final oracle-closure case: 453 passed, 1 mount-only skip. All five jobs at 75168f8 passed, including actual OverlayFS copy-up and all four installed-wheel compositions. The final added oracle-closure regression passed, and the installed composition was rerun with the final closure.",
+    "Final-head matrix and actual Linux CoW proof are produced by the checked-in GitHub Actions workflow, not inferred from local Windows results."
+  ],
+  "limitations": [
+    "trusted local process only, containment none",
+    "no signed/remote authority, protected-branch or merge-queue activation",
+    "no distributed atomicity, exactly-once computation or power-loss claim",
+    "OverlayFS is file copy-up, not block reflinks; Windows has only unsupported-host evidence",
+    "same-package identical-tree rollback is not a second confirmed package",
+    "L5/L6 still owe actual repeated hill-climb and persisted restart across iterations",
+    "Rocket/YOLO release remains unverified; no substitute or denied-source retry"
+  ]
+}

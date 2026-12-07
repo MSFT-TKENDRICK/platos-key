@@ -5,19 +5,26 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cognitive-core"
 version = "0.1.0"
-description = "Cognitive-core experiment platform, layer 1: durable control ledger, artifacts, hypergraph projection and requirements."
+description = "Cognitive-core experiment platform: durable records, frozen binding evaluation and compiled numeric cores."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["numpy>=2.2,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.1.1"]
+campaign = ["openfeature-sdk==0.10.0", "psutil==7.2.2"]
 
 [project.scripts]
 cognitive-core = "cognitive_core.cli:main"
+cognitive-core-stream = "cognitive_core.compiled.stream:main"
+cognitive-core-campaign = "cognitive_core.campaign.commands:main"
+cognitive-core-refine = "cognitive_core.refine.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"cognitive_core.binding" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

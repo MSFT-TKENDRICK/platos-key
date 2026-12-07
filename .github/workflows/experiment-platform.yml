@@ -25,7 +25,7 @@ jobs:
   test:
     name: ${{ matrix.os }} / python ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -42,11 +42,21 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install the package and pinned test dependency
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e ".[dev,campaign]"
 
       # Includes the real two-process race (spawn context) and the separate-process CLI smoke tests.
       - name: Test
-        run: python -m pytest
+        run: |
+          python -m pytest tests/test_campaign.py -x --basetemp "$RUNNER_TEMP/campaign-tests"
+          python -m pytest --ignore=tests/test_campaign.py
+
+      - name: Preserve failed campaign diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: campaign-diagnostics-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/campaign-tests
+          if-no-files-found: warn
 
       # A non-editable install in a fresh environment: proves the built package, console script and
       # `python -m cognitive_core` work outside the source tree.
@@ -56,3 +66,65 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then PY="$RUNNER_TEMP/installed/Scripts/python.exe"; else PY="$RUNNER_TEMP/installed/bin/python"; fi
           "$PY" -m pip install .
           "$PY" scripts/check_installed.py
+          "$PY" scripts/record_lab.py --output "$RUNNER_TEMP/l4-installed-run.zip"
+          "$PY" scripts/record_campaign.py --work "$RUNNER_TEMP/l5-run" --prepare --baseline-archive "$RUNNER_TEMP/l4-installed-run.zip"
+          "$PY" -m pip install ".[campaign]"
+          "$PY" scripts/record_campaign.py --work "$RUNNER_TEMP/l5-run" --output "$RUNNER_TEMP/l5-installed-run.zip"
+          "$PY" scripts/record_refinement.py --root "$RUNNER_TEMP/l5-run/historical-lab" --anchors "$RUNNER_TEMP/l5-run/refinement-anchors" --archive "$RUNNER_TEMP/l5-installed-run.zip" --work "$RUNNER_TEMP/l5-run" --output "$RUNNER_TEMP/l6-installed-proof.json" --raw-archive "$RUNNER_TEMP/l6-raw-evidence.zip"
+
+      - name: Preserve installed composition proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l4-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l4-installed-run.zip
+          if-no-files-found: error
+
+      - name: Preserve installed measured search and restart proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l5-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l5-installed-run.zip
+          if-no-files-found: error
+
+      - name: Preserve installed refinement, crash recovery and active restore proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l6-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l6-installed-proof.json
+          if-no-files-found: error
+
+      # Evidence copy of the verified final snapshot (CAS, ledger, Git bundle, projection), an inspection-only
+      # anchor export, transcript, manifest and environment. It is not live continuation authority.
+      - name: Preserve raw refinement lineage evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l6-raw-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l6-raw-evidence.zip
+          if-no-files-found: error
+
+  overlay:
+    name: Explicit confined Linux OverlayFS copy-up
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Prepare isolated test interpreter
+        run: |
+          python -m venv "$RUNNER_TEMP/cow-python"
+          "$RUNNER_TEMP/cow-python/bin/python" -m pip install -e "./experiment_platform[dev]"
+      - name: Explicitly authorize only the broker-owned scratch mount test
+        shell: bash
+        run: |
+          sudo env CC_TEST_OVERLAY=1 "$RUNNER_TEMP/cow-python/bin/python" -m pytest \
+            experiment_platform/tests/test_broker_git.py::test_real_overlay_copy_up -s -q \
+            --basetemp "$RUNNER_TEMP/broker-overlay-test" | tee "$RUNNER_TEMP/overlay-result.txt"
+          grep -q "OVERLAY_POSITIVE" "$RUNNER_TEMP/overlay-result.txt"
+          grep -q "1 passed" "$RUNNER_TEMP/overlay-result.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l4-overlay-copy-up
+          path: ${{ runner.temp }}/overlay-result.txt
+          if-no-files-found: error

@@ -1,10 +1,22 @@
-# Cognitive-core experiment platform: layer 1
+# Cognitive-core experiment platform: layers 1 through 6
 
-Durable control plane for the cognitive-core experiment platform. This layer
-provides only what later layers consume; it contains no evaluator, compiler,
-OpenFeature adapter, Git broker or trainer.
+The durable control plane hosts an independent frozen evaluator and a compiler
+for bounded directed relational memory. The initial core is a known program
+lowered to hand-constructed ReLU weights, not a trained model.
 
-Status: layer 1 of a six-layer stack. See `docs/l1-design.md` for the exact
+Status: layer 6 of a seven-layer stack. [Measured development search](docs/l5-campaign.md)
+adds real OpenFeature-assigned generation controls, complete step equivalence,
+generic circuit optimization and externally metered durable restart. The measured
+best ties the static greedy baseline; this is not a meta-improver win or a new release.
+[Versioned L6 refinement](docs/l6-refinement.md) adds an explicit local,
+cost-only promotion authority with fresh equivalence evidence, forward-only
+recovery and anchored restore. L7 improver comparisons remain separate.
+See [the local Git broker](docs/l4-broker.md)
+for the first installed compile/evaluate/authorize/promote/recover/restore composition
+and its trusted-local limits. L5 leaves that confirmed main unchanged.
+See [the compiler and saved runner](docs/l3-compiler.md)
+for the package interface, evidence, and limits. See [the binding protocol](docs/l2-binding.md)
+for the evaluator entry points, evidence limits and restart behavior; see `docs/l1-design.md` for the L1
 formats, invariants, public interfaces and intentional limitations, and
 `evidence/l1-tdd-record.json` for the red/green and outer-loop decision record.
 
@@ -27,18 +39,20 @@ results come from CI only.
 ```powershell
 cd experiment_platform
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python -m pip install -e ".[dev,campaign]"
 .\.venv\Scripts\python -m pytest
 ```
 
 On Linux or macOS use `.venv/bin/python` in place of `.\.venv\Scripts\python`.
-The core library uses only the Python standard library; `pytest` and
+The numeric runner uses NumPy; the control plane and evaluator use the standard library. `pytest` and
 `setuptools` are pinned in `pyproject.toml`.
+The optional `campaign` extra pins OpenFeature SDK 0.10.0 and psutil 7.2.2.
+The standalone numeric runtime neither imports nor requires OpenFeature.
 
 ## CLI quickstart
 
-Global options come before the subcommand. Every command that appends to the
-ledger needs `-k KEY` (an idempotency key): repeating it with the same key and
+Global options come before the subcommand. Commands that create distinct
+occurrences need `-k KEY` (an idempotency key): repeating one with the same key and
 the same content returns the original result, and the same key with different
 content is an error. (`artifact put` is content-addressed and needs no key.)
 
@@ -88,7 +102,7 @@ artifacts/        content-addressed objects (sha256) and staging
 truncation, idempotency, lifecycle and CAS, the two-process race, tamper
 detection with triggers removed, graph projection replay, requirements and
 epochs, separate-process CLI smoke tests, backup and restore).
-`scripts/check_installed.py` installs the built package into a fresh
-environment and exercises the real entry points; run it from a non-editable
+`scripts/check_installed.py` exercises the real entry points, frozen epoch
+and negative control in a fresh environment; run it from a non-editable
 install (`--allow-editable` for local development only). CI
 (`.github/workflows/experiment-platform.yml`) runs both on Linux and Windows.
