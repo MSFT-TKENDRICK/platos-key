@@ -1,0 +1,1343 @@
+{
+  "prereg": {
+    "novelty_min": 0.8,
+    "max_top_level": 6,
+    "layer_fraction": 0.6,
+    "remove_pcs": 2,
+    "paraphrase_top1_min": 0.75,
+    "redundant_effect_cos": 0.7,
+    "centering": "pool-mean+ref-pcs",
+    "score_aggregation": "per-criterion median of author + blind raters; disagreement flag when range >= 2",
+    "revision": 3,
+    "deviation": "v1 used generic-corpus centering only; it left a shared research-domain component (mean off-diagonal cos 0.62 in both models) that made span-novelty degenerate (2 branches). v2 additionally subtracts the mean of a held-out in-domain corpus. Decided before any branch was launched; novelty_min and rubric unchanged; v1 kept in the report.",
+    "deviation_v3": "v2 still left mean off-diagonal cos ~0.6 (residual topic direction). Centering was re-chosen selection-blind, using only label-free map-validity metrics (paraphrase top-1, paraphrase margin, cross-model RSA, length confound) and never selection outcomes: subtract the mean of the analysed pool (candidates + paraphrases), then remove the top PCs of the generic reference corpus. Author rubric scores were also replaced by the median with two blind raters who never saw them. novelty_min, gates and weights unchanged; v1/v2 kept in the report."
+  },
+  "raters": [
+    "author",
+    "a",
+    "b"
+  ],
+  "rubric_author": {
+    "H01-substrate-threshold-gates": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 5,
+        "prior_plausibility": 5,
+        "generality": 3,
+        "time_to_signal": 5,
+        "formalizability": 5,
+        "confound_resistance": 5
+      },
+      "quality": 4.2,
+      "ev_index": 0.6,
+      "gate_failures": []
+    },
+    "H02-exact-window-synthesis": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 5,
+        "prior_plausibility": 3,
+        "generality": 3,
+        "time_to_signal": 3,
+        "formalizability": 5,
+        "confound_resistance": 5
+      },
+      "quality": 3.7,
+      "ev_index": 0.36,
+      "gate_failures": []
+    },
+    "H03-byte-interface-alignment": {
+      "scores": {
+        "frontier_value": 4,
+        "signal_quality": 4,
+        "prior_plausibility": 3,
+        "generality": 5,
+        "time_to_signal": 3,
+        "formalizability": 3,
+        "confound_resistance": 3
+      },
+      "quality": 3.75,
+      "ev_index": 0.384,
+      "gate_failures": []
+    },
+    "H04-alignment-dimension-law": {
+      "scores": {
+        "frontier_value": 4,
+        "signal_quality": 4,
+        "prior_plausibility": 4,
+        "generality": 5,
+        "time_to_signal": 4,
+        "formalizability": 5,
+        "confound_resistance": 3
+      },
+      "quality": 4.2,
+      "ev_index": 0.512,
+      "gate_failures": []
+    },
+    "H05-neuralese-channel": {
+      "scores": {
+        "frontier_value": 5,
+        "signal_quality": 3,
+        "prior_plausibility": 2,
+        "generality": 4,
+        "time_to_signal": 3,
+        "formalizability": 2,
+        "confound_resistance": 2
+      },
+      "quality": 3.35,
+      "ev_index": 0.24,
+      "gate_failures": []
+    },
+    "H06-sae-feature-transfer": {
+      "scores": {
+        "frontier_value": 4,
+        "signal_quality": 4,
+        "prior_plausibility": 3,
+        "generality": 4,
+        "time_to_signal": 2,
+        "formalizability": 2,
+        "confound_resistance": 3
+      },
+      "quality": 3.4,
+      "ev_index": 0.384,
+      "gate_failures": []
+    },
+    "H07-verified-circuit-grafting": {
+      "scores": {
+        "frontier_value": 5,
+        "signal_quality": 4,
+        "prior_plausibility": 3,
+        "generality": 4,
+        "time_to_signal": 3,
+        "formalizability": 4,
+        "confound_resistance": 4
+      },
+      "quality": 4.0,
+      "ev_index": 0.48,
+      "gate_failures": []
+    },
+    "H08-bandit-operator-allocation": {
+      "scores": {
+        "frontier_value": 1,
+        "signal_quality": 4,
+        "prior_plausibility": 1,
+        "generality": 2,
+        "time_to_signal": 5,
+        "formalizability": 3,
+        "confound_resistance": 5
+      },
+      "quality": 2.55,
+      "ev_index": 0.032,
+      "gate_failures": [
+        "frontier_value",
+        "prior_plausibility",
+        "weighted_quality"
+      ]
+    },
+    "H09-state-bit-compression": {
+      "scores": {
+        "frontier_value": 2,
+        "signal_quality": 5,
+        "prior_plausibility": 0,
+        "generality": 2,
+        "time_to_signal": 5,
+        "formalizability": 5,
+        "confound_resistance": 5
+      },
+      "quality": 3.05,
+      "ev_index": 0.0,
+      "gate_failures": [
+        "frontier_value",
+        "prior_plausibility",
+        "weighted_quality"
+      ]
+    },
+    "H10-ternary-weight-storage": {
+      "scores": {
+        "frontier_value": 2,
+        "signal_quality": 5,
+        "prior_plausibility": 5,
+        "generality": 3,
+        "time_to_signal": 5,
+        "formalizability": 5,
+        "confound_resistance": 5
+      },
+      "quality": 3.95,
+      "ev_index": 0.4,
+      "gate_failures": [
+        "frontier_value"
+      ]
+    },
+    "H11-geometry-distillation": {
+      "scores": {
+        "frontier_value": 5,
+        "signal_quality": 4,
+        "prior_plausibility": 3,
+        "generality": 5,
+        "time_to_signal": 2,
+        "formalizability": 2,
+        "confound_resistance": 3
+      },
+      "quality": 3.8,
+      "ev_index": 0.48,
+      "gate_failures": []
+    },
+    "H12-bit-completion-objective": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 4,
+        "prior_plausibility": 4,
+        "generality": 5,
+        "time_to_signal": 4,
+        "formalizability": 3,
+        "confound_resistance": 3
+      },
+      "quality": 3.75,
+      "ev_index": 0.384,
+      "gate_failures": []
+    }
+  },
+  "rubric": {
+    "H01-substrate-threshold-gates": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 5,
+        "prior_plausibility": 5,
+        "generality": 3,
+        "time_to_signal": 5,
+        "formalizability": 5,
+        "confound_resistance": 4
+      },
+      "quality": 4.15,
+      "ev_index": 0.6,
+      "gate_failures": []
+    },
+    "H02-exact-window-synthesis": {
+      "scores": {
+        "frontier_value": 2,
+        "signal_quality": 4,
+        "prior_plausibility": 3,
+        "generality": 3,
+        "time_to_signal": 3,
+        "formalizability": 5,
+        "confound_resistance": 4
+      },
+      "quality": 3.2,
+      "ev_index": 0.192,
+      "gate_failures": [
+        "frontier_value"
+      ]
+    },
+    "H03-byte-interface-alignment": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 2,
+        "prior_plausibility": 2,
+        "generality": 4,
+        "time_to_signal": 2,
+        "formalizability": 2,
+        "confound_resistance": 2
+      },
+      "quality": 2.55,
+      "ev_index": 0.096,
+      "gate_failures": [
+        "signal_quality",
+        "weighted_quality"
+      ]
+    },
+    "H04-alignment-dimension-law": {
+      "scores": {
+        "frontier_value": 4,
+        "signal_quality": 3,
+        "prior_plausibility": 4,
+        "generality": 4,
+        "time_to_signal": 4,
+        "formalizability": 4,
+        "confound_resistance": 3
+      },
+      "quality": 3.75,
+      "ev_index": 0.384,
+      "gate_failures": []
+    },
+    "H05-neuralese-channel": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 3,
+        "prior_plausibility": 2,
+        "generality": 3,
+        "time_to_signal": 3,
+        "formalizability": 2,
+        "confound_resistance": 2
+      },
+      "quality": 2.7,
+      "ev_index": 0.144,
+      "gate_failures": [
+        "weighted_quality"
+      ]
+    },
+    "H06-sae-feature-transfer": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 3,
+        "prior_plausibility": 3,
+        "generality": 3,
+        "time_to_signal": 3,
+        "formalizability": 2,
+        "confound_resistance": 3
+      },
+      "quality": 2.9,
+      "ev_index": 0.216,
+      "gate_failures": [
+        "weighted_quality"
+      ]
+    },
+    "H07-verified-circuit-grafting": {
+      "scores": {
+        "frontier_value": 4,
+        "signal_quality": 3,
+        "prior_plausibility": 3,
+        "generality": 3,
+        "time_to_signal": 3,
+        "formalizability": 3,
+        "confound_resistance": 2
+      },
+      "quality": 3.2,
+      "ev_index": 0.288,
+      "gate_failures": []
+    },
+    "H08-bandit-operator-allocation": {
+      "scores": {
+        "frontier_value": 1,
+        "signal_quality": 4,
+        "prior_plausibility": 1,
+        "generality": 1,
+        "time_to_signal": 5,
+        "formalizability": 4,
+        "confound_resistance": 4
+      },
+      "quality": 2.45,
+      "ev_index": 0.032,
+      "gate_failures": [
+        "frontier_value",
+        "prior_plausibility",
+        "weighted_quality"
+      ]
+    },
+    "H09-state-bit-compression": {
+      "scores": {
+        "frontier_value": 0,
+        "signal_quality": 5,
+        "prior_plausibility": 0,
+        "generality": 2,
+        "time_to_signal": 5,
+        "formalizability": 5,
+        "confound_resistance": 5
+      },
+      "quality": 2.55,
+      "ev_index": 0.0,
+      "gate_failures": [
+        "frontier_value",
+        "prior_plausibility",
+        "weighted_quality"
+      ]
+    },
+    "H10-ternary-weight-storage": {
+      "scores": {
+        "frontier_value": 1,
+        "signal_quality": 5,
+        "prior_plausibility": 5,
+        "generality": 2,
+        "time_to_signal": 5,
+        "formalizability": 5,
+        "confound_resistance": 4
+      },
+      "quality": 3.5,
+      "ev_index": 0.2,
+      "gate_failures": [
+        "frontier_value"
+      ]
+    },
+    "H11-geometry-distillation": {
+      "scores": {
+        "frontier_value": 3,
+        "signal_quality": 3,
+        "prior_plausibility": 3,
+        "generality": 4,
+        "time_to_signal": 2,
+        "formalizability": 2,
+        "confound_resistance": 3
+      },
+      "quality": 2.95,
+      "ev_index": 0.216,
+      "gate_failures": [
+        "weighted_quality"
+      ]
+    },
+    "H12-bit-completion-objective": {
+      "scores": {
+        "frontier_value": 1,
+        "signal_quality": 3,
+        "prior_plausibility": 4,
+        "generality": 4,
+        "time_to_signal": 4,
+        "formalizability": 2,
+        "confound_resistance": 2
+      },
+      "quality": 2.75,
+      "ev_index": 0.096,
+      "gate_failures": [
+        "frontier_value",
+        "weighted_quality"
+      ]
+    }
+  },
+  "rater_disagreements": {
+    "H03-byte-interface-alignment": {
+      "signal_quality": [
+        4,
+        2,
+        2
+      ],
+      "generality": [
+        5,
+        4,
+        3
+      ]
+    },
+    "H04-alignment-dimension-law": {
+      "formalizability": [
+        5,
+        3,
+        4
+      ]
+    },
+    "H05-neuralese-channel": {
+      "frontier_value": [
+        5,
+        2,
+        3
+      ]
+    },
+    "H06-sae-feature-transfer": {
+      "signal_quality": [
+        4,
+        3,
+        2
+      ]
+    },
+    "H07-verified-circuit-grafting": {
+      "confound_resistance": [
+        4,
+        2,
+        2
+      ]
+    },
+    "H09-state-bit-compression": {
+      "frontier_value": [
+        2,
+        0,
+        0
+      ]
+    },
+    "H11-geometry-distillation": {
+      "frontier_value": [
+        5,
+        2,
+        3
+      ]
+    },
+    "H12-bit-completion-objective": {
+      "frontier_value": [
+        3,
+        1,
+        1
+      ],
+      "signal_quality": [
+        4,
+        3,
+        2
+      ]
+    }
+  },
+  "gated_out_author": {
+    "H08-bandit-operator-allocation": [
+      "frontier_value",
+      "prior_plausibility",
+      "weighted_quality"
+    ],
+    "H09-state-bit-compression": [
+      "frontier_value",
+      "prior_plausibility",
+      "weighted_quality"
+    ],
+    "H10-ternary-weight-storage": [
+      "frontier_value"
+    ]
+  },
+  "gated_out": {
+    "H02-exact-window-synthesis": [
+      "frontier_value"
+    ],
+    "H03-byte-interface-alignment": [
+      "signal_quality",
+      "weighted_quality"
+    ],
+    "H05-neuralese-channel": [
+      "weighted_quality"
+    ],
+    "H06-sae-feature-transfer": [
+      "weighted_quality"
+    ],
+    "H08-bandit-operator-allocation": [
+      "frontier_value",
+      "prior_plausibility",
+      "weighted_quality"
+    ],
+    "H09-state-bit-compression": [
+      "frontier_value",
+      "prior_plausibility",
+      "weighted_quality"
+    ],
+    "H10-ternary-weight-storage": [
+      "frontier_value"
+    ],
+    "H11-geometry-distillation": [
+      "weighted_quality"
+    ],
+    "H12-bit-completion-objective": [
+      "frontier_value",
+      "weighted_quality"
+    ]
+  },
+  "v1_generic": {
+    "centering": "generic",
+    "models": {
+      "Qwen/Qwen2.5-0.5B": {
+        "layer": 14,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.141,
+        "mean_offdiag_cos_raw": 0.9922,
+        "mean_offdiag_cos_centred": 0.6205,
+        "max_offdiag_cos_centred": 0.8086
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "layer": 19,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.1497,
+        "mean_offdiag_cos_raw": 0.9961,
+        "mean_offdiag_cos_centred": 0.6117,
+        "max_offdiag_cos_centred": 0.7815
+      }
+    },
+    "cross_model_rsa_spearman": 0.904,
+    "latent_map_valid": true,
+    "selection_trace": [
+      {
+        "id": "H01-substrate-threshold-gates",
+        "logdet": 2.8702,
+        "novelty": 1.0
+      },
+      {
+        "id": "H05-neuralese-channel",
+        "logdet": 4.8814,
+        "novelty": 0.8136
+      }
+    ],
+    "selected": [
+      "H01-substrate-threshold-gates",
+      "H05-neuralese-channel"
+    ],
+    "subcampaign_candidates": {
+      "H02-exact-window-synthesis": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.795,
+        "novelty_vs_selected": 0.5882,
+        "reason": "novelty below threshold"
+      },
+      "H03-byte-interface-alignment": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.761,
+        "novelty_vs_selected": 0.6122,
+        "reason": "novelty below threshold"
+      },
+      "H04-alignment-dimension-law": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.693,
+        "novelty_vs_selected": 0.6719,
+        "reason": "novelty below threshold"
+      },
+      "H06-sae-feature-transfer": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6708,
+        "novelty_vs_selected": 0.6823,
+        "reason": "novelty below threshold"
+      },
+      "H07-verified-circuit-grafting": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7706,
+        "novelty_vs_selected": 0.562,
+        "reason": "novelty below threshold"
+      },
+      "H11-geometry-distillation": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6993,
+        "novelty_vs_selected": 0.6035,
+        "reason": "novelty below threshold"
+      },
+      "H12-bit-completion-objective": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6676,
+        "novelty_vs_selected": 0.6729,
+        "reason": "novelty below threshold"
+      }
+    },
+    "selected_geometry": {
+      "Qwen/Qwen2.5-0.5B": {
+        "max_abs_pairwise_cos": 0.5747,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8183
+        ],
+        "axes_orthogonality_error": 2.220446049250313e-16
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "max_abs_pairwise_cos": 0.5814,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8136
+        ],
+        "axes_orthogonality_error": 1.1102230246251565e-16
+      }
+    },
+    "similarity_matrix_avg": {
+      "ids": [
+        "H01-substrate-threshold-gates",
+        "H02-exact-window-synthesis",
+        "H03-byte-interface-alignment",
+        "H04-alignment-dimension-law",
+        "H05-neuralese-channel",
+        "H06-sae-feature-transfer",
+        "H07-verified-circuit-grafting",
+        "H08-bandit-operator-allocation",
+        "H09-state-bit-compression",
+        "H10-ternary-weight-storage",
+        "H11-geometry-distillation",
+        "H12-bit-completion-objective"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.795,
+          0.761,
+          0.693,
+          0.578,
+          0.671,
+          0.771,
+          0.636,
+          0.65,
+          0.716,
+          0.699,
+          0.668
+        ],
+        [
+          0.795,
+          1.0,
+          0.67,
+          0.591,
+          0.472,
+          0.623,
+          0.703,
+          0.69,
+          0.588,
+          0.588,
+          0.569,
+          0.591
+        ],
+        [
+          0.761,
+          0.67,
+          1.0,
+          0.685,
+          0.596,
+          0.692,
+          0.703,
+          0.567,
+          0.496,
+          0.622,
+          0.723,
+          0.685
+        ],
+        [
+          0.693,
+          0.591,
+          0.685,
+          1.0,
+          0.586,
+          0.698,
+          0.673,
+          0.459,
+          0.588,
+          0.626,
+          0.681,
+          0.605
+        ],
+        [
+          0.578,
+          0.472,
+          0.596,
+          0.586,
+          1.0,
+          0.623,
+          0.681,
+          0.398,
+          0.532,
+          0.521,
+          0.674,
+          0.635
+        ],
+        [
+          0.671,
+          0.623,
+          0.692,
+          0.698,
+          0.623,
+          1.0,
+          0.682,
+          0.569,
+          0.493,
+          0.491,
+          0.7,
+          0.606
+        ],
+        [
+          0.771,
+          0.703,
+          0.703,
+          0.673,
+          0.681,
+          0.682,
+          1.0,
+          0.625,
+          0.598,
+          0.66,
+          0.762,
+          0.711
+        ],
+        [
+          0.636,
+          0.69,
+          0.567,
+          0.459,
+          0.398,
+          0.569,
+          0.625,
+          1.0,
+          0.427,
+          0.421,
+          0.536,
+          0.499
+        ],
+        [
+          0.65,
+          0.588,
+          0.496,
+          0.588,
+          0.532,
+          0.493,
+          0.598,
+          0.427,
+          1.0,
+          0.597,
+          0.505,
+          0.488
+        ],
+        [
+          0.716,
+          0.588,
+          0.622,
+          0.626,
+          0.521,
+          0.491,
+          0.66,
+          0.421,
+          0.597,
+          1.0,
+          0.558,
+          0.553
+        ],
+        [
+          0.699,
+          0.569,
+          0.723,
+          0.681,
+          0.674,
+          0.7,
+          0.762,
+          0.536,
+          0.505,
+          0.558,
+          1.0,
+          0.709
+        ],
+        [
+          0.668,
+          0.591,
+          0.685,
+          0.605,
+          0.635,
+          0.606,
+          0.711,
+          0.499,
+          0.488,
+          0.553,
+          0.709,
+          1.0
+        ]
+      ]
+    }
+  },
+  "v2_generic_domain": {
+    "centering": "generic+domain",
+    "models": {
+      "Qwen/Qwen2.5-0.5B": {
+        "layer": 14,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.1547,
+        "mean_offdiag_cos_raw": 0.9922,
+        "mean_offdiag_cos_centred": 0.5967,
+        "max_offdiag_cos_centred": 0.796
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "layer": 19,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.1796,
+        "mean_offdiag_cos_raw": 0.9961,
+        "mean_offdiag_cos_centred": 0.5576,
+        "max_offdiag_cos_centred": 0.7447
+      }
+    },
+    "cross_model_rsa_spearman": 0.9052,
+    "latent_map_valid": true,
+    "selection_trace": [
+      {
+        "id": "H01-substrate-threshold-gates",
+        "logdet": 2.8702,
+        "novelty": 1.0
+      },
+      {
+        "id": "H05-neuralese-channel",
+        "logdet": 4.9713,
+        "novelty": 0.8452
+      }
+    ],
+    "selected": [
+      "H01-substrate-threshold-gates",
+      "H05-neuralese-channel"
+    ],
+    "subcampaign_candidates": {
+      "H02-exact-window-synthesis": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7704,
+        "novelty_vs_selected": 0.6051,
+        "reason": "novelty below threshold"
+      },
+      "H03-byte-interface-alignment": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7298,
+        "novelty_vs_selected": 0.6489,
+        "reason": "novelty below threshold"
+      },
+      "H04-alignment-dimension-law": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6631,
+        "novelty_vs_selected": 0.6855,
+        "reason": "novelty below threshold"
+      },
+      "H06-sae-feature-transfer": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6326,
+        "novelty_vs_selected": 0.699,
+        "reason": "novelty below threshold"
+      },
+      "H07-verified-circuit-grafting": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.7392,
+        "novelty_vs_selected": 0.6071,
+        "reason": "novelty below threshold"
+      },
+      "H11-geometry-distillation": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6617,
+        "novelty_vs_selected": 0.6506,
+        "reason": "novelty below threshold"
+      },
+      "H12-bit-completion-objective": {
+        "parent": "H01-substrate-threshold-gates",
+        "cos_to_parent": 0.6226,
+        "novelty_vs_selected": 0.7042,
+        "reason": "novelty below threshold"
+      }
+    },
+    "selected_geometry": {
+      "Qwen/Qwen2.5-0.5B": {
+        "max_abs_pairwise_cos": 0.5344,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8452
+        ],
+        "axes_orthogonality_error": 8.881784197001252e-16
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "max_abs_pairwise_cos": 0.5078,
+        "alignment_with_own_axis": [
+          1.0,
+          0.8615
+        ],
+        "axes_orthogonality_error": 1.1102230246251565e-15
+      }
+    },
+    "similarity_matrix_avg": {
+      "ids": [
+        "H01-substrate-threshold-gates",
+        "H02-exact-window-synthesis",
+        "H03-byte-interface-alignment",
+        "H04-alignment-dimension-law",
+        "H05-neuralese-channel",
+        "H06-sae-feature-transfer",
+        "H07-verified-circuit-grafting",
+        "H08-bandit-operator-allocation",
+        "H09-state-bit-compression",
+        "H10-ternary-weight-storage",
+        "H11-geometry-distillation",
+        "H12-bit-completion-objective"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.77,
+          0.73,
+          0.663,
+          0.521,
+          0.633,
+          0.739,
+          0.6,
+          0.604,
+          0.682,
+          0.662,
+          0.623
+        ],
+        [
+          0.77,
+          1.0,
+          0.632,
+          0.564,
+          0.414,
+          0.6,
+          0.667,
+          0.673,
+          0.555,
+          0.547,
+          0.534,
+          0.556
+        ],
+        [
+          0.73,
+          0.632,
+          1.0,
+          0.655,
+          0.537,
+          0.657,
+          0.655,
+          0.528,
+          0.433,
+          0.572,
+          0.688,
+          0.641
+        ],
+        [
+          0.663,
+          0.564,
+          0.655,
+          1.0,
+          0.547,
+          0.682,
+          0.638,
+          0.432,
+          0.559,
+          0.592,
+          0.657,
+          0.575
+        ],
+        [
+          0.521,
+          0.414,
+          0.537,
+          0.547,
+          1.0,
+          0.585,
+          0.629,
+          0.344,
+          0.472,
+          0.454,
+          0.633,
+          0.583
+        ],
+        [
+          0.633,
+          0.6,
+          0.657,
+          0.682,
+          0.585,
+          1.0,
+          0.642,
+          0.553,
+          0.465,
+          0.446,
+          0.681,
+          0.581
+        ],
+        [
+          0.739,
+          0.667,
+          0.655,
+          0.638,
+          0.629,
+          0.642,
+          1.0,
+          0.588,
+          0.539,
+          0.611,
+          0.727,
+          0.664
+        ],
+        [
+          0.6,
+          0.673,
+          0.528,
+          0.432,
+          0.344,
+          0.553,
+          0.588,
+          1.0,
+          0.396,
+          0.375,
+          0.509,
+          0.468
+        ],
+        [
+          0.604,
+          0.555,
+          0.433,
+          0.559,
+          0.472,
+          0.465,
+          0.539,
+          0.396,
+          1.0,
+          0.548,
+          0.46,
+          0.437
+        ],
+        [
+          0.682,
+          0.547,
+          0.572,
+          0.592,
+          0.454,
+          0.446,
+          0.611,
+          0.375,
+          0.548,
+          1.0,
+          0.507,
+          0.496
+        ],
+        [
+          0.662,
+          0.534,
+          0.688,
+          0.657,
+          0.633,
+          0.681,
+          0.727,
+          0.509,
+          0.46,
+          0.507,
+          1.0,
+          0.68
+        ],
+        [
+          0.623,
+          0.556,
+          0.641,
+          0.575,
+          0.583,
+          0.581,
+          0.664,
+          0.468,
+          0.437,
+          0.496,
+          0.68,
+          1.0
+        ]
+      ]
+    }
+  },
+  "v3_pool_ref_blind": {
+    "centering": "pool-mean+ref-pcs",
+    "models": {
+      "Qwen/Qwen2.5-0.5B": {
+        "layer": 14,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.4398,
+        "mean_offdiag_cos_raw": 0.9922,
+        "mean_offdiag_cos_centred": -0.0637,
+        "max_offdiag_cos_centred": 0.3365
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "layer": 19,
+        "paraphrase_top1": 1.0,
+        "paraphrase_margin": 0.4755,
+        "mean_offdiag_cos_raw": 0.9961,
+        "mean_offdiag_cos_centred": -0.0579,
+        "max_offdiag_cos_centred": 0.2961
+      }
+    },
+    "cross_model_rsa_spearman": 0.8181,
+    "latent_map_valid": true,
+    "selection_trace": [
+      {
+        "id": "H01-substrate-threshold-gates",
+        "logdet": 2.8462,
+        "novelty": 1.0
+      },
+      {
+        "id": "H04-alignment-dimension-law",
+        "logdet": 5.4878,
+        "novelty": 0.9982
+      },
+      {
+        "id": "H07-verified-circuit-grafting",
+        "logdet": 7.7982,
+        "novelty": 0.9782
+      }
+    ],
+    "selected": [
+      "H01-substrate-threshold-gates",
+      "H04-alignment-dimension-law",
+      "H07-verified-circuit-grafting"
+    ],
+    "subcampaign_candidates": {},
+    "selected_geometry": {
+      "Qwen/Qwen2.5-0.5B": {
+        "max_abs_pairwise_cos": 0.0604,
+        "alignment_with_own_axis": [
+          1.0,
+          0.9982,
+          0.9989
+        ],
+        "axes_orthogonality_error": 2.220446049250313e-15
+      },
+      "HuggingFaceTB/SmolLM2-360M": {
+        "max_abs_pairwise_cos": 0.1979,
+        "alignment_with_own_axis": [
+          1.0,
+          0.9996,
+          0.9782
+        ],
+        "axes_orthogonality_error": 1.1102230246251565e-15
+      }
+    },
+    "similarity_matrix_avg": {
+      "ids": [
+        "H01-substrate-threshold-gates",
+        "H02-exact-window-synthesis",
+        "H03-byte-interface-alignment",
+        "H04-alignment-dimension-law",
+        "H05-neuralese-channel",
+        "H06-sae-feature-transfer",
+        "H07-verified-circuit-grafting",
+        "H08-bandit-operator-allocation",
+        "H09-state-bit-compression",
+        "H10-ternary-weight-storage",
+        "H11-geometry-distillation",
+        "H12-bit-completion-objective"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.27,
+          0.098,
+          -0.044,
+          -0.317,
+          -0.175,
+          0.035,
+          0.021,
+          -0.096,
+          0.086,
+          -0.158,
+          -0.203
+        ],
+        [
+          0.27,
+          1.0,
+          -0.032,
+          -0.187,
+          -0.362,
+          -0.053,
+          -0.03,
+          0.316,
+          -0.011,
+          -0.126,
+          -0.305,
+          -0.145
+        ],
+        [
+          0.098,
+          -0.032,
+          1.0,
+          0.019,
+          -0.124,
+          0.05,
+          -0.126,
+          -0.035,
+          -0.337,
+          -0.107,
+          0.076,
+          0.023
+        ],
+        [
+          -0.044,
+          -0.187,
+          0.019,
+          1.0,
+          -0.082,
+          0.127,
+          -0.122,
+          -0.233,
+          -0.043,
+          -0.021,
+          0.017,
+          -0.134
+        ],
+        [
+          -0.317,
+          -0.362,
+          -0.124,
+          -0.082,
+          1.0,
+          0.079,
+          0.028,
+          -0.221,
+          -0.007,
+          -0.175,
+          0.149,
+          0.115
+        ],
+        [
+          -0.175,
+          -0.053,
+          0.05,
+          0.127,
+          0.079,
+          1.0,
+          -0.09,
+          0.094,
+          -0.15,
+          -0.342,
+          0.145,
+          -0.02
+        ],
+        [
+          0.035,
+          -0.03,
+          -0.126,
+          -0.122,
+          0.028,
+          -0.09,
+          1.0,
+          0.039,
+          -0.183,
+          -0.091,
+          0.103,
+          -0.007
+        ],
+        [
+          0.021,
+          0.316,
+          -0.035,
+          -0.233,
+          -0.221,
+          0.094,
+          0.039,
+          1.0,
+          -0.087,
+          -0.249,
+          -0.05,
+          -0.054
+        ],
+        [
+          -0.096,
+          -0.011,
+          -0.337,
+          -0.043,
+          -0.007,
+          -0.15,
+          -0.183,
+          -0.087,
+          1.0,
+          0.049,
+          -0.216,
+          -0.141
+        ],
+        [
+          0.086,
+          -0.126,
+          -0.107,
+          -0.021,
+          -0.175,
+          -0.342,
+          -0.091,
+          -0.249,
+          0.049,
+          1.0,
+          -0.254,
+          -0.182
+        ],
+        [
+          -0.158,
+          -0.305,
+          0.076,
+          0.017,
+          0.149,
+          0.145,
+          0.103,
+          -0.05,
+          -0.216,
+          -0.254,
+          1.0,
+          0.177
+        ],
+        [
+          -0.203,
+          -0.145,
+          0.023,
+          -0.134,
+          0.115,
+          -0.02,
+          -0.007,
+          -0.054,
+          -0.141,
+          -0.182,
+          0.177,
+          1.0
+        ]
+      ]
+    }
+  },
+  "decision": [
+    "H01-substrate-threshold-gates",
+    "H04-alignment-dimension-law",
+    "H07-verified-circuit-grafting"
+  ]
+}

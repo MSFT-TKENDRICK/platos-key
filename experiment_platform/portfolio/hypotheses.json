@@ -1,0 +1,210 @@
+{
+  "schema": "research-hypotheses/1",
+  "context": "Compact transferable cognitive core <= 100M params. Facts used as evidence: champion 1682 params is a fixed point of fusion+sharing+3-leaf cells under ALL/ANY/NOT/COPY; relation state needs >= n^2 bits (checked n=1..3, general proof pending in L7); Plato's Key swap 9/31 vs 1/31 controls (Qwen2.5-0.5B -> SmolLM2-360M); compiled tape is sparse affine+ReLU binary32 with per-edge stored weights; checker enumerates one-hot tokens.",
+  "hypotheses": [
+    {
+      "id": "H01-substrate-threshold-gates",
+      "title": "Substrate-native signed threshold gates with input-domain don't-cares",
+      "statement": "Compiling Boolean relation circuits with signed integer ReLU threshold rows that exploit one-hot input exclusivity, instead of only AND, OR and NOT gadgets, yields strictly smaller exact networks whose equivalence and output binarity are proven over the declared input domain.",
+      "lever": "representation",
+      "prediction": ">=15% fewer stored parameters than 1682 (hand estimate ~1296) with complete equivalence and per-row binarity proof",
+      "kill": "<5% reduction, or any binarity/equivalence obligation fails",
+      "rubric": {
+        "frontier_value": [3, "general compiler principle (use the substrate's full expressivity plus domain don't-cares); narrow fixture today"],
+        "signal_quality": [5, "exact parameter count + exhaustive equivalence; baseline = static greedy champion"],
+        "prior_plausibility": [5, "hand derivation: state cell 16->11 params, walk 25->17"],
+        "generality": [3, "applies to every compiled module in the core"],
+        "time_to_signal": [5, "hours"],
+        "formalizability": [5, "per-token exhaustive proof plus binarity side-condition"],
+        "confound_resistance": [5, "cannot pass without proof"]
+      }
+    },
+    {
+      "id": "H02-exact-window-synthesis",
+      "title": "SAT-based exact multi-output window resynthesis",
+      "statement": "SAT-based exact synthesis of multi-output windows with satisfiability don't-cares, searching larger cuts of four to six leaves, finds smaller equivalent Boolean networks than greedy rewriting.",
+      "lever": "search",
+      "prediction": "further reduction on top of the best gate library",
+      "kill": "no strict gain after exhaustive windows up to 6 leaves",
+      "rubric": {
+        "frontier_value": [3, "established EDA technique (eSLIM/ABC) applied to neural compilation"],
+        "signal_quality": [5, "exact count + proof"],
+        "prior_plausibility": [3, "current grammar appears to be a fixed point; gains depend on richer gate library"],
+        "generality": [3, "any compiled module"],
+        "time_to_signal": [3, "days; eSLIM is Linux-only so needs a portable solver path"],
+        "formalizability": [5, "exhaustive proof"],
+        "confound_resistance": [5, "proof-gated"]
+      }
+    },
+    {
+      "id": "H03-byte-interface-alignment",
+      "title": "Tokenizer-free byte or bit interfaces increase cross-model geometric alignment",
+      "statement": "Small transformers trained from scratch on raw bytes or bits converge to representation geometries that are more alignable across independent seeds and architectures than BPE-token models of equal size, measured by Procrustes residual and mutual nearest-neighbour agreement.",
+      "lever": "interface",
+      "prediction": "byte models show lower cross-seed Procrustes residual and higher mutual-kNN than BPE models at equal params and data",
+      "kill": "no difference beyond seed variance across >=3 seeds per arm",
+      "rubric": {
+        "frontier_value": [4, "would justify a model-agnostic interface for transferable cores"],
+        "signal_quality": [4, "multi-seed, matched data/params, preregistered metrics"],
+        "prior_plausibility": [3, "BPE is not concatenation-homomorphic; byte models (bGPT, MambaByte) work but alignment effect untested"],
+        "generality": [5, "every model family"],
+        "time_to_signal": [3, "days of small-model training on CPU"],
+        "formalizability": [3, "empirical scaling bound"],
+        "confound_resistance": [3, "must match compute and sequence length"]
+      }
+    },
+    {
+      "id": "H04-alignment-dimension-law",
+      "title": "Dimension scaling law for Plato's Key transfer error",
+      "statement": "The error of a rotation-plus-scale map between two models' representations grows predictably as representation width shrinks, following a law in the effective concept rank and the width, which gives the minimum width that keeps concept transfer within a chosen error.",
+      "lever": "scaling-law",
+      "prediction": "transfer error vs width fits a predicted form (e.g. sqrt(k_eff/d) or spectral tail) with held-out width accuracy",
+      "kill": "no stable functional form across two model pairs, or held-out error > 2x",
+      "rubric": {
+        "frontier_value": [4, "directly sizes the minimum cognitive-core width"],
+        "signal_quality": [4, "held-out width prediction against measured residuals and swap rates"],
+        "prior_plausibility": [4, "Johnson-Lindenstrauss and spectral-tail arguments; aligned models share low-rank structure"],
+        "generality": [5, "any model pair"],
+        "time_to_signal": [4, "uses cached Qwen/SmolLM; projection sweeps are cheap"],
+        "formalizability": [5, "explicit upper/lower bounds"],
+        "confound_resistance": [3, "needs random-projection and shuffled controls"]
+      }
+    },
+    {
+      "id": "H05-neuralese-channel",
+      "title": "Neuralese latent channel between heterogeneous models",
+      "statement": "Passing hidden states from one language model to another through a fitted rotation map communicates task information more efficiently per transmitted bit than passing generated text.",
+      "lever": "communication",
+      "prediction": "higher task success than a text message of equal bit budget",
+      "kill": "latent channel <= text channel at equal bits on 2 tasks",
+      "rubric": {
+        "frontier_value": [5, "model-agnostic latent communication"],
+        "signal_quality": [3, "needs careful bit-budget matching"],
+        "prior_plausibility": [2, "9/31 fact swaps suggests weak map fidelity for content"],
+        "generality": [4, "any model pair"],
+        "time_to_signal": [3, "days"],
+        "formalizability": [2, "rate-distortion bound only loosely"],
+        "confound_resistance": [2, "bit accounting is easy to get wrong"]
+      }
+    },
+    {
+      "id": "H06-sae-feature-transfer",
+      "title": "Sparse autoencoder feature-level transfer",
+      "statement": "Matching sparse autoencoder features between two models through the fitted rotation transfers interventions more precisely than the global map, raising fact-substitution success above the whole-space baseline.",
+      "lever": "interpretability",
+      "prediction": "matched-feature intervention success > 9/31 global-map baseline with controls at 1/31",
+      "kill": "no improvement over global map with matched controls",
+      "rubric": {
+        "frontier_value": [4, "feature-level transfer unlocks selective concept distillation"],
+        "signal_quality": [4, "same 31-case protocol plus controls; expand case count"],
+        "prior_plausibility": [3, "universal-feature literature supports partial matching"],
+        "generality": [4, "any pair with SAEs"],
+        "time_to_signal": [2, "SAE training on CPU is slow"],
+        "formalizability": [2, "empirical"],
+        "confound_resistance": [3, "random-feature controls"]
+      }
+    },
+    {
+      "id": "H07-verified-circuit-grafting",
+      "title": "Grafting proven compiled circuits into a small language model",
+      "statement": "Inserting a formally verified compiled relation circuit into a small language model's residual stream through mapped read and write subspaces gives the model exact multi-hop relational recall that it cannot learn at its size.",
+      "lever": "hybrid-architecture",
+      "prediction": "grafted model solves 2-hop relation queries at >=95% vs base model near chance, with the circuit's proof intact",
+      "kill": "read/write mapping cannot exceed base model by 20 points",
+      "rubric": {
+        "frontier_value": [5, "verified neural modules inside learned models"],
+        "signal_quality": [4, "exact task accuracy with controls (random read/write maps)"],
+        "prior_plausibility": [3, "Tracr/compiled transformers exist; mapped interfaces are untested"],
+        "generality": [4, "any compiled module, any small LM"],
+        "time_to_signal": [3, "days"],
+        "formalizability": [4, "circuit proof + measured interface error bound"],
+        "confound_resistance": [4, "proof-carrying module, controls for interface leakage"]
+      }
+    },
+    {
+      "id": "H08-bandit-operator-allocation",
+      "title": "Bandit allocation of rewrite operators in the current Boolean grammar",
+      "statement": "Adaptive multi-armed bandit allocation over fusion, pair sharing and three-leaf cell rewrites beats static greedy optimisation of the compiled relation circuit.",
+      "lever": "search",
+      "prediction": "strict gain over 1682",
+      "kill": "tie with static greedy",
+      "rubric": {
+        "frontier_value": [1, "search tuning inside a measured fixed point"],
+        "signal_quality": [4, "exact"],
+        "prior_plausibility": [1, "L5/L6 measured plateau; champion matches grammar optimum"],
+        "generality": [2, "one fixture"],
+        "time_to_signal": [5, "hours"],
+        "formalizability": [3, "exact"],
+        "confound_resistance": [5, "proof-gated"]
+      }
+    },
+    {
+      "id": "H09-state-bit-compression",
+      "title": "Compressing the recurrent relation state below n squared bits",
+      "statement": "A cleverer recurrent encoding can store the directed relation with fewer than n squared state bits while preserving exact two-hop query answers.",
+      "lever": "representation",
+      "prediction": "fewer state bits",
+      "kill": "Myhill-Nerode lower bound",
+      "rubric": {
+        "frontier_value": [2, "would be notable but contradicts a bound"],
+        "signal_quality": [5, "exact"],
+        "prior_plausibility": [0, "contradicted by n^2 distinguishability lower bound"],
+        "generality": [2, "one fixture"],
+        "time_to_signal": [5, "hours"],
+        "formalizability": [5, "theorem"],
+        "confound_resistance": [5, "proof"]
+      }
+    },
+    {
+      "id": "H10-ternary-weight-storage",
+      "title": "Exact low-bit storage of compiled weights",
+      "statement": "Because every compiled weight and bias is a small integer, the compiled network can be stored in ternary or int8 form with zero numeric error, shrinking bytes rather than parameter count.",
+      "lever": "storage",
+      "prediction": "~4-16x fewer bytes, identical outputs",
+      "kill": "any numeric mismatch",
+      "rubric": {
+        "frontier_value": [2, "engineering win; known technique"],
+        "signal_quality": [5, "exact"],
+        "prior_plausibility": [5, "weights are integers"],
+        "generality": [3, "compiled modules only"],
+        "time_to_signal": [5, "hours"],
+        "formalizability": [5, "exact"],
+        "confound_resistance": [5, "exact"]
+      }
+    },
+    {
+      "id": "H11-geometry-distillation",
+      "title": "Concept-geometry distillation into a from-scratch small model",
+      "statement": "Training a small model from scratch with an auxiliary loss that aligns its hidden geometry to a teacher's concept subspace through the rotation map improves sample efficiency over logit distillation at equal compute.",
+      "lever": "training-objective",
+      "prediction": ">=1.5x sample efficiency to a fixed eval loss vs logit KD",
+      "kill": "no gain over logit KD across 3 seeds",
+      "rubric": {
+        "frontier_value": [5, "cross-tokenizer, embedding-agnostic distillation"],
+        "signal_quality": [4, "matched compute, multi-seed"],
+        "prior_plausibility": [3, "representation-alignment losses help vision (REPA); LM evidence thin"],
+        "generality": [5, "any teacher/student"],
+        "time_to_signal": [2, "multi-seed training on CPU"],
+        "formalizability": [2, "empirical"],
+        "confound_resistance": [3, "compute matching"]
+      }
+    },
+    {
+      "id": "H12-bit-completion-objective",
+      "title": "Bit-level completion objective for model-agnostic evaluation",
+      "statement": "Training and scoring language models on next-bit prediction of a fixed byte stream gives a tokenizer-independent loss that ranks heterogeneous models consistently with downstream capability.",
+      "lever": "interface",
+      "prediction": "bits-per-byte ranking agrees with downstream ranking better than per-token loss",
+      "kill": "no improvement in rank agreement",
+      "rubric": {
+        "frontier_value": [3, "bits-per-byte is already a common normaliser"],
+        "signal_quality": [4, "rank correlation"],
+        "prior_plausibility": [4, "bpb normalisation is established"],
+        "generality": [5, "all models"],
+        "time_to_signal": [4, "eval only"],
+        "formalizability": [3, "information-theoretic identity"],
+        "confound_resistance": [3, "dataset choice"]
+      }
+    }
+  ]
+}

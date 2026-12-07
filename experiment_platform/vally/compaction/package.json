@@ -1,0 +1,8 @@
+{
+  "name": "platos-key-threshold-eval",
+  "private": true,
+  "dependencies": {
+    "@microsoft/vally": "0.21.0",
+    "@microsoft/vally-cli": "0.21.0"
+  }
+}

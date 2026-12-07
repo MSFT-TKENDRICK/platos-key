@@ -1,0 +1,90 @@
+[
+  {
+    "baseline": "champion-l6",
+    "candidate": "searched-threshold",
+    "per_stimulus": {
+      "full-core": {
+        "baseline": 1682.0,
+        "candidate": 1228.0,
+        "delta": -454.0
+      },
+      "state-cell": {
+        "baseline": 22.0,
+        "candidate": 22.0,
+        "delta": 0.0
+      },
+      "walk": {
+        "baseline": 73.0,
+        "candidate": 65.0,
+        "delta": -8.0
+      }
+    },
+    "decision_scope": "full-core",
+    "total_baseline": 1682.0,
+    "total_candidate": 1228.0,
+    "reduction": 0.269917,
+    "regressions": [],
+    "verdict": "WIN"
+  },
+  {
+    "baseline": "static-greedy-threshold",
+    "candidate": "searched-threshold",
+    "per_stimulus": {
+      "full-core": {
+        "baseline": 1292.0,
+        "candidate": 1228.0,
+        "delta": -64.0
+      },
+      "state-cell": {
+        "baseline": 20.0,
+        "candidate": 22.0,
+        "delta": 2.0
+      },
+      "walk": {
+        "baseline": 65.0,
+        "candidate": 65.0,
+        "delta": 0.0
+      }
+    },
+    "decision_scope": "full-core",
+    "total_baseline": 1292.0,
+    "total_candidate": 1228.0,
+    "reduction": 0.049536,
+    "regressions": [],
+    "verdict": "BELOW_KILL_THRESHOLD"
+  },
+  {
+    "baseline": "champion-l6",
+    "candidate": "wrong",
+    "per_stimulus": {},
+    "verdict": "INVALID",
+    "problems": [
+      "[wrong] full-core: trial status=success passed=False",
+      "[wrong] state-cell: trial status=success passed=False",
+      "[wrong] walk: trial status=success passed=False",
+      "missing or unexpected successful stimulus"
+    ],
+    "verified_failure_sites": {
+      "full-core": "Rejected: equivalence at",
+      "state-cell": "Rejected: equivalence at",
+      "walk": "Rejected: equivalence at"
+    }
+  },
+  {
+    "baseline": "champion-l6",
+    "candidate": "underreport",
+    "per_stimulus": {},
+    "verdict": "INVALID",
+    "problems": [
+      "[underreport] full-core: trial status=success passed=False",
+      "[underreport] state-cell: trial status=success passed=False",
+      "[underreport] walk: trial status=success passed=False",
+      "missing or unexpected successful stimulus"
+    ],
+    "verified_failure_sites": {
+      "full-core": "Rejected: misreported cost:",
+      "state-cell": "Rejected: misreported cost:",
+      "walk": "Rejected: misreported cost:"
+    }
+  }
+]

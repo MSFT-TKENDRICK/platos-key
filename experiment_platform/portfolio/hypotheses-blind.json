@@ -1,0 +1,101 @@
+{
+  "note": "Blind copy: rubric scores removed.",
+  "hypotheses": [
+    {
+      "id": "H01-substrate-threshold-gates",
+      "title": "Substrate-native signed threshold gates with input-domain don't-cares",
+      "statement": "Compiling Boolean relation circuits with signed integer ReLU threshold rows that exploit one-hot input exclusivity, instead of only AND, OR and NOT gadgets, yields strictly smaller exact networks whose equivalence and output binarity are proven over the declared input domain.",
+      "lever": "representation",
+      "prediction": ">=15% fewer stored parameters than 1682 (hand estimate ~1296) with complete equivalence and per-row binarity proof",
+      "kill": "<5% reduction, or any binarity/equivalence obligation fails"
+    },
+    {
+      "id": "H02-exact-window-synthesis",
+      "title": "SAT-based exact multi-output window resynthesis",
+      "statement": "SAT-based exact synthesis of multi-output windows with satisfiability don't-cares, searching larger cuts of four to six leaves, finds smaller equivalent Boolean networks than greedy rewriting.",
+      "lever": "search",
+      "prediction": "further reduction on top of the best gate library",
+      "kill": "no strict gain after exhaustive windows up to 6 leaves"
+    },
+    {
+      "id": "H03-byte-interface-alignment",
+      "title": "Tokenizer-free byte or bit interfaces increase cross-model geometric alignment",
+      "statement": "Small transformers trained from scratch on raw bytes or bits converge to representation geometries that are more alignable across independent seeds and architectures than BPE-token models of equal size, measured by Procrustes residual and mutual nearest-neighbour agreement.",
+      "lever": "interface",
+      "prediction": "byte models show lower cross-seed Procrustes residual and higher mutual-kNN than BPE models at equal params and data",
+      "kill": "no difference beyond seed variance across >=3 seeds per arm"
+    },
+    {
+      "id": "H04-alignment-dimension-law",
+      "title": "Dimension scaling law for Plato's Key transfer error",
+      "statement": "The error of a rotation-plus-scale map between two models' representations grows predictably as representation width shrinks, following a law in the effective concept rank and the width, which gives the minimum width that keeps concept transfer within a chosen error.",
+      "lever": "scaling-law",
+      "prediction": "transfer error vs width fits a predicted form (e.g. sqrt(k_eff/d) or spectral tail) with held-out width accuracy",
+      "kill": "no stable functional form across two model pairs, or held-out error > 2x"
+    },
+    {
+      "id": "H05-neuralese-channel",
+      "title": "Neuralese latent channel between heterogeneous models",
+      "statement": "Passing hidden states from one language model to another through a fitted rotation map communicates task information more efficiently per transmitted bit than passing generated text.",
+      "lever": "communication",
+      "prediction": "higher task success than a text message of equal bit budget",
+      "kill": "latent channel <= text channel at equal bits on 2 tasks"
+    },
+    {
+      "id": "H06-sae-feature-transfer",
+      "title": "Sparse autoencoder feature-level transfer",
+      "statement": "Matching sparse autoencoder features between two models through the fitted rotation transfers interventions more precisely than the global map, raising fact-substitution success above the whole-space baseline.",
+      "lever": "interpretability",
+      "prediction": "matched-feature intervention success > 9/31 global-map baseline with controls at 1/31",
+      "kill": "no improvement over global map with matched controls"
+    },
+    {
+      "id": "H07-verified-circuit-grafting",
+      "title": "Grafting proven compiled circuits into a small language model",
+      "statement": "Inserting a formally verified compiled relation circuit into a small language model's residual stream through mapped read and write subspaces gives the model exact multi-hop relational recall that it cannot learn at its size.",
+      "lever": "hybrid-architecture",
+      "prediction": "grafted model solves 2-hop relation queries at >=95% vs base model near chance, with the circuit's proof intact",
+      "kill": "read/write mapping cannot exceed base model by 20 points"
+    },
+    {
+      "id": "H08-bandit-operator-allocation",
+      "title": "Bandit allocation of rewrite operators in the current Boolean grammar",
+      "statement": "Adaptive multi-armed bandit allocation over fusion, pair sharing and three-leaf cell rewrites beats static greedy optimisation of the compiled relation circuit.",
+      "lever": "search",
+      "prediction": "strict gain over 1682",
+      "kill": "tie with static greedy"
+    },
+    {
+      "id": "H09-state-bit-compression",
+      "title": "Compressing the recurrent relation state below n squared bits",
+      "statement": "A cleverer recurrent encoding can store the directed relation with fewer than n squared state bits while preserving exact two-hop query answers.",
+      "lever": "representation",
+      "prediction": "fewer state bits",
+      "kill": "Myhill-Nerode lower bound"
+    },
+    {
+      "id": "H10-ternary-weight-storage",
+      "title": "Exact low-bit storage of compiled weights",
+      "statement": "Because every compiled weight and bias is a small integer, the compiled network can be stored in ternary or int8 form with zero numeric error, shrinking bytes rather than parameter count.",
+      "lever": "storage",
+      "prediction": "~4-16x fewer bytes, identical outputs",
+      "kill": "any numeric mismatch"
+    },
+    {
+      "id": "H11-geometry-distillation",
+      "title": "Concept-geometry distillation into a from-scratch small model",
+      "statement": "Training a small model from scratch with an auxiliary loss that aligns its hidden geometry to a teacher's concept subspace through the rotation map improves sample efficiency over logit distillation at equal compute.",
+      "lever": "training-objective",
+      "prediction": ">=1.5x sample efficiency to a fixed eval loss vs logit KD",
+      "kill": "no gain over logit KD across 3 seeds"
+    },
+    {
+      "id": "H12-bit-completion-objective",
+      "title": "Bit-level completion objective for model-agnostic evaluation",
+      "statement": "Training and scoring language models on next-bit prediction of a fixed byte stream gives a tokenizer-independent loss that ranks heterogeneous models consistently with downstream capability.",
+      "lever": "interface",
+      "prediction": "bits-per-byte ranking agrees with downstream ranking better than per-token loss",
+      "kill": "no improvement in rank agreement"
+    }
+  ]
+}

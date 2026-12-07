@@ -1,0 +1,32 @@
+[
+  {
+    "name": "signed",
+    "source": "77897ecdd5576d7c4e9ebdd824f03447e0cab3b470b31283c966dd3a52556644",
+    "result": {
+      "encountered-error": false,
+      "encountered-vir-error": false,
+      "success": true,
+      "verified": 2,
+      "errors": 0,
+      "is-verifying-entire-crate": true
+    },
+    "exit_code": 0,
+    "stdout": "{\n  \"func-details\": {\n    \"signed::relu\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::lemma_seq_ext_equal_deep\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::function::axiom_fn_mut_call_ensures\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq_lib::impl&%0::drop_last\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::lemma_seq_subrange_len\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::lemma_seq_two_subranges_index\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::lemma_seq_ext_equal\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::function::axiom_fn_mut_call_requires\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"signed::affine\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::Seq::last\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::lemma_seq_subrange_decreases\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"signed::signed_row\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::impl&%2::spec_index\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::Seq::len\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::lemma_seq_subrange_index\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::lemma_seq_index_decreases\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::Seq::index\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::Seq::subrange\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::seq::impl&%2::spec_index_range\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::function::axiom_fn_mut_call_opens_invariants\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    }\n  },\n  \"verification-results\": {\n    \"encountered-error\": false,\n    \"encountered-vir-error\": false,\n    \"success\": true,\n    \"verified\": 2,\n    \"errors\": 0,\n    \"is-verifying-entire-crate\": true\n  },\n  \"verus\": {\n    \"profile\": \"release\",\n    \"version\": \"0.2026.11.29.f823b28\",\n    \"platform\": {\n      \"os\": \"windows\",\n      \"arch\": \"aarch64\"\n    },\n    \"toolchain\": \"1.100.0-aarch64-pc-windows-msvc (overridden by environment variable RUSTUP_TOOLCHAIN)\",\n    \"commit\": \"f823b28ad5034dfc7cd88674241558cf543682e0\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "false_unconditional",
+    "source": "005088b1eb7213246eab583c3885b339a56767a044a366e7a3501d2a6e4ab7b4",
+    "result": {
+      "encountered-error": true,
+      "encountered-vir-error": false,
+      "success": false,
+      "verified": 0,
+      "errors": 1,
+      "is-verifying-entire-crate": true
+    },
+    "exit_code": 1,
+    "stdout": "{\n  \"func-details\": {\n    \"vstd::function::axiom_fn_mut_call_opens_invariants\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::function::axiom_fn_mut_call_ensures\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"vstd::function::axiom_fn_mut_call_requires\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    },\n    \"false_unconditional::unconditional_binarity\": {\n      \"obligation_proof_notes\": [],\n      \"failed_proof_notes\": []\n    }\n  },\n  \"verification-results\": {\n    \"encountered-error\": true,\n    \"encountered-vir-error\": false,\n    \"success\": false,\n    \"verified\": 0,\n    \"errors\": 1,\n    \"is-verifying-entire-crate\": true\n  },\n  \"verus\": {\n    \"profile\": \"release\",\n    \"version\": \"0.2026.11.29.f823b28\",\n    \"platform\": {\n      \"os\": \"windows\",\n      \"arch\": \"aarch64\"\n    },\n    \"toolchain\": \"1.100.0-aarch64-pc-windows-msvc (overridden by environment variable RUSTUP_TOOLCHAIN)\",\n    \"commit\": \"f823b28ad5034dfc7cd88674241558cf543682e0\"\n  }\n}\n",
+    "stderr": "error: postcondition not satisfied\n --> false_unconditional.rs:4:13\n  |\n3 | pub proof fn unconditional_binarity(x: int)\n  | ------------------------------------------- at the end of the function body\n4 |     ensures (if x > 0 { x } else { 0 }) <= 1,\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n"
+  }
+]

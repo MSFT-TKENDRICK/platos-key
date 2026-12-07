@@ -1,0 +1,10 @@
+{
+  "schema": "threshold.tdd/1",
+  "base": "83bbb724e6369b0fe1619738601a5b1673078c26",
+  "prereg": "2894cbc3694ea437ae440fa6c1924147abc9d964",
+  "red_green": [
+    {"red_commit": "752bc6f", "observed_red": "Isolated git archive of committed tests-only tree: ModuleNotFoundError: No module named 'cognitive_core.threshold', pytest exit 2. Initial parallel worktree run observed the new implementation, so is not counted as a red.", "green_commit": "6e20aca", "observed_green": "7 passed; coefficient sabotage, wrong bias, false cross-field exclusivity, narrowed domain, dead nonbinary row and underreported count rejected."},
+    {"red_commit": "2e16eeb", "observed_red": "test_greedy_and_joint_neighbours: ModuleNotFoundError: No module named 'cognitive_core.threshold.campaign', 1 failed, 7 deselected.", "green_commit": "b86838e", "observed_green": "8 passed; static sweep and joint search evaluated distinct policies with independent full-domain verification."}
+  ],
+  "controls": ["Pinned Verus: signed 2 verified / 0 errors; false unconditional binarity 0 verified / 1 error at intended postcondition.", "Vally rejected grader fixtures also staged into agent workspace. Split producer policies from independent grader pins; do not suppress the lint."]
+}

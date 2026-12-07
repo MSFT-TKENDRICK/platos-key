@@ -1,0 +1,11 @@
+{
+  "schema": "threshold.claims/1",
+  "claims": [
+    {"id": "signed-row", "status": "PROVED", "source": "signed.rs", "scope": "For arbitrary finite signed integer weights, Boolean operands and integer bias, ReLU(dot+bias) is binary iff dot+bias <= 1. Under this condition it equals the >=1 predicate."},
+    {"id": "unconditional-binarity", "status": "REFUTED", "source": "false_unconditional.rs", "scope": "Removing the upper-bound premise is false, e.g. preactivation 2. A syntax error, timeout, or unexpected proof failure does not count."},
+    {"id": "saved-domain", "status": "EXHAUSTIVELY_CHECKED", "scope": "Python exact reduced decision diagrams check every physical row and endpoint on every framed token times arbitrary binary states; compare original root and independent relation spec; symbolic trace exploration checks frozen MatrixWalk.step. Decoder, verifier, Python, hashes, host and tools trusted."},
+    {"id": "framed-stream", "status": "DERIVED", "scope": "Identical next and readout on all legal steps with the same initial encoding implies equality on finite streams by induction. No universal claim for malformed or unframed inputs."},
+    {"id": "binary32-runtime", "status": "EMPIRICAL", "scope": "Executed saved tape on development episodes, with integer absolute partial sums <= 2^24 checked. Machine-verified Python/NumPy/IEEE implementation correspondence UNKNOWN."},
+    {"id": "optimality-transfer", "status": "UNKNOWN", "scope": "No lower bound on parameter count, global optimum, latency benefit, transfer to other tasks or general neural-network compression."}
+  ]
+}
