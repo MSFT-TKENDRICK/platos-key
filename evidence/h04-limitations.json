@@ -1,0 +1,17 @@
+{
+  "extends_without_modifying": "L7 scoped registry; the ten L7 gates are unchanged",
+  "claims": [
+    {"claim": "rank-one rational direction, diag(3,1), relative squared reconstruction error >= 1/10",
+     "theorem": "MACHINE_CHECKED (denominator-cleared absolute squared bound >=1, Frobenius energy 10)",
+     "source": "platos_key/formal/rank_one.rs", "negative_control": "platos_key/formal/false_tail.rs",
+     "runtime_correspondence": "UNKNOWN"},
+    {"claim": "general Eckart-Young tail lower bound",
+     "theorem": "PAPER_PROVED", "machine_checked": false, "premises": "centered nonzero target, rank-d affine predictions sharing the training mean, Frobenius loss"},
+    {"claim": "finite-set scaled Haar projection upper and lower distortion",
+     "theorem": "PAPER_PROVED", "machine_checked": false, "premises": "fixed vectors independent of Haar draws; 0<rho<1; joint failure probability explicitly union-bounded"},
+    {"claim": "lifted projection + Procrustes perturbation upper bound",
+     "theorem": "PAPER_PROVED", "machine_checked": false, "premises": "orthonormal input/output bases, positive reference scale, orthogonal reference; full projected train column rank for nontrivial perturbation bound; bounded train and held-out reference mismatch"},
+    {"claim": "width-dependent causal transfer, minimum deployable parameter count, or guaranteed unseen-subject accuracy",
+     "theorem": "UNKNOWN", "runtime_correspondence": "EMPIRICAL only for recorded intervention stimuli; no core-size guarantee"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "Verus\n  Version: 0.2026.11.29.f823b28\n  Profile: release\n  Platform: windows_aarch64\n  Toolchain: 1.100.0-aarch64-pc-windows-msvc (overridden by environment variable RUSTUP_TOOLCHAIN)\n\n",
+  "proofs": {
+    "rank_one.rs": {
+      "flags": [
+        "--crate-type=lib",
+        "--num-threads",
+        "1",
+        "--rlimit",
+        "10"
+      ],
+      "sha256": "cbe151460d118e735dcbc54d1eba12bac5cc69332b5739e2710938991be9459f",
+      "exit": 0,
+      "log": "verification results:: 2 verified, 0 errors\n"
+    },
+    "false_tail.rs": {
+      "flags": [
+        "--crate-type=lib",
+        "--num-threads",
+        "1",
+        "--rlimit",
+        "10"
+      ],
+      "sha256": "207c8b282e09f8479c9bcce9b67fa9321ed3b95b266da84b54cf45cbfb7e7589",
+      "exit": 1,
+      "log": "verification results:: 0 verified, 1 errors\nerror: postcondition not satisfied\n --> false_tail.rs:5:13\n  |\n4 | proof fn false_tail()\n  |       --------------- at the end of the function body\n5 |     ensures 9*0*0 + 1*1 >= 2*1*1,\n  |             ^^^^^^^^^^^^^^^^^^^^ failed this postcondition\n\nerror: aborting due to 1 previous error\n\n"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_sha256": "8120339c4eb87cbcc298379f60ef7c3d91294eadcc0f67007141bb480c3673d8",
+  "train_distinct_subjects": 55,
+  "test_distinct_subjects": 26,
+  "population": "all jointly recalled held-out test rows, weighted by centered squared energy",
+  "tolerance": "max(train_rows,width) * eps(float64) * leading singular value",
+  "donor": {
+    "train_rows": 62,
+    "width": 896,
+    "centered_train_rank": 61,
+    "rank_tolerance": 8.409098683496063e-12,
+    "test_rows": 31,
+    "test_centered_energy_outside_train_span": 0.5089271327560776,
+    "layer": 6
+  },
+  "recipient": {
+    "train_rows": 62,
+    "width": 960,
+    "centered_train_rank": 61,
+    "rank_tolerance": 8.10454064656304e-11,
+    "test_rows": 31,
+    "test_centered_energy_outside_train_span": 0.5572464498811212,
+    "layer": 8
+  },
+  "wall_seconds": 57.737972500006435,
+  "peak_process_mib": 2661.421875
+}

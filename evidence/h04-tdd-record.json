@@ -1,0 +1,22 @@
+{
+  "width": {
+    "command": "python -m unittest platos_key.test_width -v",
+    "red": "ModuleNotFoundError: No module named 'platos_key.width' (exit 1)",
+    "green": "2 tests OK: full-width affine recovery under independent bases; discarded target energy remains in held-out residual"
+  },
+  "law": {
+    "command": "python -m unittest platos_key.test_law -v",
+    "red": "ModuleNotFoundError: No module named 'platos_key.law' (exit 1)",
+    "green": "2 tests OK: poisoned held-out widths change verdict but not fit/selection; missing pairs rejected; grid crossing not extrapolated."
+  },
+  "finite_proof": {
+    "red": "rank_one.rs: postcondition not satisfied; 1 verified, 1 errors (left-associated multiplication)",
+    "green": "Explicit squared term: 2 verified, 0 errors. Deliberate false bound: 0 verified, 1 errors; postcondition not satisfied.",
+    "receipt": "h04-verus.json"
+  },
+  "vally": {
+    "command": "python -m unittest platos_key.test_vally -v",
+    "red": "AssertionError: ValueError not raised; a full pass-rate grid silently omitted the cosine metric",
+    "green": "1 test OK; require every expected custom metric, rejecting duplicates and incomplete records"
+  }
+}

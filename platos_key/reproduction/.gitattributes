@@ -1,0 +1,2 @@
+# Keep the bytes of hash-linked experiment receipts identical on every OS.
+results/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
