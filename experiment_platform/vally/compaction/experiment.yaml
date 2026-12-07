@@ -1,0 +1,14 @@
+name: threshold-compaction
+evals: [eval.yaml]
+vary: [/defaults/executor]
+baseline: champion-l6
+variants:
+  champion-l6:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, champion-l6]}}
+  static-greedy-threshold:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, static-greedy-threshold]}}
+  searched-threshold:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, searched-threshold]}}

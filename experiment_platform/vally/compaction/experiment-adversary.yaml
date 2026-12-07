@@ -1,0 +1,14 @@
+name: threshold-adversaries
+evals: [eval.yaml]
+vary: [/defaults/executor]
+baseline: champion-l6
+variants:
+  champion-l6:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, champion-l6]}}
+  wrong:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, wrong]}}
+  underreport:
+    overrides:
+      executor: {name: process, config: {program: python, args: [solver.py, underreport]}}

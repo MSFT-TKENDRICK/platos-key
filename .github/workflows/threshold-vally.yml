@@ -1,0 +1,55 @@
+name: threshold-vally
+on:
+  pull_request:
+    paths: ["experiment_platform/**", ".github/workflows/threshold-vally.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compaction:
+    name: Public Vally / exact compaction and controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    defaults:
+      run:
+        working-directory: experiment_platform/vally/compaction
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install public CLI and core, no provider credentials
+        run: |
+          python -m pip install "../..[dev]"
+          npm install --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund
+          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Replay cached portfolio and independent winning proposal
+        run: |
+          python -m pytest ../../portfolio -q
+          python prepare_cache.py
+          git diff --exit-code -- qualified.json
+          python ../../scripts/record_threshold.py --out "$RUNNER_TEMP/l8-subject"
+          cmp "$RUNNER_TEMP/l8-subject/subject.bin" ../../evidence/l8-subject/subject.bin
+          cmp "$RUNNER_TEMP/l8-subject/subject.ir" ../../evidence/l8-subject/subject.ir
+      - name: Lint, oracle and no-golden-input control
+        run: |
+          vally lint -e eval.yaml
+          vally oracle --eval-spec eval.yaml
+          vally oracle --eval-spec eval.yaml --no-golden-input
+      - name: Run deterministic trials and independently compare stored costs
+        run: |
+          vally experiment run experiment.yaml --executor-plugin ./process-executor --output-dir runs/main --workers 2
+          vally experiment run experiment-adversary.yaml --executor-plugin ./process-executor --output-dir runs/adversary --workers 2
+          python check_results.py runs/main runs/adversary --out runs/comparisons.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: l8-vally-results
+          path: |
+            experiment_platform/vally/compaction/runs/**/results.jsonl
+            experiment_platform/vally/compaction/runs/comparisons.json
+          if-no-files-found: warn

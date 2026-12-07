@@ -137,10 +137,10 @@ or proven cross-model results in this layer.
 
 No universal minimum core, new accuracy/parameter improvement, 100M feasibility
 or SOTA is claimed. n<=8, labels/fan-in<=128 and state bits<=256 are implementation
-limits, not universal lower bounds. `microsoft/vally` evaluation **and**
-hill-climbing remain blocked by the recorded authenticated SAML SSO denial.
-No retry, substitute campaign, training, frontier model or paid infrastructure
-is part of this layer.
+limits, not universal lower bounds. L7 did not run a Vally campaign. Its
+recorded SAML denial was specific to the attempted access path, **not** a
+requirement of public `microsoft/vally`. [L8](l8-threshold.md) uses the public
+0.21.0 CLI without SSO, an LLM judge, training, or paid model calls.
 
 ## Evidence
 

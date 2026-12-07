@@ -1,0 +1,4 @@
+{
+  "static-greedy-threshold": ["op-x", "select-x", false, false],
+  "searched-threshold": ["select-y", "select-x", false, true]
+}

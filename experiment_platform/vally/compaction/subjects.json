@@ -1,0 +1,5 @@
+{
+  "champion-l6": {"walk": 458, "ir": "dd08589294ca95af3002c661d4be53da553a324df2b74ab727b28ec3615b7b1f", "image": "e73c67ed24ca8bc86fd4c4ed5ec23308d1bdef60584fbca0eda5cd7cad1e14c7"},
+  "static-greedy-threshold": {"policy": ["op-x", "select-x", false, false], "walk": 360, "ir": "4717303ffde1f9ea532523c90e7f8ff59205bd2fbd705ab629f9f2fe636fbd60", "image": "413bdfeb9f785a6802b578c591c0f81e86a873ff65fb59f3f0fb47e22c9c6e69"},
+  "searched-threshold": {"policy": ["select-y", "select-x", false, true], "walk": 360, "ir": "386a37df169fdd9b845deb7c090bb70c615154cb0dfc10142d3ba58456b01050", "image": "bd846aaaac6e3bb5dc8df8233bcee8508bf424cd8655b4e3f4eeef781912e82d"}
+}

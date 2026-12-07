@@ -11,7 +11,7 @@ from .synthesis import MODES, SEED, build
 from .tape import emit
 
 
-def campaign(n):
+def campaign(n, *, grade=certify, static_only=False):
     root = binding_ir(n)
     log, seen = [], {}
 
@@ -20,7 +20,7 @@ def campaign(n):
             ir, _ = build(n, policy)
             entry = {"phase": phase, "policy": list(policy)}
             try:
-                entry["certificate"] = certify(ir, emit(ir), root=root)
+                entry["certificate"] = grade(ir, emit(ir), root=root)
             except Rejected as exc:
                 entry["rejected"] = str(exc)
             seen[policy] = len(log)
@@ -36,6 +36,8 @@ def campaign(n):
         base = tuple(log[best]["policy"])
         best = min([best, *(evaluate(base[:k]+(v,)+base[k+1:], "greedy") for v in options)], key=score)
     static = best
+    if static_only:
+        return log, static, static
     while True:
         base = tuple(log[best]["policy"])
         pool = [best]

@@ -1,0 +1,9 @@
+{
+  "name": "vally-process-executor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "peerDependencies": { "@microsoft/vally": "^0.21.0" }
+}

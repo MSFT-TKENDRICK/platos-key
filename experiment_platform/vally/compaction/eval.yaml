@@ -1,0 +1,59 @@
+name: threshold-compaction
+description: Independently checked physical state-cell, middle-walk and full relation circuits.
+type: capability
+agent_environment:
+  files:
+    - {src: solver.py, dest: solver.py}
+    - {src: replay.py, dest: replay.py}
+    - {src: qualified.json, dest: qualified.json}
+    - {src: policies.json, dest: policies.json}
+grading_environment:
+  files:
+    - {src: verify.py, dest: .vally-grading/verify.py}
+    - {src: subjects.json, dest: .vally-grading/subjects.json}
+defaults:
+  runs: 1
+  timeout: 600s
+  executor:
+    name: process
+    config: {program: python, args: [solver.py, champion-l6]}
+stimuli:
+  - name: state-cell
+    prompt: "Emit and measure the complete physical cone feeding recurrent coordinate zero."
+    agent_environment:
+      files: [{src: state-cell.txt, dest: stimulus.txt}]
+    golden_command: "python solver.py searched-threshold"
+    golden_custom_metrics: {inline: {params: 22, gates: 7}}
+    graders:
+      - type: program
+        name: state-cell-correspondence
+        config: {program: python, args: [.vally-grading/verify.py, state-cell], timeout: 600s}
+      - type: custom-metrics
+        name: state-cell-params
+        config: {assertions: [{metric: params, gt: 0}]}
+  - name: walk
+    prompt: "Emit the middle-zero walk cone and prove its selected query predicate."
+    agent_environment:
+      files: [{src: walk.txt, dest: stimulus.txt}]
+    golden_command: "python solver.py searched-threshold"
+    golden_custom_metrics: {inline: {params: 65, gates: 17}}
+    graders:
+      - type: program
+        name: walk-correspondence
+        config: {program: python, args: [.vally-grading/verify.py, walk], timeout: 600s}
+      - type: custom-metrics
+        name: walk-params
+        config: {assertions: [{metric: params, gt: 0}]}
+  - name: full-core
+    prompt: "Emit the complete saved n=8 circuit, verify its full domain and execute the development episodes."
+    agent_environment:
+      files: [{src: full-core.txt, dest: stimulus.txt}]
+    golden_command: "python solver.py searched-threshold"
+    golden_custom_metrics: {inline: {params: 1228, gates: 348}}
+    graders:
+      - type: program
+        name: full-core-correspondence
+        config: {program: python, args: [.vally-grading/verify.py, full-core], timeout: 600s}
+      - type: custom-metrics
+        name: full-core-params
+        config: {assertions: [{metric: params, gt: 0}]}
