@@ -49,3 +49,12 @@ def test_fail_closed(attack, reason):
         image = image[:-4] + bytes(4)
     with pytest.raises(Rejected, match=reason):
         certify(ir, image, root=binding_ir(1), reported=24 if attack == "cost" else None)
+
+
+def test_greedy_and_joint_neighbours():
+    from cognitive_core.threshold.campaign import campaign
+    log, static, best = campaign(2)
+    assert log[static]["certificate"]["equivalent"] and log[best]["certificate"]["binary"]
+    assert log[best]["certificate"]["objective"] <= log[static]["certificate"]["objective"]
+    assert len(log) == len({tuple(row["policy"]) for row in log})
+    assert any(row["phase"] == "joint" for row in log)
