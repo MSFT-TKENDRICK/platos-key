@@ -1,0 +1,19 @@
+{
+  "schema": "platos-key/threshold-prereg/v1",
+  "hypothesis": "H01: signed integer affine + ReLU rows exploiting framed one-hot event exclusivity reduce exact sparse-tape cost.",
+  "anchor": "83bbb724e6369b0fe1619738601a5b1673078c26",
+  "baselines": {"original_root": [1825, 623, 1202], "champion_l6": [1682, 575, 1107, 9], "static": "deterministic greedy selection in the extended grammar"},
+  "prediction": "At least 15% fewer stored parameters than 1682; hand estimate ~1296 (state cell 16 to 11, walk 25 to 17).",
+  "kill": "No surviving exact candidate, failed equivalence or binarity for the claimed winner, or best >=1598 stored parameters. Invalid candidates never participate in a cost comparison.",
+  "domain": "Every binary assignment to the 64 logical state bits times every legal framed one-hot event class; no claim off domain.",
+  "envelope": {"max_layers": 9, "max_stages": 5},
+  "objective": ["stored_params", "gates", "wires", "layers"],
+  "cost_rule": "Count physical stored tape edges and row biases, including copies and zero biases, not IR formula size; recompute independently.",
+  "claims": {
+    "grammar_gain": "Best independently verified extended-grammar full core vs frozen champion-l6.",
+    "search_gain": "Best independently verified search full core vs independently verified static-greedy-threshold; equality is a tie, not evidence of search gain."
+  },
+  "comparator": "Record all evaluations, fail closed on invalid results or underreporting; Vally deterministic compare_cost --min-reduction 0.05, full-core stimulus authoritative for whole-core claims. Report params/percent and lexicographic objectives separately from Vally pass rates. No LLM judge.",
+  "obligations": ["Independent full-domain symbolic or factored exhaustive next-state and output comparison to frozen relation semantics", "every row binary on domain", "measured tape same as validated subject", "negative controls for nonbinary row, wrong bias, domain misuse, cost fraud"],
+  "boundaries": "No frozen L5 confirmation budget; no promotion via L6 unless its unmodified validator accepts fresh root-anchored evidence; distinguish executable checks, mathematical proofs, empirical observations and unknowns."
+}
