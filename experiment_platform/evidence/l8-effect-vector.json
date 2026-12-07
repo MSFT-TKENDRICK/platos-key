@@ -1,0 +1,11 @@
+{
+  "schema": "threshold.effect-vector/1",
+  "direction": "H01",
+  "convention": "Candidate minus comparator; counts not normalized. Equivalence/binarity are 1 for both, hence zero delta. Transfer unknown, not zero.",
+  "champion": [1682, 575, 1107, 9],
+  "static": [1292, 348, 944, 4],
+  "searched": [1228, 348, 880, 4],
+  "axes": {"stored_parameters": -454, "affine_rows": -227, "edge_weights": -227, "layers": -5, "stages": -1, "equivalence": 0, "binarity": 0, "grammar_gain_params_saved": 454, "search_gain_params_saved": 64, "transfer_other_capacity": null, "transfer_other_task": null},
+  "comparisons": {"grammar": {"numerator_saved": 454, "denominator": 1682}, "search": {"numerator_saved": 64, "denominator": 1292}},
+  "redundancy_rule": "Compare aligned, scaled observed axes only with a sibling; absolute cosine >0.7 is redundant. No sibling comparison performed."
+}

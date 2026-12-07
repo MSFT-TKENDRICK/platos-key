@@ -53,6 +53,16 @@ jobs:
             --verus "$RUNNER_TEMP/formal-tools/verus-x86-linux/verus" \
             --archive "$RUNNER_TEMP/formal-tools/verus-0.2026.11.29.f823b28-x86-linux.zip" \
             --output "$RUNNER_TEMP/l7-installed-run.zip"
+      - name: Signed-row lemma and deliberate false obligation
+        run: |
+          "$RUNNER_TEMP/formal-python/bin/python" scripts/check_threshold_formal.py \
+            --verus "$RUNNER_TEMP/formal-tools/verus-x86-linux/verus" \
+            --out "$RUNNER_TEMP/l8-signed-proofs.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: l8-signed-proofs
+          path: ${{ runner.temp }}/l8-signed-proofs.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: l7-formal-installed
@@ -108,6 +118,7 @@ jobs:
           "$PY" -m pip install ".[campaign]"
           "$PY" scripts/record_campaign.py --work "$RUNNER_TEMP/l5-run" --output "$RUNNER_TEMP/l5-installed-run.zip"
           "$PY" scripts/record_refinement.py --root "$RUNNER_TEMP/l5-run/historical-lab" --anchors "$RUNNER_TEMP/l5-run/refinement-anchors" --archive "$RUNNER_TEMP/l5-installed-run.zip" --work "$RUNNER_TEMP/l5-run" --output "$RUNNER_TEMP/l6-installed-proof.json" --raw-archive "$RUNNER_TEMP/l6-raw-evidence.zip"
+          "$PY" scripts/check_threshold_anchor.py --root "$RUNNER_TEMP/l5-run/l6-restored-lab" --anchors "$RUNNER_TEMP/l5-run/refinement-anchors"
 
       - name: Preserve installed composition proof
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
