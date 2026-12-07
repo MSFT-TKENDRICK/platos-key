@@ -25,7 +25,7 @@ jobs:
   test:
     name: ${{ matrix.os }} / python ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -70,6 +70,7 @@ jobs:
           "$PY" scripts/record_campaign.py --work "$RUNNER_TEMP/l5-run" --prepare --baseline-archive "$RUNNER_TEMP/l4-installed-run.zip"
           "$PY" -m pip install ".[campaign]"
           "$PY" scripts/record_campaign.py --work "$RUNNER_TEMP/l5-run" --output "$RUNNER_TEMP/l5-installed-run.zip"
+          "$PY" scripts/record_refinement.py --root "$RUNNER_TEMP/l5-run/historical-lab" --anchors "$RUNNER_TEMP/l5-run/refinement-anchors" --archive "$RUNNER_TEMP/l5-installed-run.zip" --work "$RUNNER_TEMP/l5-run" --output "$RUNNER_TEMP/l6-installed-proof.json" --raw-archive "$RUNNER_TEMP/l6-raw-evidence.zip"
 
       - name: Preserve installed composition proof
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -83,6 +84,22 @@ jobs:
         with:
           name: l5-${{ matrix.os }}-${{ matrix.python-version }}
           path: ${{ runner.temp }}/l5-installed-run.zip
+          if-no-files-found: error
+
+      - name: Preserve installed refinement, crash recovery and active restore proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l6-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l6-installed-proof.json
+          if-no-files-found: error
+
+      # Evidence copy of the verified final snapshot (CAS, ledger, Git bundle, projection), an inspection-only
+      # anchor export, transcript, manifest and environment. It is not live continuation authority.
+      - name: Preserve raw refinement lineage evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: l6-raw-${{ matrix.os }}-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/l6-raw-evidence.zip
           if-no-files-found: error
 
   overlay:
