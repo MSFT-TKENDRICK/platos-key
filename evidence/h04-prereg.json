@@ -1,0 +1,35 @@
+{
+  "study": "H04: effective width of a two-sided activation bottleneck",
+  "base": "83bbb724e6369b0fe1619738601a5b1673078c26",
+  "historical_pilot": "0e7008d; prior evidence, not a held-out replication",
+  "rubric": {"weighted": 3.75, "EV": 0.384},
+  "models": {
+    "qwen": ["Qwen/Qwen2.5-0.5B", "060db6499f32faf8b98477b0a26969ef7d8b9987", 6],
+    "pythia": ["EleutherAI/pythia-160m", "50f5173d932e8e61f858120bcb800b97af589f46", 3],
+    "smol": ["HuggingFaceTB/SmolLM2-360M", "f8027fd0eaeea54caa13c31d31b9fdc459c38b49", 8]
+  },
+  "pairs": ["qwen-smol", "pythia-smol"],
+  "data": "Pilot pinned LRE revision, original seven plus company_hq, food_from_country, person_plays_instrument. Up to 128 per relation by original seeded hash. Restrict geometry to jointly tokenizable, non-answer-in-subject rows, not joint recall. Seed 42 subject-group split 55/20/25, validation unused. Fit on all eligible train rows. Causal test only on jointly greedy-exact-prefix recalled test facts, pilot swap rules seed 44. Entire answer prefix scored by teacher-forced per-position argmax (equivalent for a causal LM); no generation beyond answer needed. No layer tuning.",
+  "methods": ["pca", "random_projection"],
+  "reduction": "Both sides train-centered, separate train PCA or independent nested Haar orthonormal columns (QR Gaussian seed 42 donor/43 recipient), same widths. Fit square orthogonal Procrustes plus projected Frobenius norm ratio. Lift to original recipient width and add recipient train mean.",
+  "widths_fit": [4, 16, 64, 128],
+  "widths_holdout": [8, 32, 96],
+  "metrics": {
+    "residual": "||pred-Y||_F / ||Y-mean_train_Y||_F on all jointly eligible held-out rows in original width",
+    "cosine": "mean row cosine between prediction and target, both relative to recipient train mean",
+    "k_eff": "(sum lambda)^2 / sum(lambda^2), lambda=recipient centered train singular values squared",
+    "swap": "fraction of matched held-out swaps yielding the donor's full canonical answer prefix; no swap and recipient self-swap anchors"
+  },
+  "forms": {
+    "rank": "E(d) = a + b sqrt(k_eff/d)",
+    "tail": "E(d) = a + b sqrt(sum_{j>d} lambda_j / sum_j lambda_j)",
+    "flat": "constant E = fit-width mean; negative comparator only",
+    "estimation": "Least squares by pair and reduction; slope constrained nonnegative (negative => fit constant). Choose one common non-flat family minimizing pooled fit-width SSE (tie rank). No held-out widths in selection. Report max max(pred/obs,obs/pred).",
+    "swap": "Descriptive unweighted linear fit swap_rate = intercept + slope*log2(d) on fit widths, clipped to [0,1] at prediction; held-out absolute error, not a residual surrogate."
+  },
+  "epsilons": [0.5, 0.75, 0.9],
+  "d_min": "Smallest sampled width meeting epsilon, no extrapolation below/above grid; null if no crossing. 500 paired held-out-subject cluster resamples (seed 2026), fixed maps. Report conditional percentile interval of first crossings plus fraction never crossing.",
+  "controls": "Every width: shuffled recipient train rows (seed 42), random orthogonal map (seed 42), and random projection versus PCA. Near-chance diagnostic = each negative map's swap rate <= no-swap + 0.10 absolute; no-swap is an empirical reference, not uniform vocabulary chance.",
+  "kill": "Kill if any held-out multiplicative error >2 or no stable predictive form: selected common family must beat flat in held-out SSE for EACH pair/method and have strictly positive slope in each. Missing pair/width => inconclusive, never pass. Failed negative control blocks a causal transfer claim, independent of geometry verdict. No deployment/core parameter inference from width alone.",
+  "budget": "CPU float32, 2 torch threads, one fixed seed; record raw per-row energies, cosines, swap token predictions, timings, hashes. No added variants on failure."
+}
