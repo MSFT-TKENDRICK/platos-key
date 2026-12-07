@@ -1,7 +1,6 @@
 """CPU-only H04 extraction and intervention. All outputs live under the supplied directory."""
 
 import argparse
-import gc
 import hashlib
 import json
 import platform
