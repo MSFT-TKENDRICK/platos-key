@@ -7,7 +7,8 @@ A theorem counts as PROVED only when all of the following hold:
   (``sorryAx``, ``Lean.ofReduceBool`` and any user ``axiom`` are rejected);
 * every theorem declared in the sources was reported (coverage), and no source contains ``sorry``,
   ``admit`` or an ``axiom`` declaration (a textual second line of defence);
-* the sha256 of every source file still matches the audit record, so a later edit demotes the proofs.
+* the sha256 of every source file (CRLF folded to LF) still matches the audit record, so a later edit
+  demotes the proofs but a checkout's line-ending conversion does not.
 
 The audit file is generated from the sources rather than maintained by hand, so a new theorem can't be left
 out of the audit by accident.
@@ -63,7 +64,7 @@ def default_root() -> Path:
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def strip_comments(text: str) -> str:

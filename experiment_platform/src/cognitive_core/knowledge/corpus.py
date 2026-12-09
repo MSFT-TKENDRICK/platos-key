@@ -296,7 +296,7 @@ def build(document: dict, raw: bytes, lean_evidence: dict | None, *, lean_root: 
 
     return Corpus(
         atoms, tuple(rules), tuple(witnesses), tuple(hypotheses), namespace, tuple(document.get("notes", ())),
-        hashlib.sha256(raw).hexdigest(), bool(lean_evidence and lean_evidence.get("ok") and lean_evidence.get("fixtures_all_rejected")),
+        hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(), bool(lean_evidence and lean_evidence.get("ok") and lean_evidence.get("fixtures_all_rejected")),
     )
 
 

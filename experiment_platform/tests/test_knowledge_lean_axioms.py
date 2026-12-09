@@ -88,6 +88,15 @@ def test_proved_requires_matching_sources_a_clean_audit_and_a_validated_checker(
         la.proved_theorems({**evidence, "schema": "other/1"})
 
 
+def test_line_endings_do_not_make_sources_stale(tmp_path):
+    write_lib(tmp_path, {"A.lean": ""})
+    source = tmp_path / la.LIBRARY / "A.lean"
+    source.write_bytes(b"theorem t : True := trivial\n")
+    evidence = evidence_for(tmp_path)
+    source.write_bytes(b"theorem t : True := trivial\r\n")
+    assert la.proved_theorems(evidence, tmp_path) == {"t": "proved"}
+
+
 @pytest.mark.skipif(not EVIDENCE.is_file(), reason="no committed Lean evidence")
 def test_committed_evidence_covers_current_sources():
     evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))

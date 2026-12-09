@@ -40,10 +40,10 @@
  },
  "ok": true,
  "schema": "knowledge.lean-axioms/1",
- "seconds": 514.2,
+ "seconds": 248.3,
  "sources": {
   "BiasDominance.lean": {
-   "sha256": "ecbaeeab239edcc4b965b7ed4240447b05bdc66d536fc71bd2386268a6c10381",
+   "sha256": "0f931064491e2903bc857e89101bfb4a9081c25c5bb8615884e2ffc6268da999",
    "theorems": [
     "CognitiveCore.norm_smul_add_eq",
     "CognitiveCore.sep_from_mechanism",
@@ -60,7 +60,7 @@
    ]
   },
   "Calibration.lean": {
-   "sha256": "eb8242a3a10f94cebd4a5aacceba6c2658683570f4be1f1cc41657574c1a7de4",
+   "sha256": "aaeaadf74b82a2afce1a24a7c053754bf5296c8b3bbcf895433462e595eb47ff",
    "theorems": [
     "CognitiveCore.probe_calibration",
     "CognitiveCore.probe_calibration_noisy",
@@ -70,7 +70,7 @@
    ]
   },
   "Complement.lean": {
-   "sha256": "c38e2831b3f301d8337f2be3f94921317f545c218316ac9381abdb6520b5d1d4",
+   "sha256": "3781f26c5930a6f91f0a00ef649093dfd7a8bd0b9d291a1330da2aeffea10262",
    "theorems": [
     "CognitiveCore.span_write_loses_complement",
     "CognitiveCore.complement_loss_pos",
@@ -94,7 +94,7 @@
    ]
   },
   "Counting.lean": {
-   "sha256": "f7907c9d380bf35cf61d5c7a718f962007f5e04ec234968e4fd8c495b82f7abd",
+   "sha256": "2654b1e20e33a1de800927aec0ae674e77733c12606bb6bc6122b483dd0ada82",
    "theorems": [
     "CognitiveCore.donor_only_distinct_writes",
     "CognitiveCore.donor_only_distinct_writes_card",
@@ -108,7 +108,7 @@
    ]
   },
   "Extrapolation.lean": {
-   "sha256": "bc9d9e90317f8e5fc84d9ed8ffc82b2b3415bb5eaba17ffe6ab662ff51524b84",
+   "sha256": "3f714063c25e2c4ec7741c3f36bcbb7c7364038de77b76ff73d60875ff2b51eb",
    "theorems": [
     "CognitiveCore.scale_law_nonidentifiable",
     "CognitiveCore.low_degree_identifiable",
@@ -123,7 +123,7 @@
    ]
   },
   "GramObstruction.lean": {
-   "sha256": "30a427b711f70c597aeb9b5969e684e23458cf468e48a1648451d27a97fb5bb9",
+   "sha256": "7d680c2adb178f7b8ccfe90534c16b6aaf772bb740d2dbc42a43e6e99a74ab17",
    "theorems": [
     "CognitiveCore.gram_rotation_invariant",
     "CognitiveCore.cross_gram_rotation_invariant",
@@ -148,7 +148,7 @@
    ]
   },
   "IntrinsicDim.lean": {
-   "sha256": "0fd706b4c07cb5766d4d2dfa77e2dd73e847ff41c682666bef62492ace67f45d",
+   "sha256": "65cd433cbbdd12fcb730930f0f8cbb75ff7a915289ee5e8002c4af132dd3256b",
    "theorems": [
     "CognitiveCore.writer_image_dimH_le",
     "CognitiveCore.writer_range_dimH_le",

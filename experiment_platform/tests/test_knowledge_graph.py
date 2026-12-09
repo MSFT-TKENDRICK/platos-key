@@ -68,6 +68,12 @@ def test_audit_timing_does_not_change_the_graph_digest(ctx):
     assert digest(1.0) == digest(999.0)
 
 
+def test_line_endings_do_not_change_the_corpus_hash():
+    document, raw = C.read_corpus_json(None)
+    lf = raw.replace(b"\r\n", b"\n")
+    assert C.build(document, lf, None).source_sha256 == C.build(document, lf.replace(b"\n", b"\r\n"), None).source_sha256
+
+
 def test_kills_link_to_audited_lean_theorems(graph):
     (proved,) = graph.incident("rule/R.Tdim_lip", "ProvedBy")
     theorems = [graph.nodes[t].attributes for t in proved.nodes("theorem")]

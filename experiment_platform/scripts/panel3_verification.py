@@ -295,6 +295,9 @@ POST_PANEL4 = [
     "interaction_displacement_not_additive, recipient_state_adds_writes_not_donor_only",
     "T3b none wording: unbounded curvature is necessary, not sufficient",
     "LeanAudit graph node omits the audit wall-clock seconds, so re-running an unchanged Lean audit keeps the graph digest",
+    "Lean source and corpus.json hashes fold CRLF to LF, so a fresh checkout under any core.autocrlf setting keeps "
+    "the proofs current and the graph digest unchanged (the audit record had hashed a worktree whose files mixed "
+    "CRLF and LF, which no clone reproduces); Lean audit re-run to record the normalised hashes",
     "panel adjudicator moved into the repo (scripts/panel_adjudicate.py) with its inputs; it now parses "
     "' || '-joined answers, which raised claude-haiku-5.5 and claude-opus-5.5 from 8 and 13 counted panel-4 entries "
     "to 57 and corrected one claude-opus-5.5 vote, and reads every id a finding's header names, which added "
