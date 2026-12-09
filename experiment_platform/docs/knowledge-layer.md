@@ -97,7 +97,7 @@ citing `writer_range_interior_empty_of_locallyLipschitz`. A locally Lipschitz
 writer that reads only a lower-dimensional donor cannot fill an open region of
 the recipient's state space.
 
-`audit-lean` recompiles and re-audits the proofs (about 200 s). It needs the
+`audit-lean` recompiles and re-audits the proofs (200-520 s observed). It needs the
 Lean toolchain from `formal_lean/lean-toolchain`.
 
 The tests are `tests/test_knowledge_{logic,graph,geometry,lean_axioms}.py`.
