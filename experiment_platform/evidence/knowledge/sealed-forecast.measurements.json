@@ -1,0 +1,23 @@
+{
+ "literals": [
+  {
+   "literal": "sealed_forecast_within_tolerance",
+   "scope": "toy:drift-001",
+   "evidence": "/scoring",
+   "detail": "sealed T4 (seal sha256 27dde871b9e1): n=16384: obs 5.442e-04 vs mech 5.217e-04 (x1.04), power 1.764e-03; n=65536: obs 1.373e-04 vs mech 1.309e-04 (x1.05), power 1.227e-03"
+  }
+ ],
+ "scoring": {
+  "seal_sha256": "27dde871b9e12825552c8fd70a3ca706da728f498e0d264c0cfceb5c217b32b1",
+  "results_sha256": "9797dc6fc7923c78e1dc27cd6fc23ad6799d046816834df9bdd1c220f60b6c06",
+  "P1": true,
+  "P2": true,
+  "secondary": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true
+  }
+ }
+}
