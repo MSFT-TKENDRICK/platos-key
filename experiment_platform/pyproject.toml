@@ -21,6 +21,7 @@ cognitive-core-stream = "cognitive_core.compiled.stream:main"
 cognitive-core-campaign = "cognitive_core.campaign.commands:main"
 cognitive-core-refine = "cognitive_core.refine.cli:main"
 cognitive-core-formal = "cognitive_core.formal.cli:main"
+cognitive-core-knowledge = "cognitive_core.knowledge.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -28,6 +29,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 "cognitive_core.binding" = ["*.json"]
 "cognitive_core.formal" = ["*.json", "*.rs", "subject.*"]
+"cognitive_core.knowledge" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

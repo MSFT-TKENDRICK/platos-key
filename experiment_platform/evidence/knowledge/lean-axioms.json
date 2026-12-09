@@ -1,0 +1,975 @@
+{
+ "allowed_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "audit_sha256": "a86f3c657b22605d7bc3ab17ba33e1e0ba0498ad632789679ed5b7e6162f20fc",
+ "errors": [],
+ "exit_code": 0,
+ "fixtures_all_rejected": true,
+ "forbidden_tokens": {},
+ "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+ "must_fail_fixtures": {
+  "AxiomFixture": {
+   "errors": 0,
+   "exit_code": 0,
+   "rejected": true,
+   "reported": {
+    "must_fail_axiom": [
+     "smuggled"
+    ]
+   }
+  },
+  "FalseFixture": {
+   "errors": 2,
+   "exit_code": 1,
+   "rejected": true,
+   "reported": {}
+  },
+  "SorryFixture": {
+   "errors": 0,
+   "exit_code": 0,
+   "rejected": true,
+   "reported": {
+    "must_fail_sorry": [
+     "sorryAx"
+    ]
+   }
+  }
+ },
+ "ok": true,
+ "schema": "knowledge.lean-axioms/1",
+ "seconds": 248.3,
+ "sources": {
+  "BiasDominance.lean": {
+   "sha256": "0f931064491e2903bc857e89101bfb4a9081c25c5bb8615884e2ffc6268da999",
+   "theorems": [
+    "CognitiveCore.norm_smul_add_eq",
+    "CognitiveCore.sep_from_mechanism",
+    "CognitiveCore.sep_const_of_no_bias",
+    "CognitiveCore.sep_lower",
+    "CognitiveCore.sep_upper",
+    "CognitiveCore.sep_mul_n_tendsto",
+    "CognitiveCore.sep_mul_n_tendsto_pos",
+    "CognitiveCore.sep_const_of_scaled_bias",
+    "CognitiveCore.power_law_geometric",
+    "CognitiveCore.norm_smul_add_sq",
+    "CognitiveCore.sep_not_power_law",
+    "CognitiveCore.sep_not_power_law_nat"
+   ]
+  },
+  "Calibration.lean": {
+   "sha256": "aaeaadf74b82a2afce1a24a7c053754bf5296c8b3bbcf895433462e595eb47ff",
+   "theorems": [
+    "CognitiveCore.probe_calibration",
+    "CognitiveCore.probe_calibration_noisy",
+    "CognitiveCore.calibration_needs_enough_probes",
+    "CognitiveCore.calibration_needs_enough_probes_centered",
+    "CognitiveCore.calibration_nonidentifiable"
+   ]
+  },
+  "Complement.lean": {
+   "sha256": "3781f26c5930a6f91f0a00ef649093dfd7a8bd0b9d291a1330da2aeffea10262",
+   "theorems": [
+    "CognitiveCore.span_write_loses_complement",
+    "CognitiveCore.complement_loss_pos",
+    "CognitiveCore.span_write_loss_pos",
+    "CognitiveCore.projection_decoder_not_lossless",
+    "CognitiveCore.span_write_exact_of_mem",
+    "CognitiveCore.chart_write_lossy_of_lt"
+   ]
+  },
+  "Context.lean": {
+   "sha256": "9f0a93abe78b8bed798b172a40df309a5914a3c463da6d244de6fcfe07d7fed2",
+   "theorems": [
+    "CognitiveCore.donor_only_pair_fails",
+    "CognitiveCore.context_dependent_pair_can_succeed",
+    "CognitiveCore.donor_only_write_context_reading_readout",
+    "CognitiveCore.additive_displacement_context_free",
+    "CognitiveCore.interaction_displacement_depends_on_context",
+    "CognitiveCore.interaction_displacement_not_additive",
+    "CognitiveCore.downstream_nonlinear_context_dependent",
+    "CognitiveCore.context_free_gap"
+   ]
+  },
+  "Counting.lean": {
+   "sha256": "2654b1e20e33a1de800927aec0ae674e77733c12606bb6bc6122b483dd0ada82",
+   "theorems": [
+    "CognitiveCore.donor_only_distinct_writes",
+    "CognitiveCore.donor_only_distinct_writes_card",
+    "CognitiveCore.recipient_state_adds_writes",
+    "CognitiveCore.recipient_state_adds_writes_not_donor_only",
+    "CognitiveCore.address_readout_exists",
+    "CognitiveCore.address_readout_target_agnostic",
+    "CognitiveCore.address_readout_needs_injective",
+    "CognitiveCore.linear_probe_realises_every_labelling",
+    "CognitiveCore.linear_probe_needs_independent_rows"
+   ]
+  },
+  "Extrapolation.lean": {
+   "sha256": "3f714063c25e2c4ec7741c3f36bcbb7c7364038de77b76ff73d60875ff2b51eb",
+   "theorems": [
+    "CognitiveCore.scale_law_nonidentifiable",
+    "CognitiveCore.low_degree_identifiable",
+    "CognitiveCore.curvBounded_zero",
+    "CognitiveCore.curvBounded_bump",
+    "CognitiveCore.extrapolation_minimax",
+    "CognitiveCore.extrapolation_unbounded_without_prior",
+    "CognitiveCore.curvBounded_neg",
+    "CognitiveCore.extrapolation_minimax_sharp",
+    "CognitiveCore.linear_extrapolation_error",
+    "CognitiveCore.extrapolation_minimax_exact"
+   ]
+  },
+  "GramObstruction.lean": {
+   "sha256": "7d680c2adb178f7b8ccfe90534c16b6aaf772bb740d2dbc42a43e6e99a74ab17",
+   "theorems": [
+    "CognitiveCore.gram_rotation_invariant",
+    "CognitiveCore.cross_gram_rotation_invariant",
+    "CognitiveCore.gram_statistic_rotation_invariant",
+    "CognitiveCore.gram_pair_statistic_rotation_invariant",
+    "CognitiveCore.cross_gram_detects_rotation",
+    "CognitiveCore.frobenius_sq",
+    "CognitiveCore.frobenius_sq_eq_trace",
+    "CognitiveCore.frobenius_mul_orthogonal",
+    "CognitiveCore.gram_obstruction",
+    "CognitiveCore.gram_certificate",
+    "CognitiveCore.no_rotation_of_gram_gap",
+    "CognitiveCore.gram_obstruction_needs_orthogonality",
+    "CognitiveCore.gram_obstruction_needs_orthogonality_scale_free",
+    "CognitiveCore.gram_obstruction_needs_orthogonality_centred",
+    "CognitiveCore.linear_write_rank_le",
+    "CognitiveCore.nonlinear_write_can_raise_rank",
+    "CognitiveCore.affine_write_can_raise_rank",
+    "CognitiveCore.affine_write_can_raise_rank_not_linear",
+    "CognitiveCore.gram_agreement_not_identity",
+    "CognitiveCore.gram_agreement_not_identity_centred"
+   ]
+  },
+  "IntrinsicDim.lean": {
+   "sha256": "65cd433cbbdd12fcb730930f0f8cbb75ff7a915289ee5e8002c4af132dd3256b",
+   "theorems": [
+    "CognitiveCore.writer_image_dimH_le",
+    "CognitiveCore.writer_range_dimH_le",
+    "CognitiveCore.writer_misses_dense",
+    "CognitiveCore.written_states_dimH_le",
+    "CognitiveCore.writer_range_dimH_le_of_locallyLipschitz",
+    "CognitiveCore.writer_misses_dense_of_locallyLipschitz",
+    "CognitiveCore.relu_lipschitz",
+    "CognitiveCore.moment_curve_span_top",
+    "CognitiveCore.moment_curve_differentiable",
+    "CognitiveCore.moment_curve_span_exceeds_dimH",
+    "CognitiveCore.dimH_bound_needs_regularity",
+    "CognitiveCore.writer_range_interior_empty",
+    "CognitiveCore.writer_range_interior_empty_of_locallyLipschitz",
+    "CognitiveCore.closed_subset_of_empty_interior_not_dense",
+    "CognitiveCore.writer_compact_image_not_dense",
+    "CognitiveCore.locallyLipschitz_continuous",
+    "CognitiveCore.writer_compact_image_not_dense_of_locallyLipschitz",
+    "CognitiveCore.writer_image_dimH_le_of_locallyLipschitz"
+   ]
+  },
+  "Smoke.lean": {
+   "sha256": "052bd90dcce5cd2c2473c845d862357a2c5052544573e1aa52d55409dfcf816e",
+   "theorems": [
+    "CognitiveCore.smoke_ok"
+   ]
+  }
+ },
+ "theorems": {
+  "CognitiveCore.additive_displacement_context_free": {
+   "axioms": [
+    "propext"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.address_readout_exists": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.address_readout_needs_injective": {
+   "axioms": [],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.address_readout_target_agnostic": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.affine_write_can_raise_rank": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.affine_write_can_raise_rank_not_linear": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.calibration_needs_enough_probes": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.calibration_needs_enough_probes_centered": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.calibration_nonidentifiable": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.chart_write_lossy_of_lt": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.closed_subset_of_empty_interior_not_dense": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.complement_loss_pos": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.context_dependent_pair_can_succeed": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.context_free_gap": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.cross_gram_detects_rotation": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.cross_gram_rotation_invariant": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.curvBounded_bump": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.curvBounded_neg": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.curvBounded_zero": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.dimH_bound_needs_regularity": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.donor_only_distinct_writes": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.donor_only_distinct_writes_card": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.donor_only_pair_fails": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.donor_only_write_context_reading_readout": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.downstream_nonlinear_context_dependent": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.extrapolation_minimax": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.extrapolation_minimax_exact": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.extrapolation_minimax_sharp": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.extrapolation_unbounded_without_prior": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.frobenius_mul_orthogonal": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.frobenius_sq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.frobenius_sq_eq_trace": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_agreement_not_identity": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_agreement_not_identity_centred": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_certificate": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_obstruction": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_obstruction_needs_orthogonality": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_obstruction_needs_orthogonality_centred": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_obstruction_needs_orthogonality_scale_free": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_pair_statistic_rotation_invariant": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_rotation_invariant": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.gram_statistic_rotation_invariant": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.interaction_displacement_depends_on_context": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.interaction_displacement_not_additive": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.linear_extrapolation_error": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.linear_probe_needs_independent_rows": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.linear_probe_realises_every_labelling": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.linear_write_rank_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.locallyLipschitz_continuous": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.low_degree_identifiable": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.moment_curve_differentiable": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.moment_curve_span_exceeds_dimH": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.moment_curve_span_top": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.no_rotation_of_gram_gap": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.nonlinear_write_can_raise_rank": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.norm_smul_add_eq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.norm_smul_add_sq": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.power_law_geometric": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.probe_calibration": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.probe_calibration_noisy": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.projection_decoder_not_lossless": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.recipient_state_adds_writes": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.recipient_state_adds_writes_not_donor_only": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.relu_lipschitz": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.scale_law_nonidentifiable": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_const_of_no_bias": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_const_of_scaled_bias": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_from_mechanism": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_lower": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_mul_n_tendsto": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_mul_n_tendsto_pos": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_not_power_law": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_not_power_law_nat": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.sep_upper": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.smoke_ok": {
+   "axioms": [],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.span_write_exact_of_mem": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.span_write_loses_complement": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.span_write_loss_pos": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_compact_image_not_dense": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_compact_image_not_dense_of_locallyLipschitz": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_image_dimH_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_image_dimH_le_of_locallyLipschitz": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_misses_dense": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_misses_dense_of_locallyLipschitz": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_range_dimH_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_range_dimH_le_of_locallyLipschitz": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_range_interior_empty": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.writer_range_interior_empty_of_locallyLipschitz": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  },
+  "CognitiveCore.written_states_dimH_le": {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "forbidden": [],
+   "status": "ok"
+  }
+ },
+ "toolchain": "leanprover/lean4:v4.36.0",
+ "unexpected": []
+}

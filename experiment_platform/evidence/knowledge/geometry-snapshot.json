@@ -1,0 +1,2079 @@
+{
+ "checkpoints": [
+  {
+   "drift_rms": "0.0363624",
+   "family": "deep",
+   "id": "deep-48-31",
+   "mds": [
+    "0.26251",
+    "-0.0225404"
+   ],
+   "seed": 31,
+   "width": 48
+  },
+  {
+   "drift_rms": "0.0372003",
+   "family": "deep",
+   "id": "deep-48-41",
+   "mds": [
+    "0.242413",
+    "0.0512439"
+   ],
+   "seed": 41,
+   "width": 48
+  },
+  {
+   "drift_rms": "0.0347803",
+   "family": "deep",
+   "id": "deep-96-31",
+   "mds": [
+    "0.19035",
+    "-0.0241499"
+   ],
+   "seed": 31,
+   "width": 96
+  },
+  {
+   "drift_rms": "0.0348491",
+   "family": "deep",
+   "id": "deep-96-41",
+   "mds": [
+    "0.156775",
+    "0.0631068"
+   ],
+   "seed": 41,
+   "width": 96
+  },
+  {
+   "drift_rms": "0.0295884",
+   "family": "deep",
+   "id": "deep-144-31",
+   "mds": [
+    "0.196764",
+    "-0.0611434"
+   ],
+   "seed": 31,
+   "width": 144
+  },
+  {
+   "drift_rms": "0.0324769",
+   "family": "deep",
+   "id": "deep-144-41",
+   "mds": [
+    "0.127044",
+    "0.0696876"
+   ],
+   "seed": 41,
+   "width": 144
+  },
+  {
+   "drift_rms": "0.0240978",
+   "family": "deep",
+   "id": "deep-256-51",
+   "mds": [
+    "0.0751691",
+    "-0.137143"
+   ],
+   "seed": 51,
+   "width": 256
+  },
+  {
+   "drift_rms": "0.0274685",
+   "family": "deep",
+   "id": "deep-256-61",
+   "mds": [
+    "0.0984675",
+    "-0.0841093"
+   ],
+   "seed": 61,
+   "width": 256
+  },
+  {
+   "drift_rms": "0.0288288",
+   "family": "deep",
+   "id": "deep-256-71",
+   "mds": [
+    "0.115962",
+    "0.173654"
+   ],
+   "seed": 71,
+   "width": 256
+  },
+  {
+   "drift_rms": "0.0107191",
+   "family": "deep",
+   "id": "deep-1024-51",
+   "mds": [
+    "0.0177419",
+    "-0.214178"
+   ],
+   "seed": 51,
+   "width": 1024
+  },
+  {
+   "drift_rms": "0.00956956",
+   "family": "deep",
+   "id": "deep-1024-61",
+   "mds": [
+    "0.06282",
+    "-0.128963"
+   ],
+   "seed": 61,
+   "width": 1024
+  },
+  {
+   "drift_rms": "0.0130665",
+   "family": "deep",
+   "id": "deep-1024-71",
+   "mds": [
+    "0.0318138",
+    "0.237973"
+   ],
+   "seed": 71,
+   "width": 1024
+  },
+  {
+   "drift_rms": "0.00114035",
+   "family": "gated",
+   "id": "gated-384-81",
+   "mds": [
+    "-0.095083",
+    "0.0106919"
+   ],
+   "seed": 81,
+   "width": 384
+  },
+  {
+   "drift_rms": "0.00111336",
+   "family": "gated",
+   "id": "gated-384-91",
+   "mds": [
+    "-0.0870558",
+    "-0.0150174"
+   ],
+   "seed": 91,
+   "width": 384
+  },
+  {
+   "drift_rms": "0.00115068",
+   "family": "gated",
+   "id": "gated-384-101",
+   "mds": [
+    "-0.0867604",
+    "0.0153877"
+   ],
+   "seed": 101,
+   "width": 384
+  },
+  {
+   "drift_rms": "8.87714e-05",
+   "family": "gated",
+   "id": "gated-1536-81",
+   "mds": [
+    "-0.119148",
+    "0.00763244"
+   ],
+   "seed": 81,
+   "width": 1536
+  },
+  {
+   "drift_rms": "9.31022e-05",
+   "family": "gated",
+   "id": "gated-1536-91",
+   "mds": [
+    "-0.127006",
+    "-0.000956183"
+   ],
+   "seed": 91,
+   "width": 1536
+  },
+  {
+   "drift_rms": "8.93557e-05",
+   "family": "gated",
+   "id": "gated-1536-101",
+   "mds": [
+    "-0.114448",
+    "0.00288582"
+   ],
+   "seed": 101,
+   "width": 1536
+  },
+  {
+   "drift_rms": "0.00814453",
+   "family": "shallow",
+   "id": "shallow-48-31",
+   "mds": [
+    "-0.00521733",
+    "-0.0107944"
+   ],
+   "seed": 31,
+   "width": 48
+  },
+  {
+   "drift_rms": "0.00932526",
+   "family": "shallow",
+   "id": "shallow-48-41",
+   "mds": [
+    "-0.00992246",
+    "0.0210479"
+   ],
+   "seed": 41,
+   "width": 48
+  },
+  {
+   "drift_rms": "0.00355172",
+   "family": "shallow",
+   "id": "shallow-96-31",
+   "mds": [
+    "-0.0613165",
+    "0.00954329"
+   ],
+   "seed": 31,
+   "width": 96
+  },
+  {
+   "drift_rms": "0.0034668",
+   "family": "shallow",
+   "id": "shallow-96-41",
+   "mds": [
+    "-0.0646988",
+    "0.0359926"
+   ],
+   "seed": 41,
+   "width": 96
+  },
+  {
+   "drift_rms": "0.0021047",
+   "family": "shallow",
+   "id": "shallow-144-31",
+   "mds": [
+    "-0.119824",
+    "0.0272944"
+   ],
+   "seed": 31,
+   "width": 144
+  },
+  {
+   "drift_rms": "0.00213866",
+   "family": "shallow",
+   "id": "shallow-144-41",
+   "mds": [
+    "-0.111664",
+    "0.0221629"
+   ],
+   "seed": 41,
+   "width": 144
+  },
+  {
+   "drift_rms": "0.000653574",
+   "family": "shallow",
+   "id": "shallow-256-51",
+   "mds": [
+    "-0.0959054",
+    "-0.0323015"
+   ],
+   "seed": 51,
+   "width": 256
+  },
+  {
+   "drift_rms": "0.00064348",
+   "family": "shallow",
+   "id": "shallow-256-61",
+   "mds": [
+    "-0.100405",
+    "-0.00346587"
+   ],
+   "seed": 61,
+   "width": 256
+  },
+  {
+   "drift_rms": "0.000744323",
+   "family": "shallow",
+   "id": "shallow-256-71",
+   "mds": [
+    "-0.0747956",
+    "0.014172"
+   ],
+   "seed": 71,
+   "width": 256
+  },
+  {
+   "drift_rms": "4.63274e-05",
+   "family": "shallow",
+   "id": "shallow-1024-51",
+   "mds": [
+    "-0.104367",
+    "-0.0152942"
+   ],
+   "seed": 51,
+   "width": 1024
+  },
+  {
+   "drift_rms": "4.27299e-05",
+   "family": "shallow",
+   "id": "shallow-1024-61",
+   "mds": [
+    "-0.110765",
+    "-0.00193312"
+   ],
+   "seed": 61,
+   "width": 1024
+  },
+  {
+   "drift_rms": "4.27896e-05",
+   "family": "shallow",
+   "id": "shallow-1024-71",
+   "mds": [
+    "-0.0894476",
+    "-0.010486"
+   ],
+   "seed": 71,
+   "width": 1024
+  }
+ ],
+ "cross_family_distance": {
+  "deep~shallow": {
+   "grows": false,
+   "means": [
+    "0.295556",
+    "0.268715",
+    "0.3109",
+    "0.287822",
+    "0.323252"
+   ],
+   "n": [
+    4,
+    4,
+    4,
+    9,
+    9
+   ],
+   "not_grows": false,
+   "not_shrinks": true,
+   "robust_max": "0.0589901",
+   "robust_min": "0.00459766",
+   "shrinks": false,
+   "slope": "0.0365824",
+   "threshold": "0.05",
+   "widths": [
+    48,
+    96,
+    144,
+    256,
+    1024
+   ]
+  }
+ },
+ "dimension": [
+  {
+   "ambient": 24,
+   "id": "deep-48-31",
+   "numerical_rank": 23,
+   "participation_ratio": "4.2512",
+   "twonn": "5.75968"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-48-41",
+   "numerical_rank": 23,
+   "participation_ratio": "4.66337",
+   "twonn": "5.18235"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-96-31",
+   "numerical_rank": 23,
+   "participation_ratio": "4.61926",
+   "twonn": "5.60035"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-96-41",
+   "numerical_rank": 23,
+   "participation_ratio": "5.06338",
+   "twonn": "5.3584"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-144-31",
+   "numerical_rank": 23,
+   "participation_ratio": "4.51583",
+   "twonn": "5.30646"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-144-41",
+   "numerical_rank": 23,
+   "participation_ratio": "5.12067",
+   "twonn": "5.31132"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-256-51",
+   "numerical_rank": 23,
+   "participation_ratio": "4.93502",
+   "twonn": "4.92615"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-256-61",
+   "numerical_rank": 23,
+   "participation_ratio": "4.71015",
+   "twonn": "5.13011"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-256-71",
+   "numerical_rank": 23,
+   "participation_ratio": "4.58175",
+   "twonn": "5.20512"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-1024-51",
+   "numerical_rank": 23,
+   "participation_ratio": "4.56647",
+   "twonn": "4.51963"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-1024-61",
+   "numerical_rank": 23,
+   "participation_ratio": "4.33236",
+   "twonn": "5.06261"
+  },
+  {
+   "ambient": 24,
+   "id": "deep-1024-71",
+   "numerical_rank": 23,
+   "participation_ratio": "4.25172",
+   "twonn": "5.72012"
+  },
+  {
+   "ambient": 24,
+   "id": "gated-384-81",
+   "numerical_rank": 23,
+   "participation_ratio": "5.90773",
+   "twonn": "5.03129"
+  },
+  {
+   "ambient": 24,
+   "id": "gated-384-91",
+   "numerical_rank": 23,
+   "participation_ratio": "5.94295",
+   "twonn": "4.93067"
+  },
+  {
+   "ambient": 24,
+   "id": "gated-384-101",
+   "numerical_rank": 23,
+   "participation_ratio": "5.92296",
+   "twonn": "4.99191"
+  },
+  {
+   "ambient": 24,
+   "id": "gated-1536-81",
+   "numerical_rank": 23,
+   "participation_ratio": "5.94648",
+   "twonn": "5.07994"
+  },
+  {
+   "ambient": 24,
+   "id": "gated-1536-91",
+   "numerical_rank": 23,
+   "participation_ratio": "5.97548",
+   "twonn": "4.98351"
+  },
+  {
+   "ambient": 24,
+   "id": "gated-1536-101",
+   "numerical_rank": 23,
+   "participation_ratio": "6.02032",
+   "twonn": "4.95573"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-48-31",
+   "numerical_rank": 23,
+   "participation_ratio": "5.53233",
+   "twonn": "5.20349"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-48-41",
+   "numerical_rank": 23,
+   "participation_ratio": "5.64438",
+   "twonn": "4.93454"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-96-31",
+   "numerical_rank": 23,
+   "participation_ratio": "5.72736",
+   "twonn": "5.08409"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-96-41",
+   "numerical_rank": 23,
+   "participation_ratio": "5.6338",
+   "twonn": "5.21643"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-144-31",
+   "numerical_rank": 23,
+   "participation_ratio": "5.69292",
+   "twonn": "4.87308"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-144-41",
+   "numerical_rank": 23,
+   "participation_ratio": "5.60814",
+   "twonn": "5.0515"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-256-51",
+   "numerical_rank": 23,
+   "participation_ratio": "5.81955",
+   "twonn": "4.92755"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-256-61",
+   "numerical_rank": 23,
+   "participation_ratio": "5.69413",
+   "twonn": "4.9499"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-256-71",
+   "numerical_rank": 23,
+   "participation_ratio": "5.66416",
+   "twonn": "4.90241"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-1024-51",
+   "numerical_rank": 23,
+   "participation_ratio": "5.76989",
+   "twonn": "4.92482"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-1024-61",
+   "numerical_rank": 23,
+   "participation_ratio": "5.74287",
+   "twonn": "4.87986"
+  },
+  {
+   "ambient": 24,
+   "id": "shallow-1024-71",
+   "numerical_rank": 23,
+   "participation_ratio": "5.72167",
+   "twonn": "4.96758"
+  }
+ ],
+ "distance": {
+  "bw_procrustes_max_abs_gap": "1.59505e-06",
+  "definition": "Procrustes distance between centred unit-norm base clouds = Bures-Wasserstein on trace-one Grams",
+  "ids": [
+   "deep-48-31",
+   "deep-48-41",
+   "deep-96-31",
+   "deep-96-41",
+   "deep-144-31",
+   "deep-144-41",
+   "deep-256-51",
+   "deep-256-61",
+   "deep-256-71",
+   "deep-1024-51",
+   "deep-1024-61",
+   "deep-1024-71",
+   "gated-384-81",
+   "gated-384-91",
+   "gated-384-101",
+   "gated-1536-81",
+   "gated-1536-91",
+   "gated-1536-101",
+   "shallow-48-31",
+   "shallow-48-41",
+   "shallow-96-31",
+   "shallow-96-41",
+   "shallow-144-31",
+   "shallow-144-41",
+   "shallow-256-51",
+   "shallow-256-61",
+   "shallow-256-71",
+   "shallow-1024-51",
+   "shallow-1024-61",
+   "shallow-1024-71"
+  ],
+  "matrix": [
+   [
+    "0",
+    "0.168256",
+    "0.11748",
+    "0.214156",
+    "0.137444",
+    "0.235302",
+    "0.302774",
+    "0.288114",
+    "0.318175",
+    "0.409785",
+    "0.357011",
+    "0.417358",
+    "0.383871",
+    "0.372087",
+    "0.36659",
+    "0.402322",
+    "0.40721",
+    "0.394004",
+    "0.295105",
+    "0.309853",
+    "0.350145",
+    "0.352939",
+    "0.406524",
+    "0.399709",
+    "0.385112",
+    "0.387344",
+    "0.367369",
+    "0.388991",
+    "0.394062",
+    "0.374717"
+   ],
+   [
+    "0.168256",
+    "0",
+    "0.180024",
+    "0.124773",
+    "0.193201",
+    "0.157354",
+    "0.309792",
+    "0.291916",
+    "0.247139",
+    "0.410381",
+    "0.369068",
+    "0.357216",
+    "0.362956",
+    "0.358269",
+    "0.354956",
+    "0.38266",
+    "0.387686",
+    "0.375993",
+    "0.293663",
+    "0.283603",
+    "0.332189",
+    "0.330571",
+    "0.3854",
+    "0.372941",
+    "0.358592",
+    "0.372805",
+    "0.347196",
+    "0.364121",
+    "0.374516",
+    "0.358572"
+   ],
+   [
+    "0.11748",
+    "0.180024",
+    "0",
+    "0.178621",
+    "0.0890104",
+    "0.188089",
+    "0.275062",
+    "0.236928",
+    "0.295199",
+    "0.379442",
+    "0.311351",
+    "0.38913",
+    "0.319674",
+    "0.307155",
+    "0.298979",
+    "0.331965",
+    "0.339451",
+    "0.327585",
+    "0.216332",
+    "0.242381",
+    "0.280955",
+    "0.279531",
+    "0.338235",
+    "0.327032",
+    "0.321237",
+    "0.324763",
+    "0.294179",
+    "0.316815",
+    "0.322616",
+    "0.298515"
+   ],
+   [
+    "0.214156",
+    "0.124773",
+    "0.178621",
+    "0",
+    "0.19573",
+    "0.0691765",
+    "0.285064",
+    "0.25833",
+    "0.218823",
+    "0.381713",
+    "0.333642",
+    "0.305461",
+    "0.282908",
+    "0.28659",
+    "0.280029",
+    "0.302754",
+    "0.311405",
+    "0.301677",
+    "0.231069",
+    "0.206411",
+    "0.265866",
+    "0.248509",
+    "0.31118",
+    "0.294917",
+    "0.287797",
+    "0.29594",
+    "0.270378",
+    "0.290611",
+    "0.296501",
+    "0.278609"
+   ],
+   [
+    "0.137444",
+    "0.193201",
+    "0.0890104",
+    "0.19573",
+    "0",
+    "0.195765",
+    "0.244531",
+    "0.236998",
+    "0.304367",
+    "0.342412",
+    "0.29809",
+    "0.40319",
+    "0.327145",
+    "0.318446",
+    "0.309733",
+    "0.337876",
+    "0.345445",
+    "0.33272",
+    "0.236642",
+    "0.261779",
+    "0.289644",
+    "0.298974",
+    "0.352151",
+    "0.339308",
+    "0.324702",
+    "0.332678",
+    "0.300903",
+    "0.320955",
+    "0.329898",
+    "0.301588"
+   ],
+   [
+    "0.235302",
+    "0.157354",
+    "0.188089",
+    "0.0691765",
+    "0.195765",
+    "0",
+    "0.281434",
+    "0.252427",
+    "0.200754",
+    "0.375457",
+    "0.321842",
+    "0.28553",
+    "0.256089",
+    "0.266051",
+    "0.253901",
+    "0.275225",
+    "0.285647",
+    "0.274162",
+    "0.214739",
+    "0.184343",
+    "0.241748",
+    "0.224952",
+    "0.285797",
+    "0.266345",
+    "0.268231",
+    "0.270454",
+    "0.238672",
+    "0.265087",
+    "0.270024",
+    "0.249206"
+   ],
+   [
+    "0.302774",
+    "0.309792",
+    "0.275062",
+    "0.285064",
+    "0.244531",
+    "0.281434",
+    "0",
+    "0.290586",
+    "0.337764",
+    "0.143685",
+    "0.331726",
+    "0.406053",
+    "0.285431",
+    "0.278265",
+    "0.292623",
+    "0.301883",
+    "0.299955",
+    "0.297356",
+    "0.257568",
+    "0.285078",
+    "0.274818",
+    "0.296441",
+    "0.310155",
+    "0.311181",
+    "0.26578",
+    "0.284959",
+    "0.267876",
+    "0.274317",
+    "0.28892",
+    "0.262175"
+   ],
+   [
+    "0.288114",
+    "0.291916",
+    "0.236928",
+    "0.25833",
+    "0.236998",
+    "0.252427",
+    "0.290586",
+    "0",
+    "0.324597",
+    "0.35204",
+    "0.126596",
+    "0.396194",
+    "0.296982",
+    "0.260025",
+    "0.285935",
+    "0.305841",
+    "0.301264",
+    "0.300553",
+    "0.229899",
+    "0.235814",
+    "0.264995",
+    "0.271062",
+    "0.308223",
+    "0.300798",
+    "0.285239",
+    "0.270216",
+    "0.278133",
+    "0.282931",
+    "0.288152",
+    "0.277797"
+   ],
+   [
+    "0.318175",
+    "0.247139",
+    "0.295199",
+    "0.218823",
+    "0.304367",
+    "0.200754",
+    "0.337764",
+    "0.324597",
+    "0",
+    "0.427075",
+    "0.387403",
+    "0.146121",
+    "0.310464",
+    "0.314662",
+    "0.305704",
+    "0.326832",
+    "0.332175",
+    "0.325408",
+    "0.288583",
+    "0.279415",
+    "0.282675",
+    "0.288347",
+    "0.314304",
+    "0.323532",
+    "0.335638",
+    "0.318055",
+    "0.284502",
+    "0.323247",
+    "0.32456",
+    "0.310678"
+   ],
+   [
+    "0.409785",
+    "0.410381",
+    "0.379442",
+    "0.381713",
+    "0.342412",
+    "0.375457",
+    "0.143685",
+    "0.35204",
+    "0.427075",
+    "0",
+    "0.363545",
+    "0.474788",
+    "0.333004",
+    "0.321429",
+    "0.347359",
+    "0.340276",
+    "0.337991",
+    "0.340238",
+    "0.334086",
+    "0.349083",
+    "0.322572",
+    "0.361364",
+    "0.351273",
+    "0.363739",
+    "0.29777",
+    "0.339801",
+    "0.324123",
+    "0.314434",
+    "0.342099",
+    "0.313255"
+   ],
+   [
+    "0.357011",
+    "0.369068",
+    "0.311351",
+    "0.333642",
+    "0.29809",
+    "0.321842",
+    "0.331726",
+    "0.126596",
+    "0.387403",
+    "0.363545",
+    "0",
+    "0.438009",
+    "0.325593",
+    "0.291665",
+    "0.32111",
+    "0.328649",
+    "0.325054",
+    "0.329624",
+    "0.281477",
+    "0.287665",
+    "0.302117",
+    "0.309831",
+    "0.339692",
+    "0.328964",
+    "0.311277",
+    "0.304443",
+    "0.311303",
+    "0.307156",
+    "0.316036",
+    "0.30648"
+   ],
+   [
+    "0.417358",
+    "0.357216",
+    "0.38913",
+    "0.305461",
+    "0.40319",
+    "0.28553",
+    "0.406053",
+    "0.396194",
+    "0.146121",
+    "0.474788",
+    "0.438009",
+    "0",
+    "0.324656",
+    "0.334883",
+    "0.324572",
+    "0.332951",
+    "0.340102",
+    "0.341137",
+    "0.333837",
+    "0.314022",
+    "0.307174",
+    "0.303744",
+    "0.314248",
+    "0.332892",
+    "0.353779",
+    "0.333632",
+    "0.303139",
+    "0.339281",
+    "0.341841",
+    "0.328686"
+   ],
+   [
+    "0.383871",
+    "0.362956",
+    "0.319674",
+    "0.282908",
+    "0.327145",
+    "0.256089",
+    "0.285431",
+    "0.296982",
+    "0.310464",
+    "0.333004",
+    "0.325593",
+    "0.324656",
+    "0",
+    "0.101007",
+    "0.0849495",
+    "0.0761963",
+    "0.0843459",
+    "0.0867582",
+    "0.184719",
+    "0.159685",
+    "0.152324",
+    "0.136795",
+    "0.157392",
+    "0.138856",
+    "0.142698",
+    "0.143109",
+    "0.134503",
+    "0.131482",
+    "0.138964",
+    "0.124463"
+   ],
+   [
+    "0.372087",
+    "0.358269",
+    "0.307155",
+    "0.28659",
+    "0.318446",
+    "0.266051",
+    "0.278265",
+    "0.260025",
+    "0.314662",
+    "0.321429",
+    "0.291665",
+    "0.334883",
+    "0.101007",
+    "0",
+    "0.0862061",
+    "0.100753",
+    "0.0786393",
+    "0.0868225",
+    "0.15555",
+    "0.154243",
+    "0.130294",
+    "0.139267",
+    "0.139716",
+    "0.149211",
+    "0.130298",
+    "0.13296",
+    "0.134896",
+    "0.122668",
+    "0.134418",
+    "0.130599"
+   ],
+   [
+    "0.36659",
+    "0.354956",
+    "0.298979",
+    "0.280029",
+    "0.309733",
+    "0.253901",
+    "0.292623",
+    "0.285935",
+    "0.305704",
+    "0.347359",
+    "0.32111",
+    "0.324572",
+    "0.0849495",
+    "0.0862061",
+    "0",
+    "0.0728317",
+    "0.0750441",
+    "0.0585751",
+    "0.153646",
+    "0.150111",
+    "0.12879",
+    "0.121137",
+    "0.138171",
+    "0.133484",
+    "0.149301",
+    "0.140142",
+    "0.126863",
+    "0.123019",
+    "0.127633",
+    "0.118655"
+   ],
+   [
+    "0.402322",
+    "0.38266",
+    "0.331965",
+    "0.302754",
+    "0.337876",
+    "0.275225",
+    "0.301883",
+    "0.305841",
+    "0.326832",
+    "0.340276",
+    "0.328649",
+    "0.332951",
+    "0.0761963",
+    "0.100753",
+    "0.0728317",
+    "0",
+    "0.0564326",
+    "0.0557484",
+    "0.179114",
+    "0.171713",
+    "0.138341",
+    "0.131126",
+    "0.13649",
+    "0.128774",
+    "0.13252",
+    "0.142303",
+    "0.119512",
+    "0.10902",
+    "0.120209",
+    "0.106517"
+   ],
+   [
+    "0.40721",
+    "0.387686",
+    "0.339451",
+    "0.311405",
+    "0.345445",
+    "0.285647",
+    "0.299955",
+    "0.301264",
+    "0.332175",
+    "0.337991",
+    "0.325054",
+    "0.340102",
+    "0.0843459",
+    "0.0786393",
+    "0.0750441",
+    "0.0564326",
+    "0",
+    "0.0469811",
+    "0.176203",
+    "0.175473",
+    "0.136918",
+    "0.136448",
+    "0.127702",
+    "0.123373",
+    "0.126743",
+    "0.128643",
+    "0.124016",
+    "0.103025",
+    "0.11423",
+    "0.111543"
+   ],
+   [
+    "0.394004",
+    "0.375993",
+    "0.327585",
+    "0.301677",
+    "0.33272",
+    "0.274162",
+    "0.297356",
+    "0.300553",
+    "0.325408",
+    "0.340238",
+    "0.329624",
+    "0.341137",
+    "0.0867582",
+    "0.0868225",
+    "0.0585751",
+    "0.0557484",
+    "0.0469811",
+    "0",
+    "0.171528",
+    "0.169486",
+    "0.133667",
+    "0.133721",
+    "0.133768",
+    "0.129312",
+    "0.133324",
+    "0.13081",
+    "0.124384",
+    "0.108477",
+    "0.115342",
+    "0.112775"
+   ],
+   [
+    "0.295105",
+    "0.293663",
+    "0.216332",
+    "0.231069",
+    "0.236642",
+    "0.214739",
+    "0.257568",
+    "0.229899",
+    "0.288583",
+    "0.334086",
+    "0.281477",
+    "0.333837",
+    "0.184719",
+    "0.15555",
+    "0.153646",
+    "0.179114",
+    "0.176203",
+    "0.171528",
+    "0",
+    "0.134639",
+    "0.12157",
+    "0.122196",
+    "0.16013",
+    "0.160933",
+    "0.165171",
+    "0.166432",
+    "0.138087",
+    "0.14391",
+    "0.14807",
+    "0.130927"
+   ],
+   [
+    "0.309853",
+    "0.283603",
+    "0.242381",
+    "0.206411",
+    "0.261779",
+    "0.184343",
+    "0.285078",
+    "0.235814",
+    "0.279415",
+    "0.349083",
+    "0.287665",
+    "0.314022",
+    "0.159685",
+    "0.154243",
+    "0.150111",
+    "0.171713",
+    "0.175473",
+    "0.169486",
+    "0.134639",
+    "0",
+    "0.133142",
+    "0.110073",
+    "0.1699",
+    "0.148687",
+    "0.14817",
+    "0.155958",
+    "0.158295",
+    "0.147412",
+    "0.163029",
+    "0.146915"
+   ],
+   [
+    "0.350145",
+    "0.332189",
+    "0.280955",
+    "0.265866",
+    "0.289644",
+    "0.241748",
+    "0.274818",
+    "0.264995",
+    "0.282675",
+    "0.322572",
+    "0.302117",
+    "0.307174",
+    "0.152324",
+    "0.130294",
+    "0.12879",
+    "0.138341",
+    "0.136918",
+    "0.133667",
+    "0.12157",
+    "0.133142",
+    "0",
+    "0.111631",
+    "0.0965987",
+    "0.132944",
+    "0.116367",
+    "0.134711",
+    "0.118978",
+    "0.100231",
+    "0.120225",
+    "0.101206"
+   ],
+   [
+    "0.352939",
+    "0.330571",
+    "0.279531",
+    "0.248509",
+    "0.298974",
+    "0.224952",
+    "0.296441",
+    "0.271062",
+    "0.288347",
+    "0.361364",
+    "0.309831",
+    "0.303744",
+    "0.136795",
+    "0.139267",
+    "0.121137",
+    "0.131126",
+    "0.136448",
+    "0.133721",
+    "0.122196",
+    "0.110073",
+    "0.111631",
+    "0",
+    "0.126428",
+    "0.0896443",
+    "0.131009",
+    "0.11563",
+    "0.116174",
+    "0.10074",
+    "0.0990114",
+    "0.0928961"
+   ],
+   [
+    "0.406524",
+    "0.3854",
+    "0.338235",
+    "0.31118",
+    "0.352151",
+    "0.285797",
+    "0.310155",
+    "0.308223",
+    "0.314304",
+    "0.351273",
+    "0.339692",
+    "0.314248",
+    "0.157392",
+    "0.139716",
+    "0.138171",
+    "0.13649",
+    "0.127702",
+    "0.133768",
+    "0.16013",
+    "0.1699",
+    "0.0965987",
+    "0.126428",
+    "0",
+    "0.119383",
+    "0.126977",
+    "0.126036",
+    "0.111695",
+    "0.103492",
+    "0.10125",
+    "0.10855"
+   ],
+   [
+    "0.399709",
+    "0.372941",
+    "0.327032",
+    "0.294917",
+    "0.339308",
+    "0.266345",
+    "0.311181",
+    "0.300798",
+    "0.323532",
+    "0.363739",
+    "0.328964",
+    "0.332892",
+    "0.138856",
+    "0.149211",
+    "0.133484",
+    "0.128774",
+    "0.123373",
+    "0.129312",
+    "0.160933",
+    "0.148687",
+    "0.132944",
+    "0.0896443",
+    "0.119383",
+    "0",
+    "0.117894",
+    "0.109258",
+    "0.125633",
+    "0.0788529",
+    "0.0856967",
+    "0.0916087"
+   ],
+   [
+    "0.385112",
+    "0.358592",
+    "0.321237",
+    "0.287797",
+    "0.324702",
+    "0.268231",
+    "0.26578",
+    "0.285239",
+    "0.335638",
+    "0.29777",
+    "0.311277",
+    "0.353779",
+    "0.142698",
+    "0.130298",
+    "0.149301",
+    "0.13252",
+    "0.126743",
+    "0.133324",
+    "0.165171",
+    "0.14817",
+    "0.116367",
+    "0.131009",
+    "0.126977",
+    "0.117894",
+    "0",
+    "0.115939",
+    "0.136998",
+    "0.0738353",
+    "0.106882",
+    "0.101085"
+   ],
+   [
+    "0.387344",
+    "0.372805",
+    "0.324763",
+    "0.29594",
+    "0.332678",
+    "0.270454",
+    "0.284959",
+    "0.270216",
+    "0.318055",
+    "0.339801",
+    "0.304443",
+    "0.333632",
+    "0.143109",
+    "0.13296",
+    "0.140142",
+    "0.142303",
+    "0.128643",
+    "0.13081",
+    "0.166432",
+    "0.155958",
+    "0.134711",
+    "0.11563",
+    "0.126036",
+    "0.109258",
+    "0.115939",
+    "0",
+    "0.130382",
+    "0.106628",
+    "0.0798448",
+    "0.100722"
+   ],
+   [
+    "0.367369",
+    "0.347196",
+    "0.294179",
+    "0.270378",
+    "0.300903",
+    "0.238672",
+    "0.267876",
+    "0.278133",
+    "0.284502",
+    "0.324123",
+    "0.311303",
+    "0.303139",
+    "0.134503",
+    "0.134896",
+    "0.126863",
+    "0.119512",
+    "0.124016",
+    "0.124384",
+    "0.138087",
+    "0.158295",
+    "0.118978",
+    "0.116174",
+    "0.111695",
+    "0.125633",
+    "0.136998",
+    "0.130382",
+    "0",
+    "0.0960446",
+    "0.094449",
+    "0.0776679"
+   ],
+   [
+    "0.388991",
+    "0.364121",
+    "0.316815",
+    "0.290611",
+    "0.320955",
+    "0.265087",
+    "0.274317",
+    "0.282931",
+    "0.323247",
+    "0.314434",
+    "0.307156",
+    "0.339281",
+    "0.131482",
+    "0.122668",
+    "0.123019",
+    "0.10902",
+    "0.103025",
+    "0.108477",
+    "0.14391",
+    "0.147412",
+    "0.100231",
+    "0.10074",
+    "0.103492",
+    "0.0788529",
+    "0.0738353",
+    "0.106628",
+    "0.0960446",
+    "0",
+    "0.068758",
+    "0.0627948"
+   ],
+   [
+    "0.394062",
+    "0.374516",
+    "0.322616",
+    "0.296501",
+    "0.329898",
+    "0.270024",
+    "0.28892",
+    "0.288152",
+    "0.32456",
+    "0.342099",
+    "0.316036",
+    "0.341841",
+    "0.138964",
+    "0.134418",
+    "0.127633",
+    "0.120209",
+    "0.11423",
+    "0.115342",
+    "0.14807",
+    "0.163029",
+    "0.120225",
+    "0.0990114",
+    "0.10125",
+    "0.0856967",
+    "0.106882",
+    "0.0798448",
+    "0.094449",
+    "0.068758",
+    "0",
+    "0.0673802"
+   ],
+   [
+    "0.374717",
+    "0.358572",
+    "0.298515",
+    "0.278609",
+    "0.301588",
+    "0.249206",
+    "0.262175",
+    "0.277797",
+    "0.310678",
+    "0.313255",
+    "0.30648",
+    "0.328686",
+    "0.124463",
+    "0.130599",
+    "0.118655",
+    "0.106517",
+    "0.111543",
+    "0.112775",
+    "0.130927",
+    "0.146915",
+    "0.101206",
+    "0.0928961",
+    "0.10855",
+    "0.0916087",
+    "0.101085",
+    "0.100722",
+    "0.0776679",
+    "0.0627948",
+    "0.0673802",
+    "0"
+   ]
+  ]
+ },
+ "gram_certificate": {
+  "all_bounds_positive": true,
+  "exact_gap_definition": "pairs whose largest float Gram-gap entry is re-computed in exact rational arithmetic from the stored float32/64 points (centred, trace-normalised) and is nonzero",
+  "exact_gap_witnessed_pairs": 435,
+  "min_bound": "0.016948",
+  "pairs": 435,
+  "seed_floor": {
+   "cells": {
+    "deep@1024": "0.474788",
+    "deep@144": "0.195765",
+    "deep@256": "0.337764",
+    "deep@48": "0.168256",
+    "deep@96": "0.178621",
+    "gated@1536": "0.0564326",
+    "gated@384": "0.101007",
+    "shallow@1024": "0.068758",
+    "shallow@144": "0.119383",
+    "shallow@256": "0.136998",
+    "shallow@48": "0.134639",
+    "shallow@96": "0.111631"
+   },
+   "certified_above_floor": 0,
+   "certified_below_floor": 288,
+   "cross_family_pairs": 288,
+   "definition": "cell floor = largest achieved Procrustes residual between two seeds of one family and width; a cross-family pair is compared with the larger floor of its two cells. 'certified' uses the Gram certificate (a Lean-backed lower bound on every rotation's residual); 'measured' uses the float SVD optimum, which is not certified. Every comparison needs a margin of 1e-9 relative plus 1e-12 absolute, so a count never rests on a float tie; pairs inside the margin count as neither above nor below",
+   "equal_width": {
+    "deep~shallow@1024": {
+     "certified_above": 0,
+     "measured_above": 0,
+     "measured_below": 9,
+     "pairs": 9
+    },
+    "deep~shallow@144": {
+     "certified_above": 0,
+     "measured_above": 4,
+     "measured_below": 0,
+     "pairs": 4
+    },
+    "deep~shallow@256": {
+     "certified_above": 0,
+     "measured_above": 0,
+     "measured_below": 9,
+     "pairs": 9
+    },
+    "deep~shallow@48": {
+     "certified_above": 0,
+     "measured_above": 4,
+     "measured_below": 0,
+     "pairs": 4
+    },
+    "deep~shallow@96": {
+     "certified_above": 0,
+     "measured_above": 4,
+     "measured_below": 0,
+     "pairs": 4
+    }
+   },
+   "measured_above_floor": 166
+  },
+  "tightness_max": "0.422207",
+  "tightness_median": "0.364603",
+  "tightness_min": "0.181163",
+  "violations": 0
+ },
+ "mds": {
+  "most_negative": "7.07948e-18",
+  "top_eigenvalues": [
+   "0.435915",
+   "0.196898",
+   "0.111371",
+   "0.084738"
+  ],
+  "trace_positive_share_2d": "0.641445"
+ },
+ "schema": "knowledge.geometry-snapshot/1",
+ "scope": "toy:drift-001",
+ "seed_dispersion": {
+  "deep": {
+   "bands": [
+    {
+     "curvature": "1.2545",
+     "envelope": "estimated",
+     "interpolant_upper_log": "2.41092",
+     "linear_log_prediction": "-0.56242",
+     "prediction": "0.569829",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 4096,
+     "two_point_minimax_lower_log": "2.41091"
+    },
+    {
+     "curvature": "1.2545",
+     "envelope": "estimated",
+     "interpolant_upper_log": "7.23274",
+     "linear_log_prediction": "-0.270225",
+     "prediction": "0.763208",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 16384,
+     "two_point_minimax_lower_log": "7.23273"
+    }
+   ],
+   "grows": true,
+   "means": [
+    "0.168256",
+    "0.178621",
+    "0.195765",
+    "0.317649",
+    "0.425447"
+   ],
+   "n": [
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "not_grows": false,
+   "not_shrinks": true,
+   "robust_max": "0.378969",
+   "robust_min": "0.322213",
+   "shrinks": false,
+   "slope": "0.336243",
+   "threshold": "0.05",
+   "widths": [
+    48,
+    96,
+    144,
+    256,
+    1024
+   ]
+  },
+  "gated": {
+   "bands": [
+    {
+     "curvature": null,
+     "envelope": "not_estimated",
+     "linear_log_prediction": "-3.31601",
+     "prediction": "0.0362972",
+     "status": "not_estimated: fewer than three widths, so no curvature estimate, no envelope and no error bar was established; T3b none (no finite bar) applies only if the admissible curves have unbounded curvature",
+     "target_width": 4096
+    },
+    {
+     "curvature": null,
+     "envelope": "not_estimated",
+     "linear_log_prediction": "-3.85249",
+     "prediction": "0.0212268",
+     "status": "not_estimated: fewer than three widths, so no curvature estimate, no envelope and no error bar was established; T3b none (no finite bar) applies only if the admissible curves have unbounded curvature",
+     "target_width": 16384
+    }
+   ],
+   "grows": false,
+   "means": [
+    "0.090721",
+    "0.053054"
+   ],
+   "n": [
+    3,
+    3
+   ],
+   "not_grows": true,
+   "not_shrinks": false,
+   "robust_max": "-0.295039",
+   "robust_min": "-0.552154",
+   "shrinks": true,
+   "slope": "-0.386987",
+   "threshold": "0.05",
+   "widths": [
+    384,
+    1536
+   ]
+  },
+  "shallow": {
+   "bands": [
+    {
+     "curvature": "0.793604",
+     "envelope": "estimated",
+     "interpolant_upper_log": "1.52516",
+     "linear_log_prediction": "-3.3693",
+     "prediction": "0.0344138",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 4096,
+     "two_point_minimax_lower_log": "1.52515"
+    },
+    {
+     "curvature": "0.793604",
+     "envelope": "estimated",
+     "interpolant_upper_log": "4.57548",
+     "linear_log_prediction": "-4.0252",
+     "prediction": "0.0178599",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 16384,
+     "two_point_minimax_lower_log": "4.57547"
+    }
+   ],
+   "grows": false,
+   "means": [
+    "0.134639",
+    "0.111631",
+    "0.119383",
+    "0.127773",
+    "0.066311"
+   ],
+   "n": [
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "not_grows": true,
+   "not_shrinks": false,
+   "robust_max": "-0.0253702",
+   "robust_min": "-0.241361",
+   "shrinks": false,
+   "slope": "-0.210372",
+   "threshold": "0.05",
+   "widths": [
+    48,
+    96,
+    144,
+    256,
+    1024
+   ]
+  }
+ },
+ "source": {
+  "checkpoints": {
+   "deep-1024-51": "d8ce8e1db8c2009fb5de36effcf793488e935a07129d7cbbe0ea35f7557c8297",
+   "deep-1024-61": "d5a56588571dc3655c4ad11c42b53e24aed87d9c1116461d51ce44e80d707d04",
+   "deep-1024-71": "f2afa3b525e93d0761efb05332f72558da69def34e227ea3e9f361b5498b07f9",
+   "deep-144-31": "a546fbd6cbb0fc67020cd1c43d8ec665f6789726f51884db19ffbc8aa24a6ec2",
+   "deep-144-41": "3045ca51f3be807b13126112b0711b5130bf589833cb99922e05d418c4cd25dd",
+   "deep-256-51": "f2e5fce18876840f9d43dfa7ce8dfa3e42a063e12821894a76930488da361532",
+   "deep-256-61": "300fccb71da8a4746968244b1bb2f20c240dc918030b5264faf16e43ea574c13",
+   "deep-256-71": "22be00b495dee1cc2ccee726099153b7afc76ba8f6050c8deb5063b72b0d308a",
+   "deep-48-31": "38851a09e71fa030bd93046ca042246d71d1841abedf396a276a0edda7e29093",
+   "deep-48-41": "2063e3e5eb6eac277ba8c5a44f42f8dcbce3a8291054154ca73383faf6008985",
+   "deep-96-31": "ef18dc8cc555986475c394eb9b1dbaf979b9afa5fc9599bb9aa786aef8c9982c",
+   "deep-96-41": "f6e19d6e61276ab4a71a8ff140e00487e0a9ad5286d6c3ddfa292d9e8de592f5",
+   "gated-1536-101": "f344e9c31d6b3b24c5d0a354ad259f726ff017ef4b3b496797dc5ab7d852b68a",
+   "gated-1536-81": "14972ae38aa02e6c4ebf95b0950e9a3fd3217c77a645d8c9b9210ce1ba564eff",
+   "gated-1536-91": "b24887b09bb994473902d74089a23ad28fa1c550692192e073f6aa3e3453fba3",
+   "gated-384-101": "89f7cc6d111a9897c2e64cf68b9359b8b32979052ddb41137218e0ef7f22e6ac",
+   "gated-384-81": "0379d1f1a0cba5fcd6c332d3e320c884c10ec459b3262740d874820243a16803",
+   "gated-384-91": "538860ad7adf1329194ffe2136fad1c26dbfe69a1e6751234b5632c6d19710f4",
+   "shallow-1024-51": "23d33e8114011718fb726f58e4ac5ef35efa3a2b3b0b6398fc53b1a62f6bea43",
+   "shallow-1024-61": "d521e5abc4c07840850333039b1e9a1a60f7dfab8f1f4113e41978d47a55caf5",
+   "shallow-1024-71": "bafeafee5a50971653c43d429fd062f602018ab1ef73e1d1be9996687affb83a",
+   "shallow-144-31": "dc6c7b9e0f3171d7209f073c73da10254018ca704038f755bd5143f0e3103bc2",
+   "shallow-144-41": "16542c9d3995c94de59180efa34b1068538d6e41d903eb37990d23796624da3e",
+   "shallow-256-51": "c9a9b9a207c7b4a481c1db9f0bb77e0fe38238c32f9c1318269e7355b746e48e",
+   "shallow-256-61": "7fc65278a075e5e7a5d92281c69325ce40497bccf844dccb036cd01d037f7771",
+   "shallow-256-71": "f3e63e35351f1c77757c28f66691b6e83fc81edd56448921e4e884a52c118543",
+   "shallow-48-31": "bae1dadca54bf470b16b43d470d0f7fb2e1db3956acd6a65d8670e7bb1e78b39",
+   "shallow-48-41": "8bcbc25da001f3910a9e6b534f8295bbe470d0fb274e92c550cba1a0a7be74e1",
+   "shallow-96-31": "4074a1577049fdbd747999513bd772949dd9db16c50efaee253c57a21803b7a7",
+   "shallow-96-41": "d818a8a3f3560fd2063e8c4ea10976645feb6c0b0089e3e2914a765f7a982aa7"
+  },
+  "drift_definition": "RMS over 128 queries x 24 chart coordinates of (full_strong_+1 - full_strong_-1) points",
+  "drift_recomputation_max_abs_gap": "0",
+  "results_sha256": "6e2e8aac92345b83150e484d7c6cc15f24aefb40fb726b0d5c2c60b91d73e9e7",
+  "run": "drift-001"
+ },
+ "trajectories": {
+  "deep": [
+   {
+    "centroid": [
+     "0.252461",
+     "0.0143517"
+    ],
+    "width": 48
+   },
+   {
+    "centroid": [
+     "0.173563",
+     "0.0194784"
+    ],
+    "width": 96
+   },
+   {
+    "centroid": [
+     "0.161904",
+     "0.00427206"
+    ],
+    "width": 144
+   },
+   {
+    "centroid": [
+     "0.0965329",
+     "-0.015866"
+    ],
+    "width": 256
+   },
+   {
+    "centroid": [
+     "0.0374586",
+     "-0.0350562"
+    ],
+    "width": 1024
+   }
+  ],
+  "gated": [
+   {
+    "centroid": [
+     "-0.0896331",
+     "0.00368738"
+    ],
+    "width": 384
+   },
+   {
+    "centroid": [
+     "-0.1202",
+     "0.00318736"
+    ],
+    "width": 1536
+   }
+  ],
+  "shallow": [
+   {
+    "centroid": [
+     "-0.0075699",
+     "0.00512676"
+    ],
+    "width": 48
+   },
+   {
+    "centroid": [
+     "-0.0630077",
+     "0.0227679"
+    ],
+    "width": 96
+   },
+   {
+    "centroid": [
+     "-0.115744",
+     "0.0247287"
+    ],
+    "width": 144
+   },
+   {
+    "centroid": [
+     "-0.0903687",
+     "-0.00719846"
+    ],
+    "width": 256
+   },
+   {
+    "centroid": [
+     "-0.101527",
+     "-0.00923777"
+    ],
+    "width": 1024
+   }
+  ]
+ },
+ "treatment_drift": {
+  "deep": {
+   "bands": [
+    {
+     "curvature": "0.387054",
+     "envelope": "estimated",
+     "interpolant_upper_log": "0.743846",
+     "linear_log_prediction": "-5.3789",
+     "prediction": "0.0046129",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 4096,
+     "two_point_minimax_lower_log": "0.743845"
+    },
+    {
+     "curvature": "0.387054",
+     "envelope": "estimated",
+     "interpolant_upper_log": "2.23154",
+     "linear_log_prediction": "-6.25864",
+     "prediction": "0.00191385",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 16384,
+     "two_point_minimax_lower_log": "2.23153"
+    }
+   ],
+   "grows": false,
+   "means": [
+    "0.0367813",
+    "0.0348147",
+    "0.0310326",
+    "0.0267984",
+    "0.0111184"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "not_grows": true,
+   "not_shrinks": false,
+   "robust_max": "-0.192125",
+   "robust_min": "-0.492785",
+   "shrinks": true,
+   "slope": "-0.402424",
+   "threshold": "0.05",
+   "widths": [
+    48,
+    96,
+    144,
+    256,
+    1024
+   ]
+  },
+  "gated": {
+   "bands": [
+    {
+     "curvature": null,
+     "envelope": "not_estimated",
+     "linear_log_prediction": "-11.1011",
+     "prediction": "1.5096e-05",
+     "status": "not_estimated: fewer than three widths, so no curvature estimate, no envelope and no error bar was established; T3b none (no finite bar) applies only if the admissible curves have unbounded curvature",
+     "target_width": 4096
+    },
+    {
+     "curvature": null,
+     "envelope": "not_estimated",
+     "linear_log_prediction": "-13.6309",
+     "prediction": "1.20271e-06",
+     "status": "not_estimated: fewer than three widths, so no curvature estimate, no envelope and no error bar was established; T3b none (no finite bar) applies only if the admissible curves have unbounded curvature",
+     "target_width": 16384
+    }
+   ],
+   "grows": false,
+   "means": [
+    "0.0011348",
+    "9.04098e-05"
+   ],
+   "n": [
+    3,
+    3
+   ],
+   "not_grows": true,
+   "not_shrinks": false,
+   "robust_max": "-1.78998",
+   "robust_min": "-1.84813",
+   "shrinks": true,
+   "slope": "-1.82491",
+   "threshold": "0.05",
+   "widths": [
+    384,
+    1536
+   ]
+  },
+  "shallow": {
+   "bands": [
+    {
+     "curvature": "1.49965",
+     "envelope": "estimated",
+     "interpolant_upper_log": "2.88205",
+     "linear_log_prediction": "-12.7722",
+     "prediction": "2.83854e-06",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 4096,
+     "two_point_minimax_lower_log": "2.88204"
+    },
+    {
+     "curvature": "1.49965",
+     "envelope": "estimated",
+     "interpolant_upper_log": "8.64614",
+     "linear_log_prediction": "-15.512",
+     "prediction": "1.83333e-07",
+     "status": "two-point minimax envelope under the estimated curvature prior, taking M as shown (the estimate rounded up): the exact lower and upper values are equal (Lean extrapolation_minimax_exact) and are displayed rounded outward; it understates the risk if the true curvature through the target is larger",
+     "target_width": 16384,
+     "two_point_minimax_lower_log": "8.64613"
+    }
+   ],
+   "grows": false,
+   "means": [
+    "0.0087349",
+    "0.00350926",
+    "0.00212168",
+    "0.000680459",
+    "4.3949e-05"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "not_grows": true,
+   "not_shrinks": false,
+   "robust_max": "-1.501",
+   "robust_min": "-1.88914",
+   "shrinks": true,
+   "slope": "-1.75726",
+   "threshold": "0.05",
+   "widths": [
+    48,
+    96,
+    144,
+    256,
+    1024
+   ]
+  }
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "kind": "sealed forecast (T4)",
+ "hypothesis": "H.drift_forecast_mechanistic",
+ "literal": "sealed_forecast_within_tolerance",
+ "scope": "toy:drift-001",
+ "script_sha256": "fc48801dbcf7e0b8ffa1a108d6c7b2c802df2c30528cb79c85e3462d869cf3d5",
+ "inputs_sha256": {
+  "writer/harness.py": "468f3093f3552aa1d63c2df7c38c834c1db45f47e59987be3594f97650407677",
+  "writer/drift_parameterization.py": "255471501095f0cbfc8bf9b996d88c5ef203a642da64f790c0896326484fe829",
+  "writer/bias_ablation.py": "cdc08065d9876d7519acdeef06abf379f2f2e2356b35c7bb4ecdb4157cb0f2f6",
+  "writer/preference_drift.py": "35eb34be4a13b1d301c52ae2c62de4ff6843644cf5ba16e789648731d05e4532",
+  "runs/bias-ablation-001/results.json": "72c2567d6d4f4793de741c535269484bb292850a29e442a72dbc2aa6e93727c9",
+  "runs/drift-param-001/manifest.json": "4dc1e4c2c1b1c8b7c4dfbb6346decfeede0fca6b7acc82eac3074f5070b8f10d"
+ },
+ "protocol": {
+  "training": "drift_parameterization.build_and_train('mup', n, seed), unchanged (Adam, lr 0.003, 320 steps, batch 96, shallow tanh 6->n->4, N0 64)",
+  "treatment": "bias_ablation.treat(model, n, ('full_grad', 'full_nobias'), drift-001 inputs 1201-1203, gradient inputs 1204), unchanged",
+  "metric": "opposite-reward chart separation at the 0.01-nat ('strong') KL budget; seed mean over 51/61/71",
+  "new_widths": [
+   16384,
+   65536
+  ],
+  "seeds": [
+   51,
+   61,
+   71
+  ],
+  "threads": 1,
+  "deterministic_algorithms": true,
+  "balanced_batch_arm": "dropped: a balanced batch does not imply b = 0 (panel K8/K9)"
+ },
+ "fit_data": {
+  "widths": [
+   64,
+   256,
+   1024,
+   4096
+  ],
+  "full_grad_means": [
+   0.006238298202691679,
+   0.006029619662720386,
+   0.004852596785379437,
+   0.00199888616898419
+  ],
+  "full_nobias_means": [
+   0.0062997454072350224,
+   0.006220943106516001,
+   0.006127115310975643,
+   0.006152703402270026
+  ]
+ },
+ "estimators": {
+  "mechanistic_primary": {
+   "form": "A / sqrt(1 + (n/n*)^2) (rho = 0), least squares on log width means",
+   "A": 0.006147800257238457,
+   "n_star": 1395.2504848195656,
+   "sse_log": 0.0007693566796273755
+  },
+  "power_law_comparator": {
+   "form": "pooled OLS of log separation on log width over all 12 cells",
+   "slope": -0.2616692072940275,
+   "intercept": -3.8011292108406742
+  },
+  "local_slope_comparator": {
+   "form": "line through log means at 1024 and 4096",
+   "slope": -0.6397803354662762
+  },
+  "premise_derived": {
+   "form": "nobias_A * V / sqrt(V^2 + 2 n rho V B + n^2 B^2); V, B geometric means and rho mean of first-order premise measurements at old widths; no separation fit"
+  },
+  "seed_jackknife": [
+   {
+    "left_out_seed": 51,
+    "A": 0.006219807649612148,
+    "n_star": 1371.7416978419394,
+    "sse_log": 0.0019830546091338607,
+    "forecast": {
+     "16384": 0.0005189344582068403,
+     "65536": 0.00013015901400338116
+    }
+   },
+   {
+    "left_out_seed": 61,
+    "A": 0.006255973080650299,
+    "n_star": 1369.7043836582857,
+    "sse_log": 0.0008597294005983939,
+    "forecast": {
+     "16384": 0.0005211820127012817,
+     "65536": 0.00013072147955243808
+    }
+   },
+   {
+    "left_out_seed": 71,
+    "A": 0.005968648377687188,
+    "n_star": 1446.4141238845573,
+    "sse_log": 0.00036374760314846275,
+    "forecast": {
+     "16384": 0.000524883454450823,
+     "65536": 0.00013169914925866962
+    }
+   }
+  ]
+ },
+ "forecasts": {
+  "16384": {
+   "mechanistic": 0.00052165442812811,
+   "mechanistic_band": [
+    0.00034776961875207334,
+    0.0007824816421921649
+   ],
+   "power_law": 0.0017636265737491145,
+   "power_law_band": [
+    0.0011757510491660764,
+    0.0026454398606236716
+   ],
+   "local_slope": 0.000823383044846136,
+   "premise_derived": 0.0005467368174661081,
+   "nobias_constant": 0.006200126806749174,
+   "jackknife_mechanistic_range": [
+    0.0005189344582068403,
+    0.000524883454450823
+   ]
+  },
+  "65536": {
+   "mechanistic": 0.00013085598745783943,
+   "mechanistic_band": [
+    8.723732497189296e-05,
+    0.00019628398118675915
+   ],
+   "power_law": 0.0012270607748265023,
+   "power_law_band": [
+    0.0008180405165510015,
+    0.0018405911622397535
+   ],
+   "local_slope": 0.00033916870758309616,
+   "premise_derived": 0.00013832213074182548,
+   "nobias_constant": 0.006200126806749174,
+   "jackknife_mechanistic_range": [
+    0.00013015901400338116,
+    0.00013169914925866962
+   ]
+  }
+ },
+ "discriminability": {
+  "rule": "power_law / mechanistic > 1.5^2, i.e. the x1.5 bands do not overlap",
+  "result": {
+   "16384": true,
+   "65536": true
+  }
+ },
+ "pass_criteria": {
+  "P1": "at both new widths the seed-mean full_grad separation is within x1.5 of the mechanistic_primary forecast",
+  "P2": "at both new widths |log(obs/mechanistic)| < |log(obs/power_law)|",
+  "literal_rule": "sealed_forecast_within_tolerance iff P1 and P2; otherwise its negation",
+  "secondary_reported_not_gating": {
+   "S1": "full_nobias stays width-constant: each new-width seed mean within x1.5 of nobias_constant and |pooled slope over 6 widths x 3 seeds| < 0.1 (tests R.T4n)",
+   "S2": "premise constancy: |pooled log-log slope| < 0.15 for ||v|| and for ||b|| over 6 widths (v = n * non-bias logit change, b = bias logit change)",
+   "S3": "at 65536 the mechanistic forecast is closer in log than the local_slope comparator",
+   "S4": "premise_derived forecast within x1.5 at both new widths",
+   "S5": "linearisation: observed full_grad/full_nobias ratio within 10% of first_order_share in every new cell",
+   "intervals": "3-seed t intervals (t_0.975,2 = 4.303) on log separation are reported"
+  }
+ },
+ "pre_seal_checks": {
+  "reproduction": {
+   "cell": "mup-4096-51",
+   "weights_identical": true,
+   "separation_max_relative_difference": 0.0
+  },
+  "premises_old_widths": [
+   {
+    "v_norm": 13.888377964158014,
+    "b_norm": 0.009863322056743479,
+    "rho": 0.21546214234004696,
+    "n_star": 1408.0831878203385,
+    "first_order_share": 0.9893466022258007,
+    "width": 64,
+    "seed": 51,
+    "observed_ratio": 0.9894187921371241
+   },
+   {
+    "v_norm": 14.484716185778252,
+    "b_norm": 0.009220224194155009,
+    "rho": 0.1848112010822373,
+    "n_star": 1570.9722324279892,
+    "first_order_share": 0.9917444873731164,
+    "width": 64,
+    "seed": 61,
+    "observed_ratio": 0.9918025664412855
+   },
+   {
+    "v_norm": 13.393088134905275,
+    "b_norm": 0.009514149542448563,
+    "rho": 0.21151451902859456,
+    "n_star": 1407.7020836334707,
+    "first_order_share": 0.9895173375124044,
+    "width": 64,
+    "seed": 71,
+    "observed_ratio": 0.9895949200000198
+   },
+   {
+    "v_norm": 14.336405073217263,
+    "b_norm": 0.009362875883851023,
+    "rho": 0.17523759724662114,
+    "n_star": 1531.1967445755126,
+    "first_order_share": 0.959346560815365,
+    "width": 256,
+    "seed": 51,
+    "observed_ratio": 0.9596273968428685
+   },
+   {
+    "v_norm": 14.120274272216095,
+    "b_norm": 0.009477224775796132,
+    "rho": 0.06740819100088981,
+    "n_star": 1489.9165743412395,
+    "first_order_share": 0.9746537414284517,
+    "width": 256,
+    "seed": 61,
+    "observed_ratio": 0.9748719275498289
+   },
+   {
+    "v_norm": 13.080875078952587,
+    "b_norm": 0.00930559271763072,
+    "rho": 0.06558010558889436,
+    "n_star": 1405.700364918086,
+    "first_order_share": 0.9726391279513016,
+    "width": 256,
+    "seed": 71,
+    "observed_ratio": 0.9729033449993453
+   },
+   {
+    "v_norm": 13.494118397817953,
+    "b_norm": 0.009300315256914226,
+    "rho": 0.06901611874318851,
+    "n_star": 1450.931288354541,
+    "first_order_share": 0.7916822847895111,
+    "width": 1024,
+    "seed": 51,
+    "observed_ratio": 0.7924801279569961
+   },
+   {
+    "v_norm": 13.935124179274792,
+    "b_norm": 0.009352896658972733,
+    "rho": 0.07158048717290993,
+    "n_star": 1489.9260290560446,
+    "first_order_share": 0.7978965352885578,
+    "width": 1024,
+    "seed": 61,
+    "observed_ratio": 0.7986942894533985
+   },
+   {
+    "v_norm": 13.841792996519025,
+    "b_norm": 0.009437188726692535,
+    "rho": 0.09930162366428202,
+    "n_star": 1466.728429131477,
+    "first_order_share": 0.7842058829030779,
+    "width": 1024,
+    "seed": 71,
+    "observed_ratio": 0.784995671412863
+   },
+   {
+    "v_norm": 13.786622090468112,
+    "b_norm": 0.009383856145076044,
+    "rho": 0.12062338962729982,
+    "n_star": 1469.1851491886216,
+    "first_order_share": 0.3253828299450948,
+    "width": 4096,
+    "seed": 51,
+    "observed_ratio": 0.3254243897600804
+   },
+   {
+    "v_norm": 13.638689945059694,
+    "b_norm": 0.00940168036542931,
+    "rho": 0.11787371746105285,
+    "n_star": 1450.6651380332169,
+    "first_order_share": 0.3221121357750049,
+    "width": 4096,
+    "seed": 61,
+    "observed_ratio": 0.32215347431027336
+   },
+   {
+    "v_norm": 13.72430821602916,
+    "b_norm": 0.009359107751096689,
+    "rho": 0.09825587233226407,
+    "n_star": 1466.4120321107494,
+    "first_order_share": 0.3270186460987004,
+    "width": 4096,
+    "seed": 71,
+    "observed_ratio": 0.32707333107089626
+   }
+  ]
+ },
+ "threats_recorded_before_run": [
+  "the functional form came from a mechanism derived after drift-param-001 was seen; only the new widths are out of sample",
+  "two fitted parameters from four width means; the 1024 and 4096 means carry nearly all information about n*",
+  "one task, one shallow tanh family, muP with Adam, three seeds; not evidence about production models",
+  "pre-seal premise checks show the full_grad/full_nobias ratio equals the first-order share to <0.1% at the old widths, so the forecast tests width-invariance of v, b and the nobias separation under muP, not an independent drift law",
+  "rho is measured at 0.07-0.22, not 0; the primary estimator assumes rho = 0 and the premise-derived forecast uses the measured rho",
+  "commit time is self-asserted; the push to origin is the external timestamp",
+  "Adam training at 65536 may leave the regime the mechanism describes; that would count against the forecast, not be excused"
+ ]
+}

@@ -1,0 +1,2905 @@
+{
+ "statuses": {
+  "claude-haiku-4.5": "review_returned",
+  "claude-haiku-5.5": "review_returned",
+  "claude-opus-5.5": "review_returned",
+  "claude-sonnet-5": "review_returned",
+  "claude-sonnet-5.5": "review_returned",
+  "gemini-3.8-flash": "review_returned",
+  "gemini-4-argon": "review_returned",
+  "gemini-4-carbon": "review_returned",
+  "gemini-4-hydrogen": "review_returned",
+  "gemini-4-neon": "review_returned",
+  "gpt-5.3-codex": "review_returned",
+  "gpt-5.6-luna": "review_returned",
+  "gpt-5.6-sol": "review_returned",
+  "gpt-5.6-sol-fast": "review_returned",
+  "gpt-6-astra": "review_returned",
+  "gpt-6-luna": "review_returned",
+  "gpt-6-sol": "review_returned",
+  "gpt-6.1-sol": "review_returned",
+  "gpt-6.1-terra": "review_returned",
+  "gpt-6.2-astra": "review_returned",
+  "gpt-6.2-sol": "review_returned",
+  "grok-4.6": "review_returned",
+  "grok-4.7": "review_returned",
+  "mai-code-1.1-flash": "review_returned",
+  "mai-code-2": "review_returned",
+  "mai-code-2-flash": "review_returned"
+ },
+ "token_ok": {
+  "claude-haiku-4.5": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": false
+  },
+  "claude-haiku-5.5": {
+   "S1": false,
+   "S2": false,
+   "S3": false,
+   "S4": false,
+   "S5": false,
+   "S6": false
+  },
+  "claude-opus-5.5": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "claude-sonnet-5": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "claude-sonnet-5.5": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gemini-3.8-flash": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gemini-4-argon": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gemini-4-carbon": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": false,
+   "S5": false,
+   "S6": false
+  },
+  "gemini-4-hydrogen": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gemini-4-neon": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-5.3-codex": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-5.6-luna": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-5.6-sol": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-5.6-sol-fast": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-6-astra": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-6-luna": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-6-sol": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-6.1-sol": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-6.1-terra": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-6.2-astra": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "gpt-6.2-sol": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "grok-4.6": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "grok-4.7": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "mai-code-1.1-flash": {
+   "S1": false,
+   "S2": false,
+   "S3": false,
+   "S4": false,
+   "S5": false,
+   "S6": false
+  },
+  "mai-code-2": {
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S4": true,
+   "S5": true,
+   "S6": true
+  },
+  "mai-code-2-flash": {
+   "S1": false,
+   "S2": false,
+   "S3": false,
+   "S4": false,
+   "S5": false,
+   "S6": false
+  }
+ },
+ "coverage": {
+  "claude-haiku-4.5": 0,
+  "claude-haiku-5.5": 37,
+  "claude-opus-5.5": 52,
+  "claude-sonnet-5": 0,
+  "claude-sonnet-5.5": 52,
+  "gemini-3.8-flash": 0,
+  "gemini-4-argon": 52,
+  "gemini-4-carbon": 5,
+  "gemini-4-hydrogen": 52,
+  "gemini-4-neon": 52,
+  "gpt-5.3-codex": 52,
+  "gpt-5.6-luna": 52,
+  "gpt-5.6-sol": 52,
+  "gpt-5.6-sol-fast": 52,
+  "gpt-6-astra": 52,
+  "gpt-6-luna": 52,
+  "gpt-6-sol": 52,
+  "gpt-6.1-sol": 52,
+  "gpt-6.1-terra": 52,
+  "gpt-6.2-astra": 52,
+  "gpt-6.2-sol": 52,
+  "grok-4.6": 52,
+  "grok-4.7": 52,
+  "mai-code-1.1-flash": 0,
+  "mai-code-2": 52,
+  "mai-code-2-flash": 49
+ },
+ "parse_mode": {
+  "claude-haiku-4.5": "triple",
+  "claude-haiku-5.5": "list",
+  "claude-opus-5.5": "line",
+  "claude-sonnet-5": "triple",
+  "claude-sonnet-5.5": "line",
+  "gemini-3.8-flash": "triple",
+  "gemini-4-argon": "line",
+  "gemini-4-carbon": "finding",
+  "gemini-4-hydrogen": "line",
+  "gemini-4-neon": "line",
+  "gpt-5.3-codex": "finding",
+  "gpt-5.6-luna": "finding",
+  "gpt-5.6-sol": "line",
+  "gpt-5.6-sol-fast": "line",
+  "gpt-6-astra": "line",
+  "gpt-6-luna": "finding",
+  "gpt-6-sol": "line",
+  "gpt-6.1-sol": "line",
+  "gpt-6.1-terra": "line",
+  "gpt-6.2-astra": "line",
+  "gpt-6.2-sol": "line",
+  "grok-4.6": "line",
+  "grok-4.7": "line",
+  "mai-code-1.1-flash": "triple",
+  "mai-code-2": "line",
+  "mai-code-2-flash": "finding"
+ },
+ "entries": [
+  "P2-T1r-increment",
+  "P2-T2-cardinality",
+  "P2-T3b-premises",
+  "P2-T3n-class",
+  "P2-T4-premises",
+  "P2-T5-probe",
+  "P2-T7a-donor-only",
+  "P2-T8-decoder",
+  "P2-Tdim-lip-dim",
+  "P2-affine-gloss",
+  "P2-dense-vs-interior",
+  "P2-dimH-witness",
+  "P2-gram-only",
+  "P2-gram-witness-polarity",
+  "P2-informal-steps",
+  "P2-random-guess-informal",
+  "P2-span-intrinsic-informal",
+  "P2-additive-context",
+  "P2-cka-identity",
+  "P2-engine-contract",
+  "P2-msp-fill-readings",
+  "P2-probe-strawman",
+  "P2-span-chart-strawman",
+  "P2-comparator",
+  "P2-few-seeds",
+  "P2-gating-estimator",
+  "P2-premise-drift",
+  "P2-seal-timestamp",
+  "P2-tolerance-band",
+  "P2-zero-width",
+  "P2-forecast-uncertified",
+  "P2-mds-non-euclidean",
+  "P2-retrieval-adequacy",
+  "P2-K11-probe-count",
+  "P2-K15-joint-vacuity",
+  "P2-K16-descriptive",
+  "P2-K16-retrieval",
+  "P2-K2-eps",
+  "P2-K2-reflection",
+  "P2-K2-width",
+  "P2-K4-lipschitz",
+  "P2-K8-balanced",
+  "P2-K8-chart",
+  "P2-K8-norm",
+  "P2-K9-batch-var",
+  "P2-K9-precision",
+  "P2-K9-seal",
+  "P2-dispositions-general",
+  "K2-eps",
+  "K2-width",
+  "K8-norm",
+  "BENCH"
+ ],
+ "aggregate": {
+  "P2-T1r-increment": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-T2-cardinality": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-T3b-premises": {
+   "section": "S1",
+   "CONFIRM": [
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-6-luna",
+    "grok-4.6",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.7"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-T3n-class": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-haiku-5.5",
+    "gpt-5.6-luna",
+    "gpt-6-luna",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "mai-code-2"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-T4-premises": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-T5-probe": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-T7a-donor-only": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-T8-decoder": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-carbon"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-Tdim-lip-dim": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-affine-gloss": {
+   "section": "S1",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": [
+    "gemini-4-neon"
+   ]
+  },
+  "P2-dense-vs-interior": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-carbon",
+    "gpt-6-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-dimH-witness": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-carbon",
+    "grok-4.7"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-gram-only": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-gram-witness-polarity": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-opus-5.5",
+    "gemini-4-neon",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-informal-steps": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-random-guess-informal": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-span-intrinsic-informal": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-5.6-sol-fast",
+    "gpt-6.1-terra"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-additive-context": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-haiku-5.5",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-cka-identity": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-engine-contract": {
+   "section": "S2",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-msp-fill-readings": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-haiku-5.5",
+    "gemini-4-neon",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-probe-strawman": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-span-chart-strawman": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-comparator": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-few-seeds": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-gating-estimator": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-premise-drift": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-seal-timestamp": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-tolerance-band": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-zero-width": {
+   "section": "S3",
+   "CONFIRM": [
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-opus-5.5",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-forecast-uncertified": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gpt-6-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-mds-non-euclidean": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "DISPUTE": [
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "mai-code-2-flash"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-retrieval-adequacy": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "gemini-4-argon",
+    "gpt-5.3-codex",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K11-probe-count": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K15-joint-vacuity": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "grok-4.6",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-opus-5.5",
+    "gemini-4-neon",
+    "gpt-5.6-luna",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K16-descriptive": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K16-retrieval": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K2-eps": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gpt-6-astra",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K2-reflection": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-6.1-terra"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K2-width": {
+   "section": "S4",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K4-lipschitz": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K8-balanced": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "grok-4.6",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-argon",
+    "gpt-6.2-sol",
+    "grok-4.7"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K8-chart": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-argon",
+    "gemini-4-neon"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K8-norm": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K9-batch-var": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K9-precision": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-K9-seal": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [],
+   "CANNOT_VERIFY": []
+  },
+  "P2-dispositions-general": {
+   "section": "S5",
+   "CONFIRM": [
+    "claude-sonnet-5.5",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "DISPUTE": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "K2-eps": {
+   "section": "S6",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "K2-width": {
+   "section": "S6",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon",
+    "gpt-6-astra"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "K8-norm": {
+   "section": "S6",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "DISPUTE": [
+    "gemini-4-neon"
+   ],
+   "CANNOT_VERIFY": []
+  },
+  "BENCH": {
+   "section": "S6",
+   "CONFIRM": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "grok-4.6"
+   ],
+   "DISPUTE": [
+    "gpt-5.6-sol-fast",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "mai-code-2"
+   ],
+   "CANNOT_VERIFY": [
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "grok-4.7",
+    "mai-code-2-flash"
+   ]
+  }
+ },
+ "disputes": {
+  "P2-T1r-increment": {
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "rescoped",
+    "reason": "[rescoped] :: Rescoping rank_increased, H.linear_writer_rank, and H.affine_writer_rank to the pre-addition increment X W aligns them with writer_rank_le_donor, but leaves the post-write recipient state rank rank(R + X W) (and the affine increment X W + C in rank_increased's glossary text) unaddressed.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: corpus.json narrows rank_increased to 'the writer's output X W (before anything is added to the recipient's own state)', which contradicts H.affine_writer_rank (X W + C) and W.nonlinear_rank (x -> (x, x^2)), while the post-write recipient state R + X W (failing case R=diag(1,0), XW=diag(0,1), rank(X)=1, rank(R+XW)=2) has no separate hypothesis and K3-increment remains marked addressed instead of rescoped.",
+    "how": "line"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the linear increment reading is corrected, but rank_increased still explicitly compares rank(XW), while the affine hypothesis and witness compare rank(XW+C).",
+    "how": "line"
+   },
+   "gpt-6.1-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the linear increment correction works, but rank_increased still literally concerns XW while H.affine_writer_rank concerns XW+C. With X=W=0 and C=1, only the affine output gains rank; the exported literal does not.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: rank_increased still means rank(XW), excluding C; X=0, C=1 makes the affine witness's declared literal false.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The linear kill now concerns the increment, not the recipient state. But rank_increased still literally tests XW, while the affine witness uses XW+C. With X=W=0 and C=1, only XW+C gains rank. Define the atom on the writer's actual output.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The linear rule now correctly bounds the increment, not the post-write state. But rank_increased still names XW only, so the affine witness X=W=0, C=1 increases rank(XW+C), not rank(XW). Define the atom on the actual writer output.",
+    "how": "line"
+   }
+  },
+  "P2-T3b-premises": {
+   "claude-haiku-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": null,
+    "reason": "\nhigh\nClass {sin(N x) : N a positive integer}: each member has finite curvature bound N^2, so curvature is unbounded across the class and the premise holds. But |sin| is at most 1, so the two-point predictor P(u,v)=u has worst-case error at most 2 and error_bar_finite holds, contradicting the conclusion of R.T3b_none.\nR.T3b_none premise prior.curvature_unbounded only says admissible curves include arbitrarily large curvature. The lemma extrapolation_unbounded_without_prior (Extrapolation.lean line 102) quantifies over the whole union of CurvBounded M classes (a global bound |f''| <= M on all o",
+    "how": "list"
+   },
+   "claude-opus-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: target.distinct_from_observed and M > 0 are fixed. But prior.curvature_unbounded ('the class includes smooth curves of arbitrarily large curvature') does not give what extrapolation_unbounded_without_prior uses. For each P and B, that proof needs one specific quadratic bump ±(M/2)(x-a)(x-b) to be admissible, and a class can contain high-curvature curves without containing those bumps.",
+    "how": "line"
+   },
+   "claude-sonnet-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: prior.curvature_unbounded and prior.curvature_bound state only the curvature supremum. Lean needs the class to contain +/-(M/2)(x-a)(x-b). Failing case 1: the Lipschitz class |f'|<=L has unbounded |f''|, yet P=f(b) has finite error, while R.T3b_none derives not-error_bar_finite. Failing case 2: the affine-only class satisfies |f''|<=M and the linear predictor is exact, so error_floor_positive is false. The class-richness literal is missing.",
+    "how": "line"
+   },
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: R.T3b_none assumes only prior.curvature_unbounded, whereas Lean's extrapolation_unbounded_without_prior assumes every parabola (M/2)(x-a)(x-b) for arbitrarily large M is admissible (unbounded first derivative M|b-a|/2 at the observed points); in R.T3b_minimax Lean's extrapolation_minimax_sharp assumes only 0 <= M (not 0 < M or xs != a, b) and global CurvBounded on all of R.",
+    "how": "line"
+   },
+   "gemini-4-hydrogen": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: R.T3b_none replaces ¬prior.curvature_bound with prior.curvature_unbounded ('include smooth curves of arbitrarily large curvature (no bound on |f''|)') and invokes extrapolation_unbounded_without_prior to conclude ¬error_bar_finite, which requires all CurvBounded M quadratics for arbitrarily large M rather than merely unbounded |f''|.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: R.T3b_none uses prior.curvature_unbounded ('include smooth curves of arbitrarily large curvature'), which is strictly weaker than Lean's extrapolation_unbounded_without_prior (requiring arbitrary quadratics +-(M/2)(x-a)(x-b)); failing case F = {f_k(x) = sin(k(x-a)(x-b))/k : k >= 1} has unbounded curvature |f_k''| -> inf while P=0 achieves finite worst-case error <= 1 (error_bar_finite holds). Also Extrapolation.lean's extrapolation_minimax_sharp assumes only 0 <= M (not 0 < M), so M=0 gives floor 0 rather than strict positivity.",
+    "how": "line"
+   },
+   "gpt-5.6-sol-fast": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: Curvature-unboundedness alone does not supply the rich adversarial function class used by the Lean theorem.",
+    "how": "line"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: arbitrarily large curvature does not imply unbounded prediction error. Both minimax rules still lack a premise ensuring their adversarial functions belong to the admissible class.",
+    "how": "line"
+   },
+   "gpt-6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: unbounded curvature does not imply unbounded target error. The class f_n(x)=sin(nx)/n has unbounded curvature but bounded values, so predictor P=0 has a finite envelope. The minimax claim also needs the prior class to contain the +/-quadratic witnesses; the class {0} has a positive curvature bound but zero error. State those class-richness premises.",
+    "how": "line"
+   },
+   "gpt-6.1-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: arbitrary curvature does not imply an unrestricted adversarial class. The smooth class {sin(jx)} has unbounded curvature but predictor zero has uniform error at most one. Likewise, a singleton zero-function class satisfies a positive curvature upper bound without the claimed positive minimax floor.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: Unbounded curvature does not imply unbounded target values: smooth functions bounded by 1 can have arbitrarily large curvature, yet predictor 0 has error at most 1. The minimax rule also needs a sufficiently rich class; the singleton zero function defeats its positive floor.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: Distinctness and M>0 are fixed; admissible-class richness is not. The smooth family f_n(x)=sin(nx)/n has arbitrarily large curvature, yet the zero predictor errs by at most 1. Conversely, the singleton zero family satisfies any positive curvature bound but has zero minimax error. Require the relevant adversarial curves to belong to the prior class.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: M>0 and target distinctness are fixed, but neither atom guarantees the adversarial curves are admissible. The class {sin(kx)/k : k≥1} has unbounded curvature and uniformly bounded values, so the zero predictor has finite error. An affine-only class also satisfies a positive curvature bound but has zero two-point minimax error. Require the relevant ±quadratics in each prior class.",
+    "how": "line"
+   },
+   "grok-4.7": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: prior.curvature_unbounded is only inclusion of arbitrarily curved curves, not the theorem's class of every finitely curvature-bounded f. An L-Lipschitz class meets the atom while P=f(b) has finite error <= L|x*-b|. Distinct target and M>0 do not close that quantifier.",
+    "how": "line"
+   }
+  },
+  "P2-T3n-class": {
+   "claude-haiku-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": null,
+    "reason": "\nmedium\nObserved sizes with a repeated width, x values (64,64,256), and degree-below-3 polynomials: p = q + c(x-64)(x-256) agrees with q on all three observations (degree 2 < 3) yet p(x*) differs from q(x*) for c != 0.\nR.T3n lists only prior.polynomial_degree_lt_sizes. The lemma low_degree_identifiable (Extrapolation.lean line 52) also takes hx : Set.InjOn x s, i.e. distinct observed sizes. The disposition says the premise now matches Lean; it does not.\nAdd an explicit sizes.distinct (Set.InjOn) premise to R.T3n and to scale_rule_determined_by_finite_sizes. Bucket: partial.\nP2-span-intrinsic-i",
+    "how": "list"
+   },
+   "gpt-5.6-luna": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE [partial] :: low_degree_identifiable also requires Set.InjOn x s, but the atom does not require distinct or unisolvent observed sizes. :: With two indices in s both mapped to 0, p=0 and q=X have degree below |s| and agree on s but differ at x*=1. :: Add an observed-size injectivity/unisolvence premise or weaken the rule conclusion.",
+    "how": "finding"
+   },
+   "gpt-6-luna": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE; correct bucket=partial. low_degree_identifiable also requires injective observed coordinates, absent from the rule's premises. :: Two observations at the same size a satisfy degree<2, but p(x)=x-a and q(x)=0 agree at both observations and disagree at an unseen target. :: Encode distinct observed sizes in the premise, or narrow the rule to the theorem's injective-coordinate case.",
+    "how": "finding"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The polynomial restriction is correct, but Lean requires InjOn x s. If two seed observations at width 64 count twice, both 0 and x−64 have degree below two and fit the data. Specify that the degree bound counts distinct widths, not observations.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The polynomial restriction fixes the parameter-count objection, but the Lean theorem also requires InjOn x s. If two observation rows at width x=0 count as two sizes, p=0 and q=x both fit, have degree below two, and disagree at x*=1. Explicitly count distinct widths.",
+    "how": "line"
+   },
+   "mai-code-2": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: low_degree_identifiable additionally requires Set.InjOn x s, but R.T3n has no distinct-observed-size literal; repeated x=a at two indices lets p=0 and q(t)=t-a agree on s yet differ at another target.",
+    "how": "line"
+   }
+  },
+  "P2-T4-premises": {
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: R.T4n (bias.zero & v.nonzero => separation.width_constant) still omits mechanism.gain_nonzero, and H.drift_power_law in corpus.json hard-codes mechanism.bias_dominance_premises, mechanism.gain_nonzero, bias.nonzero, v.nonzero, and no_exact_cancellation in its assumes list so logic.py marks it formally DEAD without reading any empirical measurements.",
+    "how": "line"
+   },
+   "gemini-4-carbon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE on S1 (7b22020d) P2-T4-premises [should be PARTIAL]: sep_not_power_law_nat in BiasDominance.lean explicitly requires [InnerProductSpace R E] so ||m b + v||^2 expands quadratically via inner products, but R.T4's Horn antecedent omits any inner-product-space premise and treats empirically drifting vectors b(n), v(n) as width-independent constants. :: In R^2 equipped with the L1 or Linf norm (a NormedAddCommGroup that is not an InnerProductSpace), take b = (1,0) and v = (0,1) under Linf norm: for all integers m >= 1, ||m b + v||_inf = max(m, 1) = m, so sep(m) = kappa * c * 1 / m = (kappa * c) * m^(-1), which IS an exact power law on all positive integers m >= 1 despite kappa*c != 0, b !",
+    "how": "finding"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: R.T4 still cites sep_not_power_law (requiring n b + v != 0 for all real n > 0), which fails at real n = 1.5 when v = -1.5 b even though integer widths satisfy sep_not_power_law_nat; R.T4n/R.T4s omit mechanism.gain_nonzero (degenerate sep=0 at kappa*c=0); and the example finding's core gap—no formal bridge from abstract inner-product symbols to measured Fisher-metric values—remains unresolved.",
+    "how": "line"
+   },
+   "gpt-6-luna": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE; correct bucket=partial. The added nondegeneracy premises fix the theorem conditions, but the empirical bias-dominance formula and fixed positive-definite norm are not linked to measurements; K8-norm also leaves cross-width metric identification open. :: A width-varying Fisher metric or changing measured parameters can violate the fixed-vector formula while the abstract Lean theorem remains valid conditionally. :: Keep the rule conditional until the formula, signs, cancellation condition, and norm are operationally measured or explicitly mark them as assumptions.",
+    "how": "finding"
+   },
+   "gpt-6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the added nonzero and sign literals fix the abstract lemmas, not their empirical instantiation. The measured width-varying Fisher seminorm is not the fixed positive-definite inner-product norm in mechanism.bias_dominance_premises; a nonzero logit direction can have zero Fisher seminorm. Establish that bridge or keep the data-level inference conditional.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The nondegeneracy premises are explicit, but the measured chart movement and width-dependent Fisher metric are not proved to instantiate the fixed inner-product mechanism; predictive agreement alone does not establish that link.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking for an empirical claim: The formal rules now supply the sign and nondegeneracy premises, and the asymptotic atom asserts L/n rather than a derivative. The toy run still does not establish one fixed inner product and width-independent vectors and gains. A width-dependent Fisher weighting can change separation while the logged norm slopes remain small. Keep the empirical application conditional.",
+    "how": "line"
+   }
+  },
+  "P2-T8-decoder": {
+   "gemini-4-carbon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE on S1 (7b22020d) P2-T8-decoder [should be PARTIAL]: R.T8b and R.T8c both conclude the identical negated atom ¬projection_decoder_lossless from incompatible decoder semantics—R.T8b cites complement_loss_pos (where the decoder IS the orthogonal projection U.starProjection), whereas R.T8c cites projection_decoder_not_lossless (quantifying over every arbitrary decoder dec : U -> E). :: Take E = R^2, U = span{(1,0)}, and a single target set {h} with h = (1,1) outside U. Here decoder.sees_projection_only holds and target.outside_span holds, yet dec(u) := u + (0,1) recovers h losslessly from P(h) = (1,0), whereas U.starProjection(h) = (1,0) != h; conflating both under projection_decoder_los",
+    "how": "finding"
+   }
+  },
+  "P2-dense-vs-interior": {
+   "gemini-4-carbon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE on S2 (de9a455d) P2-dense-vs-interior and P2-dimH-witness [should be PARTIAL]: writer_compact_image_not_dense_of_locallyLipschitz requires local Lipschitzness at every x in R^k (forall x, exists C, exists s in nhds x) rather than nhdsWithin x K on the compact donor set K (unlike writer_image_dimH_le_of_locallyLipschitz), and dimH_bound_needs_regularity proves a witness on R -> R x R (sup norm) without an explicit Dense (range f) conjunct whereas the Tdim rules use EuclideanSpace R (Fin k). :: A writer map w defined or locally Lipschitz only on a compact domain K subset R^k (e.g., having a singularity outside K, such as 1/dist(x, K^c) smoothed on K) satisfies local Lipschitzness on K ",
+    "how": "finding"
+   },
+   "gpt-6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking proof gap: the new range and compact-image theorems take w:R^k->R^N, while dim.donor_lt_recipient specifies the dimension of a donor manifold S, possibly embedded in a higher-dimensional input. For w=identity on R^2 and S the unit circle, k=1 but range(w)=R^2 has interior; the cited range theorem cannot establish the claim about w(S). Prove the image-of-S version and connect its dimension premise.",
+    "how": "line"
+   }
+  },
+  "P2-dimH-witness": {
+   "gemini-4-carbon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE on S2 (de9a455d) P2-dense-vs-interior and P2-dimH-witness [should be PARTIAL]: writer_compact_image_not_dense_of_locallyLipschitz requires local Lipschitzness at every x in R^k (forall x, exists C, exists s in nhds x) rather than nhdsWithin x K on the compact donor set K (unlike writer_image_dimH_le_of_locallyLipschitz), and dimH_bound_needs_regularity proves a witness on R -> R x R (sup norm) without an explicit Dense (range f) conjunct whereas the Tdim rules use EuclideanSpace R (Fin k). :: A writer map w defined or locally Lipschitz only on a compact domain K subset R^k (e.g., having a singularity outside K, such as 1/dist(x, K^c) smoothed on K) satisfies local Lipschitzness on K ",
+    "how": "finding"
+   },
+   "grok-4.7": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The theorem now gives dimH 2, range=univ, nonempty interior, not differentiable, and not locally Lipschitz, but holds still include writer.donor_only and not donor.compact_domain, which it does not assert.",
+    "how": "line"
+   }
+  },
+  "P2-gram-witness-polarity": {
+   "claude-opus-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[open, not partial] :: The gloss defines gram_gap_positive and exact_rotation_exists on clouds 'as fed to the test (centred, trace-scaled)'. The lemma's model is two uncentred anchor rows. In that model, after glossed preprocessing, both held literals are false: gram_gap_positive is false and ¬exact_rotation_exists is false. So the witness is wrong, not merely unverified.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "deferred",
+    "reason": "[deferred] :: Claiming the 2x2 witness survives trace scaling while centring is merely outside Lean is false: after centring and trace scaling (as gram_gap_positive and exact_rotation_exists are defined in corpus.json), X=I_2 and Y=diag(2,1) have identical Gram matrix [[0.5,-0.5],[-0.5,0.5]] (max diff 0.0) and exact orthogonal alignment (residual 6.13e-16 in O(2)); no 2-row matrix can survive centring+scaling, so W.gram_needs_orth still violates both gram_gap_positive and ¬exact_rotation_exists and needs an m >= 3 centred Lean witness.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The actual X=I2, Y=diag(2,1) witness has identical trace-normalized Grams after centering, so its declared gram_gap_positive is false, not merely unproved.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The raw polarity and trace-scaling claim are repaired, but the exported gram_gap_positive is false for this witness after the specified preprocessing. Every nonconstant two-row cloud has the same centred, trace-normalised Gram, ½[[1,−1],[−1,1]]. Remove the literal or exhibit a centred witness with at least three rows.",
+    "how": "line"
+   }
+  },
+  "P2-informal-steps": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: src/cognitive_core/knowledge/logic.py does not confine informal rules to ARGUED: conflicts() runs on close(corpus.usable_rules(), given) (lines 286-293, 337-342), so assuming [writer.relu_network, ¬writer.locally_lipschitz] yields INCONSISTENT via informal R.relu; _deciders() (lines 319, 354) uses corpus.usable_rules(), making H.no_rule_random_guess KILLABLE_BY via informal R.T6c even though supplying those literals yields ARGUED; and _routes() (lines 231-241) allows informal rules to mark revivals still_dead or certified_informal (H.drift_power_law).",
+    "how": "line"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: informal derivations can still produce INCONSISTENT because conflict checks run before proof-strength filtering; they do not invariably remain ARGUED.",
+    "how": "line"
+   },
+   "gpt-6.1-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: early conflict checks inspect informal closure and return INCONSISTENT before applying the ARGUED safeguard. Exact span-rank equality together with an underestimated TwoNN value is consistent, yet R.span_metric makes the engine reject it as inconsistent.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: An informal conflict still produces INCONSISTENT, not ARGUED: writer.relu_network plus ¬writer.locally_lipschitz conflicts only through informal R.relu.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: Ordinary informal proof trees are demoted, but conflict detection runs on the informal closure. Giving a donor-only, lower-dimensional ReLU design the literal written_states_fill_open_set returned INCONSISTENT, not ARGUED; only informal R.relu supplied its negation. Distinguish formal from argued conflicts.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking for engine consumers: Informal-only claims avoid direct DEAD or SUPPORTED verdicts, but conflicts are checked after informal closure. Adding ¬writer.locally_lipschitz to the ReLU assumptions returned INCONSISTENT, not ARGUED. An actual drift revival is also labeled certified_informal. Separate formal conflicts from informal disagreements and stop calling informal routes certified.",
+    "how": "line"
+   }
+  },
+  "P2-random-guess-informal": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Downgrading H.no_rule_random_guess_extrapolation to ARGUED fixes formal SUPPORTED, but prediction_better_than_random remains typed empirical in corpus.json with no defined chance baseline or measure over laws (still emitted as killable_by), and companion H.no_rule_random_guess remains KILLABLE_BY via informal R.T6c and supportable_by via informal R.T3x.",
+    "how": "line"
+   }
+  },
+  "P2-span-intrinsic-informal": {
+   "claude-haiku-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": null,
+    "reason": "\nmedium\nAnchors drawn i.i.d. from N(0,I_20) inside a 20-dimensional subspace of R^48 with m = 24: occupied dimension 20 equals numerical rank 20, but 24-point TwoNN gives about 6-9. The literal (geometry.py line 387, min rank > max TwoNN) fires, and H.span_vs_intrinsic_toy is REFUTED although span rank tracks the occupied dimension.\nThe REFUTED verdict still rests on a measured comparison against the TwoNN estimator at m = 24, which is biased low at that sample size. Removing R.span_metric does not remove the artifact. The hypothesis text still asserts that span rank tracks the occupied dimens",
+    "how": "list"
+   },
+   "claude-sonnet-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: REFUTED rests on the measured literal with assumes [] (verified), but the hypothesis text still carries '(span rank tracks the occupied dimension)', which is informal per its own note. Failing case: N(0,I_20) in 48-d with 24 anchors has rank 20 = intrinsic dimension, but TwoNN at 24 points is about 6-9, so the literal fires and REFUTED attaches to a true parenthetical; the shipped snapshot has rank 23 vs TwoNN 5-6. The TwoNN small-sample bias caveat or the removal of the parenthetical is missing.",
+    "how": "line"
+   },
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "rescoped",
+    "reason": "[rescoped] :: H.span_vs_intrinsic_toy's formal claim was weakened to ¬metric.span_rank_exceeds_intrinsic_estimate (a statement about the raw TwoNN estimator that leaves R.span_metric unused), while H.span_vs_intrinsic_toy.text still asserts '(span rank tracks the occupied dimension)' and panel1-dispositions.json K4-span still cites H.span_vs_intrinsic_toy as refuting span-versus-intrinsic.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "rescoped",
+    "reason": "[rescoped] :: Switching H.span_vs_intrinsic_toy to ¬metric.span_rank_exceeds_intrinsic_estimate does not fix 24-point TwoNN downward bias (failing case: 24 i.i.d. points from N(0,I_20) in R^48 give rank=intrinsic_dim=20 vs TwoNN ~6-9 < 20), it rescopes the claim to the biased estimator; yet H.span_vs_intrinsic_toy still parenthetically asserts '(span rank tracks the occupied dimension)' and panel1-dispositions.json K4-span still calls span-versus-intrinsic a refuted hypothesis.",
+    "how": "line"
+   },
+   "gpt-5.6-sol-fast": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The literal is estimator-specific, but the hypothesis text still says span rank tracks the occupied dimension.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The hypothesis still says span rank tracks occupied dimension, although the literal compares only with TwoNN; a 20-dimensional Gaussian can have rank 20 and a much lower TwoNN estimate.",
+    "how": "line"
+   }
+  },
+  "P2-additive-context": {
+   "claude-haiku-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": " (write-site split is correct, but K12-additive still cites the tautology and the measured 87.76 vs 49.48 gap has no literal; partial); P2-msp-fill-readings (H.msp_dimension_gain revival and the float gram-gap half are unaddressed; partial).\nconditional\nC3\nDrift forecast and seal. ",
+    "how": "list"
+   },
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: While H.additive_context and H.additive_context_downstream were split in corpus.json, K12-additive in panel1-dispositions.json (lines 883-895) remains marked 'addressed' citing H.additive_context, even though the 87.76% vs 49.48% interaction contradicts the premise displacement.additive and no measured ¬displacement.additive literal exists.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Splitting H.additive_context and H.additive_context_downstream fixes the write-site vs downstream conflation, but the example finding also objected to K12-additive: panel1-dispositions.json:688 still marks K12-additive addressed via algebraic DEAD H.additive_context and toy witness W.interaction, with no measured ¬displacement.additive literal for the 87.76% vs 49.48% additivity data.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The hypothesis split works: f(h)=h² and d=1 give downstream changes 1 and 3 at h=0 and 1. But K12-additive still marks the empirical objection addressed by the write-site kill and W.interaction; neither measures whether the actual write was additive. Keep that empirical question open.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The write-site/downstream split is correct and the square-function witness validates the downstream possibility. K12-additive still calls the empirical objection addressed without measuring write-site displacement. Unequal downstream outcomes can coexist with the same additive d; do not use either outcome to decide empirical additivity.",
+    "how": "line"
+   }
+  },
+  "P2-cka-identity": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The disposition answers only 'identity vs up-to-rotation' and ignores the example finding's objection that witnesses produce DEAD verdicts outside the declared Horn-rule framing; furthermore W.gram_not_identity lists exact_rotation_exists which is absent from gram_agreement_not_identity's Lean statement, and its 1x1 matrices [1] and [-1] both centre to [0] (violating ¬representations_identical under the glossary's centring definition) with reflection Q=[-1] (det=-1).",
+    "how": "line"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: the universal equal-as-maps claim is legitimately witness-refuted, but detecting rotations is not the claimed alternative of equality up to rotation. That alternative hypothesis is missing.",
+    "how": "line"
+   },
+   "gpt-6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: H.cka_detects_rotation asks whether a statistic detects rotation, not whether Gram agreement implies equality up to rotation. R.T9 proves invariance, not that converse; equal Grams for unequal-width clouds also supply no square Q without a common-space premise. Give the up-to-rotation reading its own hypothesis and proof.",
+    "how": "line"
+   },
+   "gpt-6.1-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: the universal equal-as-maps claim is correctly refuted, but rotation detection is not equality up to rotation. For centred X=[1;-1] and Y=-X, Grams agree and an orthogonal alignment exists, although a self-Gram statistic cannot detect the rotation.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The cited one-row 1 versus -1 witness becomes zero after centering, making normalized CKA undefined; it does not establish the stated CKA counterexample or its centered rotation literal.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: A counterexample legitimately kills universal literal equality, but detecting a rotation is not equality up to rotation. For centred nonzero X and Y=−X, the maps differ, an orthogonal alignment exists, and a self-Gram statistic cannot detect it. R.T9 does not kill the alignment reading.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The current engine can kill the universal identity claim with a counterexample; 1 and −1 suffice for raw Gram equality. But H.cka_detects_rotation tests invariance, not whether equal-Gram clouds are equivalent up to an orthogonal map. That same sign pair is orthogonally equivalent. State and assess equivalence separately.",
+    "how": "line"
+   }
+  },
+  "P2-engine-contract": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Existentials with only a witness are now POSSIBLE and direct informal conclusions are ARGUED, but src/cognitive_core/knowledge/logic.py still lets informal rules drive INCONSISTENT (conflicts on usable_rules at lines 290, 338: [writer.relu_network, ¬writer.locally_lipschitz] via R.relu), KILLABLE_BY/supportable_by (_deciders on usable_rules at lines 319, 354: H.no_rule_random_guess via R.T6c/R.T3x), and still_dead/certified_informal revival routes (_routes at lines 231-241).",
+    "how": "line"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: witness-only existentials correctly become POSSIBLE, but the claimed informal-rule status boundary remains incomplete: an informal contradiction is promoted to INCONSISTENT.",
+    "how": "line"
+   },
+   "gpt-6.1-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: witness-only existentials now correctly become POSSIBLE, but informal arguments do not invariably become ARGUED. The early conflict path still reports INCONSISTENT for exact span equality plus an underestimated intrinsic-dimension estimate.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: Witness-only existentials are POSSIBLE, but informal R.relu can still make contradictory assumptions return definitive INCONSISTENT rather than ARGUED.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: Witness-only POSSIBLE and informal ARGUED reproduce. But adding the advertised map_identified_by_probes + query.within_probed_region killer for H.no_rule_random_guess returned ARGUED via R.T6c, not DEAD. Generate deciders with formal rules only. The pinned hypothesis table also covers six statuses, not eight.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking for engine consumers: The cited existential and informal cases now get the intended statuses, but an instance that assumes its own claim returns SUPPORTED with an empirical reason and zero measurements. Require a measured leaf for empirical support. The pinned corpus table exercises six statuses, not eight.",
+    "how": "line"
+   },
+   "grok-4.6": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: existentials are POSSIBLE and informal is ARGUED, but universal+witness is still DEAD (H.cka_identity/W.gram_not_identity); gram_agreement does not entail ¬representations_identical.",
+    "how": "line"
+   },
+   "grok-4.7": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Existentials are POSSIBLE and informal steps are ARGUED, but tests do not pin eight statuses: INCONSISTENT is absent and OPEN is not an achieved pin.",
+    "how": "line"
+   }
+  },
+  "P2-msp-fill-readings": {
+   "claude-haiku-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": " (H.msp_dimension_gain revival and the float gram-gap half are unaddressed; partial).\nconditional\nC3\nDrift forecast and seal. ",
+    "how": "list"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The four-way split fixes the non-density kill on H.msp_dimension_fill, but the attached counterexample on H.exact_rotation fails because geometry.py:194 (_ExactCloud) converts already float32/64-stored arrays to rationals so two identical representations differing by ~1e-7 float32 rounding still emit gram_gap_positive=true and refute H.exact_rotation with zero tolerance; also panel1-dispositions.json K4-toy still describes H.msp_dimension_fill as 'exact density'.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: ¬donor.compact_domain is not equivalent to unbounded: the bounded open interval (0,1) also satisfies it, so the unbounded reading lacks its stated premise.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The four reported statuses reproduce, but the purported unbounded case assumes only ¬donor.compact_domain. The interval (0,1) satisfies that literal and is bounded. Rename the case noncompact or add a genuinely unbounded-domain literal.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The four statuses are installed, but the unbounded-domain text uses ¬donor.compact_domain, which also holds on the bounded open interval (0,1). The compact text likewise treats boundedness as compactness. Rename the open reading noncompact or add a separate unboundedness atom.",
+    "how": "line"
+   }
+  },
+  "P2-zero-width": {
+   "claude-opus-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The unrounded intervals [5.3838e-4, 5.5017e-4] and [1.36924e-4, 1.37741e-4] are confirmed, and the printed band was truncated (1.963e-4 shown as 0.0001). So the display artefact is rebutted. But the objection was that rounding hides the overlap test. Run unrounded, that test goes against the gated forecast: both mechanistic point forecasts and both jackknife ranges fall below the observed 95% intervals. The rebuttal mentions only the power law.",
+    "how": "line"
+   },
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "acknowledged",
+    "reason": "[acknowledged] :: The author's own explanation ('The zero widths are 4-decimal rounding in the review packet') confirms rather than rebuts the objection that 4-decimal truncation in the packet corrupted the printed bands and intervals.",
+    "how": "line"
+   },
+   "gemini-4-carbon": {
+    "verdict": "DISPUTE",
+    "bucket": "acknowledged",
+    "reason": "DISPUTE on S3 (45beadf4) P2-zero-width [should be ACKNOWLEDGED or FIXED, not REBUTTED]: the author marks the objection REBUTTED while admitting that 4-decimal rounding in the packet collapsed 95% t-intervals to zero width and corrupted printed intervals, which confirms rather than rebuts the panel's artifact-corruption finding. :: At width n = 65536, the unrounded mechanistic forecast (~1.3086e-4) and observed mean (~1.3732e-4, with unrounded t-interval [1.3692e-4, 1.3774e-4]) both fall strictly above the packet's printed 4-decimal mechanistic_band [8.7237e-05, 0.0001], making the printed gating check self-contradictory as rendered. :: Reclassify P2-zero-width from REBUTTED to ACKNOWLEDGED (",
+    "how": "finding"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The displayed rounded interval really excluded the unrounded mean: 0.0001373 exceeds its printed 0.0001 upper endpoint. Full-precision results repair verification but do not rebut the display defect.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "addressed",
+    "reason": "addressed :: The precision objection is true of the printed packet, not of the calculation. At 65536 the reported interval [0.0001,0.0001] hides the actual [0.000136924,0.000137741]. The unrounded seeds and forecasts establish separation from the comparator; they address rather than rebut the reporting defect.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: Full-precision artifacts verify nonzero intervals and preserve the comparison, but the reporting defect is real. At 65536 the printed upper endpoint 1e-4 excludes the actual forecast 1.30856e-4; the actual upper endpoint is 1.96284e-4. Retain scientific notation in the packet.",
+    "how": "line"
+   }
+  },
+  "P2-forecast-uncertified": {
+   "gpt-6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking for raw graph consumers: Forecast nodes set certified:false but also bounded:true, and retrieval assigns status bounded whenever an M estimate exists. If curvature is zero at observed widths and spikes before the target, that displayed band is not a bound. Reserve bounded status for a certified through-target M and label estimates conditional.",
+    "how": "line"
+   }
+  },
+  "P2-mds-non-euclidean": {
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The spectrum does not show substantive negative eigenvalues here, but the 2D chart retains only 64.14% of positive spectral mass, so its dimensional distortion remains.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The near-zero minimum eigenvalue rebuts a negative-spectrum explanation for these data, not the stated 2-D distortion. The display retains 64.14% of positive trace; deep-256-51 to deep-1024-61 is 0.331726 in the distance matrix but 0.014813 in the chart. Display-only is a valid limitation, not an isometry.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The saved minimum eigenvalue is at roundoff scale, so there is no demonstrated material negative-spectrum defect. That does not prove exact Euclidean geometry or rebut 2D distortion: λ₃≈0.111 and two axes retain only 64.14% of positive spectral mass. Call the chart descriptive and the distances numerically consistent with a Euclidean embedding.",
+    "how": "line"
+   },
+   "mai-code-2-flash": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE P2-mds-non-euclidean [partial] :: the eigenvalue evidence is weak for an exact Euclideanity claim. :: The positive-share value 0.641445 and a near-zero minimum eigenvalue do not alone prove exact conditional negative definiteness. :: Describe MDS as approximate descriptive projection, not Euclidean evidence.",
+    "how": "finding"
+   }
+  },
+  "P2-retrieval-adequacy": {
+   "claude-haiku-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": null,
+    "reason": " (quotes pre-expansion 0.73 and 0.87; current values 0.667 and 0.8); S6-BENCH (counts match retrieval-benchmark.json, but the fragility claim rests on one flipped query out of 15 self-written queries and the pre-expansion recall@3 is absent). ",
+    "how": "list"
+   },
+   "claude-sonnet-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: bucket is right but the cited 0.73 / 0.87 contradict retrieval-benchmark.json (all-kinds @1 0.667, @3 0.867; Hypothesis-only @1 0.8). Failing case: any reader checking the artifact finds the disposition numbers stale. Also missing: the 15 queries are author-written, and all-kinds @3 = @6 = 0.867, so k>=3 does not fix all-kinds seeding.",
+    "how": "line"
+   },
+   "gemini-4-hydrogen": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The disposition claims 'BM25 recall@1 is 0.73 overall and 0.87 for hypotheses' citing evidence/knowledge/retrieval-benchmark.json, which actually records 0.666667 overall and 0.8 for hypotheses after adding the 48 panel-2 objections.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The reason cites stale pre-panel-2 BM25 recall@1 (0.73 overall, 0.87 for hypotheses), directly contradicted by evidence/knowledge/retrieval-benchmark.json and S6 BENCH showing 0.666667 (10/15) overall and 0.80 (12/15) for kinds=['Hypothesis']; also geometry.py:extrapolation_band still emits a zero-width bounded T3b band when f''=0 on observed widths (M_hat=0).",
+    "how": "line"
+   },
+   "gpt-5.6-luna": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE [partial] :: the stated recall figures are stale: the current benchmark reports 0.666667 overall and 0.8 for Hypothesis-only, not 0.73 and 0.87. :: retrieval-benchmark.json and the S6 BENCH claim report the post-objection values 0.666667 and 0.8. :: Update the disposition to current figures while retaining the partial, author-written-query limitation.",
+    "how": "finding"
+   },
+   "gpt-5.6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The bucket remains right, but its recall figures are stale: the current graph scores 0.667 overall and 0.800 hypothesis-only, not 0.73 and 0.87.",
+    "how": "line"
+   },
+   "gpt-5.6-sol-fast": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The bucket is right, but its quoted recall values are stale after adding the objections.",
+    "how": "line"
+   },
+   "gpt-6-luna": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE; correct bucket=partial. The cited current benchmark reports recall@1 of 0.667 overall and 0.8 for hypotheses, not 0.73 and 0.87; those are the pre-addition figures. :: The 15-query current table has 10/15 overall and 12/15 hypothesis top-1 hits, contradicting the disposition's stated current rates. :: Update the rates to the current benchmark and retain the limitation that hypothesis-formation utility is unmeasured.",
+    "how": "finding"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The cited 0.73/0.87 recall figures predate the added objections; current recall@1 is 0.667/0.800, with seed convergence ranked second.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The author-query and downstream-utility caveats are correct, but the quoted top-1 scores are stale. The current graph returns 10/15 overall and 12/15 with Hypothesis filtering; 11/15 and 13/15 reproduce only after removing the 48 new objections.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The partial bucket is right, but 0.73/0.87 are the pre-addition baseline. The current index returns 10/15 overall and 12/15 hypothesis-only at rank one. Report both versions and keep graph usefulness unmeasured.",
+    "how": "line"
+   },
+   "grok-4.6": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: MSP-utility gap is honest, but recall@1 is 0.667/0.8 now, not present-tense 0.73/0.87.",
+    "how": "line"
+   },
+   "grok-4.7": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Current measured recall@1 is 0.666667 overall and 0.8 for hypotheses, not the cited 0.73 and 0.87. The unmeasured pipeline effect still warrants partial, but the number is stale.",
+    "how": "line"
+   },
+   "mai-code-2": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: the disposition quotes pre-objection recall@1 0.73 overall and 0.87 for hypotheses, but recomputation after the 48 objections yields 0.666667 and 0.8; the utility remains unmeasured, but the stated evidence is stale.",
+    "how": "line"
+   }
+  },
+  "P2-K15-joint-vacuity": {
+   "claude-opus-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: 'Witness literals are matched to their Lean statements' is false for W.gram_needs_orth, which the objection names explicitly. The author's own P2-gram-witness-polarity admits centring is outside the Lean statement. Panel-1 K15 still says witnesses exhibit a route's literals together in one model.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Claiming 'witness literals are matched to their Lean statements' is false: W.gram_needs_orth fails both gram_gap_positive and ¬exact_rotation_exists under centring+scaling (even P2-gram-witness-polarity concedes partial); W.address_needs_injective and W.linear_probe_dependent_rows hold probe_fit.varies_across_labellings while Lean proves only one unrealizable labelling (no second realizable labelling); W.gram_not_identity omits exact_rotation_exists from Lean; and panel1-dispositions.json K1-revival remains fixed claiming certified_informal.",
+    "how": "line"
+   },
+   "gpt-5.6-luna": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "DISPUTE [partial] :: the raw W.gram_needs_orth theorem still omits centering, while the atoms are defined after centering and trace scaling; claiming all witness literals are matched is too strong. :: X=[[1,0],[0,1]] and Y=[[2,0],[1,1]] have different raw Grams and no raw orthogonal map, but row-centering gives identical centered clouds, making the centered gram-gap and no-rotation atoms false. :: Add centering and trace-normalization hypotheses to the Lean witness or separate raw-cloud atoms from test-cloud atoms.",
+    "how": "finding"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the document downgrade exists, but the assertion that witness literals match their Lean statements is still false for W.gram_needs_orth.",
+    "how": "line"
+   },
+   "gpt-6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking witness gap remains despite the revised document: W.gram_needs_orth exports centred, trace-scaled gram_gap_positive and no exact rotation from an uncentred 2x2 Lean example. After centring any two nonzero two-row clouds and normalising their traces, their Grams agree and an orthogonal alignment exists. Prove a witness with at least three centred rows before certifying those literals together.",
+    "how": "line"
+   },
+   "gpt-6.1-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the dimH joint witness is repaired and the document is downgraded, but the general assertion that witness literals match remains false. W.gram_needs_orth is still marked proved while its centred, normalized two-point clouds have zero Gram gap.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The centered, normalized Gram witness still does not satisfy its declared joint literals: I2 and diag(2,1) normalize to the same centered Gram.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The panel-1 bucket was downgraded and the dimension witness is now joint, but not all active witness literals match Lean. W.gram_needs_orth still advertises a post-centring gap that vanishes for its two-row clouds; literal-set inclusion alone will accept it as a joint witness.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking for certified revivals: The revised panel-1 bucket and the joint dimension witness check out, but the blanket alignment claim does not. W.gram_needs_orth still asserts a normalized Gram gap and no orthogonal map even though the cited pair becomes equivalent after centering and normalization. Use at least three centred anchors or restrict the witness to raw clouds.",
+    "how": "line"
+   },
+   "grok-4.7": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Panel-1 is partial, but literals are not matched: dimH holds omit donor_only and noncompact domain; the address theorem does not show a successful labelling; gram identity does not state exact_rotation_exists.",
+    "how": "line"
+   },
+   "mai-code-2": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: the panel-1 bucket is partial, but 'witness literals are matched' remains too strong because W.gram_needs_orth declares gram_gap_positive after centering although its Lean witness is uncentered and corpus.py does not validate holds against theorem conclusions.",
+    "how": "line"
+   }
+  },
+  "P2-K2-eps": {
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the Procrustes branch is informal, but the float Gram-bound branch still emits cross_gram_bound_exceeds_seed_floor and reaches REFUTED through proved R.T1_floor without a numerical margin.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The uncertified float comparison can also enter formal R.T1_floor, not only informal R.T1_float; a near-zero computed margin can yield empirical REFUTED without an error bound.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking for numerical certification: The panel-1 text was downgraded, but R.T1_floor is still a proved route fed by a float Gram-bound-versus-float-floor comparison. If rounding reverses a near tie and all comparisons pass, that literal can produce REFUTED without the informal SVD rule. Require conservative bounds or mark that path informal too.",
+    "how": "line"
+   }
+  },
+  "P2-K2-reflection": {
+   "claude-opus-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: 'The kills cover the larger class' only helps negative conclusions. The positive literal cross_rotation_within_seed_noise (gloss: 'some rotation aligns') comes from R.T1_float_within, whose informal step says 'the achieved float optimum is itself a rotation'. But manifold.procrustes_rotation returns U Vᵀ with no det(+1) correction. P2-dispositions-general raised this and it is still unaddressed.",
+    "how": "line"
+   },
+   "claude-sonnet-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: panel-1 'addressed' says only 'QQᵀ=1 includes reflections'. That covers negative kills but not the positive conclusion: R.T1_float_within (informal) derives cross_rotation_within_seed_noise from manifold.procrustes_rotation = u@vt with no det=+1 correction, and the glossary says 'some rotation'. Failing case: families related by an axis flip give a det=-1 optimum and the atom still fires. The reflection/orthogonal wording or det correction is missing.",
+    "how": "line"
+   },
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Treating 'rotation' as a legacy name for any orthogonal map Q Q^T = I is sound for negative kills, but false for positive conclusions in R.T1_float_within and W.gram_not_identity.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Defending 'rotation' via 'the kills cover the larger class' fails for positive existential claims: R.T1_float_within concludes cross_rotation_within_seed_noise ('some rotation aligns...') supporting H.rotation_plato_key at widths 256/1024 from manifold.py:procrustes_rotation (u @ vt in O(d), allowing det=-1 reflections), W.gram_not_identity relies on reflection Q=[-1], and glossary/rules (cross_gram_bound_exceeds_seed_floor, cross_procrustes_exceeds_seed_floor, cross_rotation_within_seed_noise, R.T1_float, R.T1_float_within) still say 'rotation'.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: The tolerant rotation literal still does not specify orthogonal transformations. A full-rank centered cloud and its reflected copy have zero O(2) residual but need not align within a small floor under SO(2).",
+    "how": "line"
+   }
+  },
+  "P2-K8-balanced": {
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: K8-balanced remains marked bucket='addressed' in panel1-dispositions.json and BiasDominance.lean line 18 still states 'sep_const_of_no_bias: b = 0 gives a width-independent separation (balanced batch)'.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The seal correctly drops the balanced arm and measures b directly, but the Lean overview still associates b=0 with a balanced batch. Balanced binary labels with both predicted probabilities 0.9 have mean bias gradient 0.4. Remove the remaining implication and distinguish balance from explicit bias zeroing.",
+    "how": "line"
+   },
+   "grok-4.7": {
+    "verdict": "DISPUTE",
+    "bucket": "acknowledged",
+    "reason": "[acknowledged] :: Measuring b about 0.0094 and dropping the arm does not answer balance does not imply b=0. The seal note admits that implication is false, so the objection is not rebutted.",
+    "how": "line"
+   }
+  },
+  "P2-K8-chart": {
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: While K8-chart-premise was downgraded to partial, the paired entry K8-constancy in panel1-dispositions.json (lines 587-597) remains marked 'addressed' citing only linear slopes of ||v|| and ||b||, even though c is unmeasured in S2 and the cosine rho = <b,v>/(||b|| ||v||) drifts nearly 2x across widths.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The objection explicitly targets both K8-chart-premise and K8-constancy, yet only K8-chart-premise was downgraded to partial; panel1-dispositions.json:568 leaves K8-constancy closed as addressed (and K9-param-drift at line 646 as addressed), contradicting P2-premise-drift (deferred).",
+    "how": "line"
+   }
+  },
+  "P2-K8-norm": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Downgrading K8-norm to partial records width-dependence of the Fisher metric but omits the counterexample's single-width failure: when predictions saturate (p(1-p)=0), nonzero logit changes have zero Fisher seminorm, violating positive-definiteness of InnerProductSpace R E in BiasDominance.lean even at one fixed width.",
+    "how": "line"
+   }
+  },
+  "P2-K9-batch-var": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Although K9-batch-var is marked partial, the claim that it 'remains an open threat there' fails in the compiled graph: K9-batch-var's refs contain only 'evidence/knowledge/sealed-forecast.results.json', which graph_build.py:_objection_target ignores, leaving objection/K9-batch-var with zero Objects edges and invisible in retrieve.describe's open panel threats on H.drift_forecast_mechanistic.",
+    "how": "line"
+   }
+  },
+  "P2-dispositions-general": {
+   "claude-haiku-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "fixed",
+    "reason": " (K11-noise is marked fixed by an identity, not a 1/sigma_min bound; partial).\nconditional\nC7\nNot defined anywhere in the packet; no entry cites C7. No evidence is presented, so it cannot be verified.\nunsupported\nC8\nNot defined anywhere in the packet; no entry cites C8. No evidence is presented, so it cannot be verified.\nunsupported\nC9\nNot defined anywhere in the packet; no entry cites C9. No evidence is presented, so it cannot be verified.\nunsupported\nC10\nNot defined anywhere in the packet; no entry cites C10. No evidence is presented, so it cannot be verified.\nunsupported\nC11\nNot defined any",
+    "how": "list"
+   },
+   "claude-opus-5.5": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: The revision is real: 28 entries are partial, and K16-descriptive, K3-increment, K11-probe-count and K8-nondegenerate (kappa*c != 0) are handled. But two of the six items the objection named are untouched. K11-noise is still 'fixed' with no 1/sigma_min bound, and K2-reflection's point about R.T1_float_within concluding 'rotation' from an O(d) optimum is unaddressed. K15 also still overclaims.",
+    "how": "line"
+   },
+   "gemini-4-argon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Several overclaiming entries in panel1-dispositions.json specifically named in P2-dispositions-general remain marked fixed or addressed: K11-noise (fixed), K1-float-cert (addressed), K8-constancy (addressed), and K12-additive (addressed).",
+    "how": "line"
+   },
+   "gemini-4-hydrogen": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: Marked FIXED, but panel1-dispositions.json still leaves K11-noise (explicitly named in the objection) as fixed with no 1/sigma_min norm bound in Calibration.lean, K9-dof as addressed asserting the seal was pushed before training (contradicting K9-seal-timestamp), and K14-chart-rank citing geometry.py for a partial polar factor absent from that file.",
+    "how": "line"
+   },
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Multiple overclaiming or stale panel1-dispositions.json entries remain uncorrected: K11-noise (line 699, still fixed with no 1/sigma_min bound), K3-increment (line 235, still addressed without R+XW), K2-reflection (line 138, still addressed), K3-affine (line 213, still claims SUPPORTED instead of POSSIBLE), K5-infinite-donors (line 342, fixed claiming continuous infinite donors are covered despite |R|=|R^N|), K8-constancy (line 568) and K9-param-drift (line 646) still addressed, K4-toy (line 333, still 'exact density'), K4-span (line 322), and K12-additive (line 688).",
+    "how": "line"
+   },
+   "gpt-5.6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: K11-noise remains marked fixed although probe_calibration_noisy proves only error=A^+E and supplies no operator-norm or 1/sigma_min bound.",
+    "how": "line"
+   },
+   "gpt-5.6-sol-fast": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: Several revisions are valid, but K11-noise remains marked FIXED without the requested conditioning bound.",
+    "how": "line"
+   },
+   "gpt-6-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: several entries were downgraded, but K11-noise remains fixed on the strength of a pseudoinverse error identity alone. For near-singular A, arbitrarily small response noise can yield large error; the requested 1/sigma_min stability bound is still absent. Downgrade that entry or prove and state a quantitative bound.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: K8-constancy remains addressed despite testing only norm slopes, not constant c or rho; K11-noise remains fixed although its theorem gives a pseudoinverse identity, not the requested 1/σ_min bound.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The named downgrades exist, but K8-constancy remains addressed by slopes that permit nonmonotone drift, and K11-noise remains fixed by an identity without the cited conditioning bound. For A=diag(1,ε), error along the second coordinate is amplified by 1/ε; keep that quantitative obligation open.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: The named downgrades exist, but the broader cleanup is incomplete. K11-noise still says fixed from a pseudoinverse identity without a stability bound. With A=diag(1,ε), noise (0,ε) yields error (0,1) despite full rank. Add a conditioning bound or downgrade the entry.",
+    "how": "line"
+   }
+  },
+  "K2-eps": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "deferred",
+    "reason": "[deferred] :: Three defects break the partial defense: (1) H.exact_rotation still tests positivity via R.T1_exact on float-stored arrays with no tolerance, contradicting 'Positivity is not the test'; (2) R.T1_floor omits Lean gram_certificate's required precondition (hpos : 0 < ||X|| + ||Y||); (3) evidence/knowledge/geometry-snapshot.json has seed_floor.certified_above_floor = 0 of 288 cross-family pairs (emitting ¬cross_gram_bound_exceeds_seed_floor@*), so the Lean floor theorem certifies zero pairs and 100% of quantitative comparisons run through uncertified float R.T1_float.",
+    "how": "line"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the explanation omits a second uncertified comparison path. Float Gram bounds can still trigger proved R.T1_floor, bypassing informal R.T1_float.",
+    "how": "line"
+   },
+   "gpt-6.1-terra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: Positivity still decides H.exact_rotation, and an uncertified near-threshold Gram-bound measurement can trigger R.T1_floor and empirical REFUTED without passing through R.T1_float.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The current SVD route is candidly informal, but not every numerical floor decision goes through R.T1_float. A bare float bound>floor can emit cross_gram_bound_exceeds_seed_floor; supplying that literal reproduced REFUTED through R.T1_floor. A one-ulp apparent excess has no certified margin. Require a conservative lower-bound versus upper-floor comparison on this path too.",
+    "how": "line"
+   },
+   "gpt-6.2-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking for numerical certification: The exact inequality and the SVD caveat are correct, but they leave the separate R.T1_floor path unguarded. A computed Gram lower bound one ulp above a computed seed floor can yield REFUTED even if the exact order is reversed. Use a conservative lower bound and upper floor, or route this comparison through an informal rule.",
+    "how": "line"
+   }
+  },
+  "K2-width": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: While partial rightly marks R.T1_pad informal, its claim 'so anything routed through it is at most ARGUED' is falsified by src/cognitive_core/knowledge/logic.py: conflicts() and _deciders() run on corpus.usable_rules() including R.T1_pad, so assuming [anchors.matched, chart.padded, gram_gap_positive, exact_rotation_exists] yields INCONSISTENT (not ARGUED) and claiming exact_rotation_exists under [anchors.matched, chart.padded] yields KILLABLE_BY via R.T1_pad.",
+    "how": "line"
+   },
+   "gpt-6-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Blocking: the missing padding proof is honestly acknowledged, but 'anything routed through it is at most ARGUED' is false because informal padding can trigger INCONSISTENT.",
+    "how": "line"
+   }
+  },
+  "K8-norm": {
+   "gemini-4-neon": {
+    "verdict": "DISPUTE",
+    "bucket": "deferred",
+    "reason": "[deferred] :: K8-norm concedes cross-width metric variation but omits single-width positive-definiteness failure when p in {0, 1} (p(1-p)=0 gives zero Fisher seminorm for nonzero logit changes, violating InnerProductSpace R E in BiasDominance.lean), and provides zero formal or empirical bridge between the Fisher seminorm and a fixed inner product.",
+    "how": "line"
+   }
+  },
+  "BENCH": {
+   "gpt-5.6-sol-fast": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: Current recall values match, but the mechanism and before/after claim are not fully supported.",
+    "how": "line"
+   },
+   "gpt-6.1-sol": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[partial] :: Non-Blocking: all reported recalls, misses and the 19.2956-versus-19.1950 score flip reproduce. However, IDF is not computed over every graph node: Index excludes non-SEARCHABLE kinds. Adding Evidence, Verdict or Cell nodes alone cannot cause the asserted IDF mechanism.",
+    "how": "line"
+   },
+   "gpt-6.2-astra": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "partial :: The ablation reproduces both recall drops, unchanged recall@3, and cross-family 19.29557 over seed 19.19505; changing IDF alone flips the pair. But IDF uses 564 searchable nodes, not all 613 graph nodes. Adding only Verdict nodes would not change it. Top-3 recovered 15/15 with Hypothesis filtering, not overall (13/15).",
+    "how": "line"
+   },
+   "mai-code-2": {
+    "verdict": "DISPUTE",
+    "bucket": "partial",
+    "reason": "[PARTIAL] :: the recall degradation and miss sets are reproducible, but the printed near-tie scores 19.29 vs 19.19 are false; current BM25 scores are 19.221145443 for cross-family and 19.124426921 for seed convergence.",
+    "how": "line"
+   }
+  }
+ },
+ "cannot_verify": {
+  "P2-affine-gloss": {
+   "gemini-4-neon": "All four atoms (writer.affine, scale_rule_known, gram_agreement, representations_identical) exist in current corpus.json, but all four appear only in hypotheses/witnesses and in zero rules, and the earlier panel-2 review packet quoted by the reviewer is absent from the repository so whether that pac"
+  },
+  "BENCH": {
+   "gpt-6-luna": "CANNOT_VERIFY. Current scores are recorded, but the pre-addition values appear only as prose; no baseline corpus/query rankings are supplied to independently reconstruct the claimed drop. :: The current artifact supports 0.667 overall and 0.8 for hypotheses, but cannot establish that adding the 48 o",
+   "gpt-6-sol": "The file records current 15-case recall and the code computes IDF over all indexed nodes, but no independently bound pre-addition graph, ranked outputs, or isolated before/after run is supplied to verify that adding the 48 objections caused the reported drop or score flip.",
+   "grok-4.7": "The after recall array matches the measured block, but the drop from 0.733 to 0.667 and 0.867 to 0.8, and BM25 19.29 versus 19.19, occur only in the author caveat, with no paired before measurement.",
+   "mai-code-2-flash": "CANNOT_VERIFY BENCH baseline :: the baseline before the 48 objections is claimed but the prior corpus/index artifact is absent. :: Only the post-change retrieval benchmark is shown; the baseline 0.733 and 0.867 values cannot be independently reproduced. :: Publish the pre-change graph and benchmark "
+  }
+ },
+ "extras": {
+  "claude-opus-5.5": [
+   "H.msp_dimension_fill_dense_unbounded is mathematically POSSIBLE. It is left KILLABLE_BY, killable only by its own negation.",
+   "CurvBounded quantifies over every x, while prior.curvature_bound is glossed for the interval through the target only. So linear_extrapolation_error (R.T3b_upper) assumes more than the atom gives.",
+   "Witness 'holds' lists are written by the author. _witness_for and test_panel2_gloss_corrections_hold check only membership in those same lists.",
+   "The dim.donor_lt_recipient gloss uses parameter counts (1e3 vs 1e13) as its example of manifold dimension k < N, and the Lean domain is all of R^k."
+  ],
+  "claude-sonnet-5.5": [
+   "The ATOM GLOSSARY omits cross_gram_bound_exceeds_seed_floor (R.T1_floor premise), so the fidelity of that atom to gram_certificate cannot be checked from the packet.",
+   "R.T1_float_within is informal and positive (reflection issue); H.rotation_plato_key is therefore ARGUED, not decided, so any summary that treats the cross-family rotation as measured overstates it.",
+   "Forecast node status 'bounded' and the retrieve footer 'cited rules are established' can mislead for uncertified estimated-M bands; a zero-width band would still print if M_hat=0.",
+   "Seal and commit timestamps are self-asserted; all P2 'sealed before the run' claims (including local_slope) rest on it."
+  ],
+  "gemini-4-argon": [
+   "Domain-vs-manifold dimension gap in R.Tdim_diff, R.Tdim_lip, R.Tdim_diff_compact, and R.Tdim_lip_compact: the atom dim.donor_lt_recipient specifies that the donor representation manifold has intrinsic dimension k < N, but the cited Lean theorems in IntrinsicDim.lean (writer_range_interior_empty, writer_compact_image_not_dense, etc.) require the writer's domain vector space itself to be EuclideanSpace R (Fin k) with ambient dimension k < N, which fails when a k-dimensional donor manifold is embedded in an ambient activation space R^D with D >= N.",
+   "Thirteen rules in corpus.json (R.T1_pad, R.T1_floor, R.Tdim_diff, R.Tdim_diff_compact, R.T6n, R.T8, R.T8b, R.T8c, R.T3b_minimax, R.T4a, R.T4n, R.T4s, R.span_metric) are disconnected dead code in the deduction graph—none is ever reached by any hypothesis derivation, revival route, or killable_by/supportable_by decider set, and R.T1_floor's gram_certificate_exceeds_seed_floor is false for all 288 cross-family pairs in geometry-snapshot.json (certified_above_floor = 0).",
+   "H.exact_rotation is evaluated as empirically REFUTED in logic.py by combining formal rule R.T1_exact (gram_gap_positive => ¬exact_rotation_exists, proved over exact reals in GramObstruction.lean) with floating-point measurements where gram_gap > 0.0 is triggered by any float rounding noise, bypassing the seed-noise floor required by R.T1_floor and R.T1_float.",
+   "Multi-scope verdict aggregation in logic.py (_evaluate_instance, lines 369-388) silently drops open-scope deciders and revival routes whenever at least one scope is refuted or supported: for H.seed_convergence@* (refuted in deep, open in shallow, supported in gated), Verdict.status is reported as REFUTED with empty killable_by/supportable_by, hiding that shallow remains undecided and masking scope-level SUPPORTED/OPEN status from top-level callers.",
+   "Witness overclaim in W.nonlinear_rank, W.affine_rank, W.recipient_state, and W.moment_curve: their Lean theorems in Counting.lean and IntrinsicDim.lean use the zero donor matrix (X = 0) or a 3-point Fin 3 -> R^2 map and prove only rank inequalities or LinearIndependent on 2 vectors, without constructing the donor-only map w(X) or curve gamma: R -> R^d asserted in their corpus.json holds literals."
+  ],
+  "gemini-4-hydrogen": [
+   "src/cognitive_core/knowledge/logic.py (needs/evaluate/_evaluate_instance) passes rules=None to _deciders() in evaluate() and _evaluate_instance(), defaulting to usable_rules() (including informal rules) unlike _argued() which restricts to formal_rules(corpus).",
+   "src/cognitive_core/knowledge/graph_build.py (_objection_target) maps only R., W., H., and lean: refs to Objects hyperedges and ignores file paths, leaving 19 OPEN objections disconnected from all target nodes.",
+   "src/cognitive_core/knowledge/graph_build.py (_forecasts) marks Forecast nodes bounded whenever curvature is not None without checking float(curvature) > 0, violating prior.curvature_bound (M > 0) for collinear observed widths.",
+   "src/cognitive_core/knowledge/corpus.json defines rank_increased as \"the writer's output X W (before anything is added to the recipient's own state)\", hardcoding homogeneous linear X W even though W.affine_rank and W.nonlinear_rank hold rank_increased.",
+   "src/cognitive_core/knowledge/logic.py (_evaluate_instance) sets verdict.argues = str(argued[0][1].literal) when scopes have conflicting argued_refuted and argued_supported directions, while export.py registry() omits open panel threats (Objects) and argues on hypothesis/forecast records."
+  ],
+  "gemini-4-neon": [
+   "graph_build.py:_objection_target only resolves R./W./H./lean: refs and drops file refs, leaving 19 open Objection nodes completely disconnected with zero Objects edges (K1-verified-computation, K15-faithfulness, K15-llm-review, K15-statement-gaming, K16-BW-equals-Procrustes, K16-anchor-dim, K16-entailment, K16-flags-declared, K16-no-eval, K16-provenance-binding, K16-schema-gaps, K16-status-vocab, K16-truth-maintenance, K8-chart-premise, K9-batch-var, K9-precision, K9-seal-timestamp, P2-retrieval-adequacy, P2-tolerance-band), so they never surface under open panel threats in retrieve.describe.",
+   "graph_build.py:187 defines OPEN_BUCKETS = {'partial', 'deferred', 'acknowledged'}, marking rescoped objections (K13-RMSE-gap, K13-additive, K13-lossless-def, K12-b-wording, K12-c-distance-sign, K14-quotient, K10-shuffled, K11-inverse, K16-descriptive, K16-retrieval-candidates) as open=False ('answered') and suppressing their scope limitations from retrieval threat warnings.",
+   "formal_lean/CognitiveCoreProofs/BiasDominance.lean:18 still documents sep_const_of_no_bias as 'b = 0 gives a width-independent separation (balanced batch)', directly contradicting evidence/knowledge/sealed-forecast.json:24 ('a balanced batch does not imply b = 0').",
+   "evidence/knowledge/panel1-dispositions.json:342 marks K5-infinite-donors as fixed claiming donor_only_distinct_writes_card covers infinite donor sets, but for continuous representations R -> R^N, |R| = |R^N| = continuum makes the cardinal inequality |w(R)| <= |R| mathematically vacuous.",
+   "src/cognitive_core/knowledge/geometry.py:183 (extrapolation_band) returns curvature=0 and bounded=True with zero-width T3b error bars (two_point_minimax_lower_log = interpolant_upper_log = 0) whenever 3+ observed log-log points are collinear (M_hat=0), despite R.T3b_minimax requiring M > 0 and unobserved curvature being unbounded."
+  ],
+  "gpt-6-astra": [
+   "Blocking: several OPEN threats are unreachable through hypothesis expansion because file-only references create no Objects edges."
+  ],
+  "gpt-6-luna": [
+   "R.T3 and R.T3e cite scale_law_nonidentifiable without encoding distinct observed coordinates or an unobserved target.",
+   "R.T3b_upper's atom bounds curvature only on the interval through the target, but linear_extrapolation_error requires CurvBounded, which quantifies over all real x.",
+   "H.msp_dimension_fill_dense_unbounded assumes ¬donor.compact_domain, which does not mean the donor set is unbounded."
+  ],
+  "gpt-6-sol": [
+   "Blocking: rank_increased is defined as rank(XW)>rank(X), but W.affine_rank proves rank(XW+C)>rank(X). Its X=W=0, C=1 example has rank(XW)=0. Give affine output a separate literal or define the increment to include C.",
+   "Non-Blocking: With fewer than three widths, geometry.py has no curvature estimate, yet graph_build.py links the Forecast to R.T3b_none and retrieval says there is no curvature bound. An external bound could exist. Distinguish missing estimate from an unbounded prior."
+  ],
+  "gpt-6.1-sol": [
+   "Blocking: measurement citation binding drops dataset scope. _verdict_edges indexes measurements by source plus literal only, so two datasets sharing those fields cause one verdict to cite the other dataset's evidence.",
+   "Non-Blocking: default one-hop hypothesis retrieval omits open threats attached to supporting rules. The H.drift_power_law context includes R.T4 but excludes its open K8-norm caveat, weakening the promised adversarial context."
+  ],
+  "gpt-6.2-astra": [
+   "A missing curvature estimate is rendered as mathematical unboundedness: the gated-family forecast at width 4096 says no finite error bar because only two widths exist. With an affine prior those two points give zero extrapolation error. Report “not estimated” unless the admissible class is known to have unbounded target error.",
+   "H.span_vs_intrinsic_toy encodes ¬(rank exceeds estimate at every checkpoint), not “rank never exceeds the estimate.” With one checkpoint above and one below, the encoded claim is true and the prose claim false. Use separate all-checkpoint and any-checkpoint literals.",
+   "R.T3b_upper's atom assumes the curvature bound only on the interval through the target; Lean's CurvBounded requires it on all of ℝ. A curve zero on that interval and cubic beyond the target satisfies the atom but cannot instantiate the cited theorem directly. Prove the interval-local version."
+  ],
+  "gpt-6.2-sol": [
+   "Blocking: Corpus loading checks theorem names and audit status, not whether a Horn rule's literals express the theorem. Flipping a rule's conclusion can retain its proved label. Verify the translation or label it as a manually reviewed mapping.",
+   "Non-Blocking: A forecast with too few widths to estimate M is presented as having no finite error bar. Missing an estimate does not establish a rich admissible class; even two observations identify an affine law. Say that no bound was established unless the no-prior premise is supplied.",
+   "Blocking for provenance: The verdict loader trusts the asserted forecast measurement without checking the seal/results digests or recomputing P1/P2. If results change while the measurement stays stale, SUPPORTED can persist. Verify the bound scoring records before admitting the literal."
+  ],
+  "grok-4.6": [
+   "W.dimH_regularity.holds includes ¬donor.compact_domain, which dimH_bound_needs_regularity never proves.",
+   "Forecast nodes still link T3b Lean rules while certified:false, so retrieved bands can look theorem-backed beside estimated M.",
+   "H.span_vs_intrinsic_toy English still parenthetically equates TwoNN with occupied dimension; only the claim literal and note are narrowed.",
+   "R.T3n still omits Lean low_degree_identifiable's Set.InjOn x s (distinct size labels).",
+   "evaluate() DEAD-from-witness on universals also hits H.span_rank_as_usage/H.few_probes_identify: a countermodel is treated as impossibility."
+  ],
+  "grok-4.7": [
+   "R.T3 and R.T3e are formal and cite scale_law_nonidentifiable with only prior.class_too_rich. The theorem also needs Set.InjOn on the size map and x* outside the observed sizes. Colliding or repeated sites are a failing case, so the formal DEAD and SUPPORTED scale-law verdicts overclaim.",
+   "R.T3n's low_degree_identifiable likewise needs Set.InjOn. The narrowed polynomial class answers its own objection, but duplicate observation sites still make degree less than the index count fail to determine the value at a new x*."
+  ]
+ }
+}

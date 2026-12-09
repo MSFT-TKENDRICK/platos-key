@@ -23,6 +23,10 @@ for the package interface, evidence, and limits. See [the binding protocol](docs
 for the evaluator entry points, evidence limits and restart behavior; see `docs/l1-design.md` for the L1
 formats, invariants, public interfaces and intentional limitations, and
 `evidence/l1-tdd-record.json` for the red/green and outer-loop decision record.
+The [knowledge layer](docs/knowledge-layer.md) (`cognitive-core-knowledge`)
+records the representation-geometry results as Lean-backed rules and verdicts,
+in a typed hypergraph that graph RAG can query. It prunes hypotheses that the
+proofs rule out before anyone runs them.
 
 ## Trust profile (read this first)
 

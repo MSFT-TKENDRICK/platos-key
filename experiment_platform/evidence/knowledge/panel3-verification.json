@@ -1,0 +1,2328 @@
+{
+ "schema": "knowledge.panel-verification/1",
+ "panel": 3,
+ "adjudication": {
+  "file": "panel3-adjudication.json",
+  "sha256": "c57f36826909b3e0eb38e414ddf970c1381be7e0b02be96dfd8599215ef2d1c2",
+  "models": 26,
+  "entries": 52,
+  "script": "scripts/panel_adjudicate.py",
+  "inputs": {
+   "panel3-review.json": "59ac59b9d4aca6a6d69f6275f05413210931d6f3976ae94a49880bebc2f25302",
+   "panel3-packet.txt": "10068122a4e7bcf8318b9a096262689436b10eef5bd137df455bad7a25295f58",
+   "panel3-tokens.json": "007279d8d8f2343e246158a98730b300c88d5eb8db236a906229bf4d0354eec4"
+  }
+ },
+ "disputes": [
+  {
+   "id": "BENCH",
+   "disputed_by": [
+    "gpt-5.6-sol-fast",
+    "gpt-6.1-sol",
+    "gpt-6.2-astra",
+    "mai-code-2"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "retrieval-benchmark.json",
+    "bucket": "caveat",
+    "resolution": "The benchmark records a fragility caveat: after panel 3, with no change to the scoring code, hypothesis-only recall@1 moved from 0.8 to 0.933 while objection prose and other indexed corpus text both changed, so the cause is not isolated; no pre-addition ranking artifact exists, so the panel-2 drop cannot be reconstructed. Panel 4 majority-disputed the earlier wording 'IDF is computed over every node': IDF covers the searchable kinds only. The caveats now say so."
+   }
+  },
+  {
+   "id": "K2-eps",
+   "disputed_by": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "deferred",
+    "partial"
+   ],
+   "current": {
+    "file": "panel1-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "K2-width",
+   "disputed_by": [
+    "gemini-4-neon",
+    "gpt-6-astra"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel1-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "K8-norm",
+   "disputed_by": [
+    "gemini-4-neon"
+   ],
+   "proposed_buckets": [
+    "deferred"
+   ],
+   "current": {
+    "file": "panel1-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-K15-joint-vacuity",
+   "disputed_by": [
+    "claude-opus-5.5",
+    "gemini-4-neon",
+    "gpt-5.6-luna",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-K2-eps",
+   "disputed_by": [
+    "gpt-6-astra",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-K2-reflection",
+   "disputed_by": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-6.1-terra"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-K8-balanced",
+   "disputed_by": [
+    "gemini-4-argon",
+    "gpt-6.2-sol",
+    "grok-4.7"
+   ],
+   "proposed_buckets": [
+    "acknowledged",
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-K8-chart",
+   "disputed_by": [
+    "gemini-4-argon",
+    "gemini-4-neon"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-K8-norm",
+   "disputed_by": [
+    "gemini-4-neon"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-K9-batch-var",
+   "disputed_by": [
+    "gemini-4-neon"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-T1r-increment",
+   "disputed_by": [
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "partial",
+    "rescoped"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-T3b-premises",
+   "disputed_by": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.7"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-T3n-class",
+   "disputed_by": [
+    "claude-haiku-5.5",
+    "gpt-5.6-luna",
+    "gpt-6-luna",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "mai-code-2"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-T4-premises",
+   "disputed_by": [
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-T8-decoder",
+   "disputed_by": [
+    "gemini-4-carbon"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "rebutted"
+   }
+  },
+  {
+   "id": "P2-additive-context",
+   "disputed_by": [
+    "claude-haiku-5.5",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-cka-identity",
+   "disputed_by": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-dense-vs-interior",
+   "disputed_by": [
+    "gemini-4-carbon",
+    "gpt-6-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-dimH-witness",
+   "disputed_by": [
+    "gemini-4-carbon",
+    "grok-4.7"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-dispositions-general",
+   "disputed_by": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "fixed",
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-engine-contract",
+   "disputed_by": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-forecast-uncertified",
+   "disputed_by": [
+    "gpt-6-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-gram-witness-polarity",
+   "disputed_by": [
+    "claude-opus-5.5",
+    "gemini-4-neon",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra"
+   ],
+   "proposed_buckets": [
+    "deferred",
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-informal-steps",
+   "disputed_by": [
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-mds-non-euclidean",
+   "disputed_by": [
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "mai-code-2-flash"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-msp-fill-readings",
+   "disputed_by": [
+    "claude-haiku-5.5",
+    "gemini-4-neon",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "fixed"
+   }
+  },
+  {
+   "id": "P2-random-guess-informal",
+   "disputed_by": [
+    "gemini-4-neon"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-retrieval-adequacy",
+   "disputed_by": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "proposed_buckets": [
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-span-intrinsic-informal",
+   "disputed_by": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gpt-5.6-sol-fast",
+    "gpt-6.1-terra"
+   ],
+   "proposed_buckets": [
+    "partial",
+    "rescoped"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "partial"
+   }
+  },
+  {
+   "id": "P2-zero-width",
+   "disputed_by": [
+    "claude-opus-5.5",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "proposed_buckets": [
+    "acknowledged",
+    "addressed",
+    "partial"
+   ],
+   "current": {
+    "file": "panel2-dispositions.json",
+    "bucket": "acknowledged"
+   }
+  }
+ ],
+ "cannot_verify": {
+  "P2-affine-gloss": {
+   "gemini-4-neon": "All four atoms (writer.affine, scale_rule_known, gram_agreement, representations_identical) exist in current corpus.json, but all four appear only in hypotheses/witnesses and in zero rules, and the earlier panel-2 review packet quoted by the reviewer is absent from the repository so whether that pac"
+  },
+  "BENCH": {
+   "gpt-6-luna": "CANNOT_VERIFY. Current scores are recorded, but the pre-addition values appear only as prose; no baseline corpus/query rankings are supplied to independently reconstruct the claimed drop. :: The current artifact supports 0.667 overall and 0.8 for hypotheses, but cannot establish that adding the 48 o",
+   "gpt-6-sol": "The file records current 15-case recall and the code computes IDF over all indexed nodes, but no independently bound pre-addition graph, ranked outputs, or isolated before/after run is supplied to verify that adding the 48 objections caused the reported drop or score flip.",
+   "grok-4.7": "The after recall array matches the measured block, but the drop from 0.733 to 0.667 and 0.867 to 0.8, and BM25 19.29 versus 19.19, occur only in the author caveat, with no paired before measurement.",
+   "mai-code-2-flash": "CANNOT_VERIFY BENCH baseline :: the baseline before the 48 objections is claimed but the prior corpus/index artifact is absent. :: Only the post-change retrieval benchmark is shown; the baseline 0.733 and 0.867 values cannot be independently reproduced. :: Publish the pre-change graph and benchmark "
+  }
+ },
+ "extras": [
+  {
+   "cluster": "file-refs-unreachable",
+   "agreement": "AGREED",
+   "models": [
+    "gemini-4-hydrogen#1",
+    "gemini-4-neon#0",
+    "gpt-6-astra#0"
+   ],
+   "outcome": "fixed",
+   "resolution": "Panel 4 (17 of 22) showed the panel-3 fix did not work: File nodes are containers expand() does not enter. Now a ref to an evidence file, or to the code deriving literals from it, also targets (by full repo path) every hypothesis judged by a measurement that depends on it; an objection reaching no hypothesis, rule, witness or theorem is scoped global and listed as an engine-wide threat.",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py",
+    "src/cognitive_core/knowledge/retrieve.py",
+    "tests/test_knowledge_graph.py"
+   ],
+   "findings": {
+    "gemini-4-hydrogen#1": "src/cognitive_core/knowledge/graph_build.py (_objection_target) maps only R., W., H., and lean: refs to Objects hyperedges and ignores file paths, leaving 19 OPEN objections disconnected from all target nodes.",
+    "gemini-4-neon#0": "graph_build.py:_objection_target only resolves R./W./H./lean: refs and drops file refs, leaving 19 open Objection nodes completely disconnected with zero Objects edges (K1-verified-computation, K15-faithfulness, K15-llm-review, K15-statement-gaming, K16-BW-equals-Procrustes, K16-anchor-dim, K16-entailment, K16-flags-declared, K16-no-eval, K16-provenance-binding, K16-schema-gaps, K16-status-vocab, K16-truth-maintenance, K8-chart-premise, K9-batch-var, K9-precision, K9-seal-timestamp, P2-retrieval-adequacy, P2-tolerance-band), so they never surface under open panel threats in retrieve.describe.",
+    "gpt-6-astra#0": "Blocking: several OPEN threats are unreachable through hypothesis expansion because file-only references create no Objects edges."
+   }
+  },
+  {
+   "cluster": "forecast-bounded-label",
+   "agreement": "AGREED",
+   "models": [
+    "claude-sonnet-5.5#2",
+    "gemini-4-hydrogen#2",
+    "gemini-4-neon#4",
+    "grok-4.6#1"
+   ],
+   "outcome": "fixed",
+   "resolution": "Estimated-M forecasts are labelled conditional_bound with certified: false and say NOT CERTIFIED; a zero second difference yields envelope zero_curvature instead of a zero-width bar. The T3b edges stay because the theorems hold given M; the edge premise says M is estimated. Panel 4 (13 of 21) found raw Forecast nodes and registry records still said bounded: true; they now say bounded: false.",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py",
+    "src/cognitive_core/knowledge/retrieve.py",
+    "src/cognitive_core/knowledge/geometry.py",
+    "R.T3b_upper"
+   ],
+   "findings": {
+    "claude-sonnet-5.5#2": "Forecast node status 'bounded' and the retrieve footer 'cited rules are established' can mislead for uncertified estimated-M bands; a zero-width band would still print if M_hat=0.",
+    "gemini-4-hydrogen#2": "src/cognitive_core/knowledge/graph_build.py (_forecasts) marks Forecast nodes bounded whenever curvature is not None without checking float(curvature) > 0, violating prior.curvature_bound (M > 0) for collinear observed widths.",
+    "gemini-4-neon#4": "src/cognitive_core/knowledge/geometry.py:183 (extrapolation_band) returns curvature=0 and bounded=True with zero-width T3b error bars (two_point_minimax_lower_log = interpolant_upper_log = 0) whenever 3+ observed log-log points are collinear (M_hat=0), despite R.T3b_minimax requiring M > 0 and unobserved curvature being unbounded.",
+    "grok-4.6#1": "Forecast nodes still link T3b Lean rules while certified:false, so retrieved bands can look theorem-backed beside estimated M."
+   }
+  },
+  {
+   "cluster": "missing-estimate-not-unbounded",
+   "agreement": "AGREED",
+   "models": [
+    "gpt-6-sol#1",
+    "gpt-6.2-astra#0",
+    "gpt-6.2-sol#1"
+   ],
+   "outcome": "fixed",
+   "resolution": "A forecast with no curvature envelope links R.T3b_upper and R.T3b_none with premise 'none established'; retrieval says no error bar was established, and that none exists only if the admissible curves have unbounded curvature.",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py",
+    "src/cognitive_core/knowledge/retrieve.py",
+    "tests/test_knowledge_graph.py",
+    "R.T3b_none"
+   ],
+   "findings": {
+    "gpt-6-sol#1": "Non-Blocking: With fewer than three widths, geometry.py has no curvature estimate, yet graph_build.py links the Forecast to R.T3b_none and retrieval says there is no curvature bound. An external bound could exist. Distinguish missing estimate from an unbounded prior.",
+    "gpt-6.2-astra#0": "A missing curvature estimate is rendered as mathematical unboundedness: the gated-family forecast at width 4096 says no finite error bar because only two widths exist. With an affine prior those two points give zero extrapolation error. Report “not estimated” unless the admissible class is known to have unbounded target error.",
+    "gpt-6.2-sol#1": "Non-Blocking: A forecast with too few widths to estimate M is presented as having no finite error bar. Missing an estimate does not establish a rich admissible class; even two observations identify an affine law. Say that no bound was established unless the no-prior premise is supplied."
+   }
+  },
+  {
+   "cluster": "curvature-interval-vs-global",
+   "agreement": "AGREED",
+   "models": [
+    "claude-opus-5.5#1",
+    "gpt-6-luna#1",
+    "gpt-6.2-astra#2"
+   ],
+   "outcome": "rescoped",
+   "resolution": "prior.curvature_bound is glossed as the whole-line class Lean's CurvBounded uses; reducing it to the interval through the target is stated as an informal step.",
+   "refs": [
+    "R.T3b_upper"
+   ],
+   "findings": {
+    "claude-opus-5.5#1": "CurvBounded quantifies over every x, while prior.curvature_bound is glossed for the interval through the target only. So linear_extrapolation_error (R.T3b_upper) assumes more than the atom gives.",
+    "gpt-6-luna#1": "R.T3b_upper's atom bounds curvature only on the interval through the target, but linear_extrapolation_error requires CurvBounded, which quantifies over all real x.",
+    "gpt-6.2-astra#2": "R.T3b_upper's atom assumes the curvature bound only on the interval through the target; Lean's CurvBounded requires it on all of ℝ. A curve zero on that interval and cubic beyond the target satisfies the atom but cannot instantiate the cited theorem directly. Prove the interval-local version."
+   }
+  },
+  {
+   "cluster": "rank-increased-affine",
+   "agreement": "AGREED",
+   "models": [
+    "gpt-6-sol#0",
+    "gemini-4-hydrogen#3"
+   ],
+   "outcome": "fixed",
+   "resolution": "The rank_increased gloss covers the writer's output w(X) for linear (X W), affine (X W + C) and nonlinear writers, matching W.affine_rank and W.nonlinear_rank (panel 4 found the nonlinear case missing); R.T1r bounds only the homogeneous X W.",
+   "refs": [
+    "W.affine_rank",
+    "W.nonlinear_rank",
+    "R.T1r"
+   ],
+   "findings": {
+    "gpt-6-sol#0": "Blocking: rank_increased is defined as rank(XW)>rank(X), but W.affine_rank proves rank(XW+C)>rank(X). Its X=W=0, C=1 example has rank(XW)=0. Give affine output a separate literal or define the increment to include C.",
+    "gemini-4-hydrogen#3": "src/cognitive_core/knowledge/corpus.json defines rank_increased as \"the writer's output X W (before anything is added to the recipient's own state)\", hardcoding homogeneous linear X W even though W.affine_rank and W.nonlinear_rank hold rank_increased."
+   }
+  },
+  {
+   "cluster": "injon-premises",
+   "agreement": "AGREED",
+   "models": [
+    "gpt-6-luna#0",
+    "grok-4.6#3",
+    "grok-4.7#0",
+    "grok-4.7#1"
+   ],
+   "outcome": "fixed",
+   "resolution": "R.T3, R.T3e and R.T3n take sizes.distinct (Set.InjOn) and, where the theorem needs it, target.distinct_from_observed as premises.",
+   "refs": [
+    "R.T3",
+    "R.T3e",
+    "R.T3n"
+   ],
+   "findings": {
+    "gpt-6-luna#0": "R.T3 and R.T3e cite scale_law_nonidentifiable without encoding distinct observed coordinates or an unobserved target.",
+    "grok-4.6#3": "R.T3n still omits Lean low_degree_identifiable's Set.InjOn x s (distinct size labels).",
+    "grok-4.7#0": "R.T3 and R.T3e are formal and cite scale_law_nonidentifiable with only prior.class_too_rich. The theorem also needs Set.InjOn on the size map and x* outside the observed sizes. Colliding or repeated sites are a failing case, so the formal DEAD and SUPPORTED scale-law verdicts overclaim.",
+    "grok-4.7#1": "R.T3n's low_degree_identifiable likewise needs Set.InjOn. The narrowed polynomial class answers its own objection, but duplicate observation sites still make degree less than the index count fail to determine the value at a new x*."
+   }
+  },
+  {
+   "cluster": "donor-dimension-gloss",
+   "agreement": "AGREED",
+   "models": [
+    "claude-opus-5.5#3",
+    "gemini-4-argon#0"
+   ],
+   "outcome": "rescoped",
+   "resolution": "dim.donor_lt_recipient is glossed as a domain R^k with k < N, not as parameter counts; manifold charts are an informal step.",
+   "refs": [
+    "R.Tdim_diff",
+    "R.Tdim_lip"
+   ],
+   "findings": {
+    "claude-opus-5.5#3": "The dim.donor_lt_recipient gloss uses parameter counts (1e3 vs 1e13) as its example of manifold dimension k < N, and the Lean domain is all of R^k.",
+    "gemini-4-argon#0": "Domain-vs-manifold dimension gap in R.Tdim_diff, R.Tdim_lip, R.Tdim_diff_compact, and R.Tdim_lip_compact: the atom dim.donor_lt_recipient specifies that the donor representation manifold has intrinsic dimension k < N, but the cited Lean theorems in IntrinsicDim.lean (writer_range_interior_empty, writer_compact_image_not_dense, etc.) require the writer's domain vector space itself to be EuclideanSpace R (Fin k) with ambient dimension k < N, which fails when a k-dimensional donor manifold is embedded in an ambient activation space R^D with D >= N."
+   }
+  },
+  {
+   "cluster": "self-asserted-seal",
+   "agreement": "AGREED",
+   "models": [
+    "claude-sonnet-5.5#3",
+    "gpt-6.2-sol#2"
+   ],
+   "outcome": "partial",
+   "resolution": "A sealed atom, a seal file or a scoring block now forces the check (panel 4 found it opt-in): the seal and results files must match the recorded LF-normalised SHA-256 digests, agree on P1 and P2, the literal must equal P1 and P2, and the row must carry the seal's scope and point at /scoring (tested by tampering). P1 and P2 are compared, not recomputed; the seal's timing is self-attested.",
+   "refs": [
+    "src/cognitive_core/knowledge/corpus.py",
+    "tests/test_knowledge_graph.py",
+    "docs/knowledge-layer.md"
+   ],
+   "findings": {
+    "claude-sonnet-5.5#3": "Seal and commit timestamps are self-asserted; all P2 'sealed before the run' claims (including local_slope) rest on it.",
+    "gpt-6.2-sol#2": "Blocking for provenance: The verdict loader trusts the asserted forecast measurement without checking the seal/results digests or recomputing P1/P2. If results change while the measurement stays stale, SUPPORTED can persist. Verify the bound scoring records before admitting the literal."
+   }
+  },
+  {
+   "cluster": "author-written-holds",
+   "agreement": "AGREED",
+   "models": [
+    "claude-opus-5.5#2",
+    "gemini-4-argon#4",
+    "gpt-6.2-sol#0",
+    "grok-4.6#0"
+   ],
+   "outcome": "partial",
+   "resolution": "W.dimH_regularity now proves ¬donor.compact_domain as a Lean conjunct. W.nonlinear_rank now also cites moment_curve_differentiable and maps each holds literal to its conjunct. The remaining literals hold by the witness map's form or type (W.affine_rank, W.recipient_state); no check derives holds lists from Lean statements, so the gloss stays the weakest link.",
+   "refs": [
+    "W.dimH_regularity",
+    "W.nonlinear_rank",
+    "W.affine_rank",
+    "W.recipient_state",
+    "docs/knowledge-layer.md"
+   ],
+   "findings": {
+    "claude-opus-5.5#2": "Witness 'holds' lists are written by the author. _witness_for and test_panel2_gloss_corrections_hold check only membership in those same lists.",
+    "gemini-4-argon#4": "Witness overclaim in W.nonlinear_rank, W.affine_rank, W.recipient_state, and W.moment_curve: their Lean theorems in Counting.lean and IntrinsicDim.lean use the zero donor matrix (X = 0) or a 3-point Fin 3 -> R^2 map and prove only rank inequalities or LinearIndependent on 2 vectors, without constructing the donor-only map w(X) or curve gamma: R -> R^d asserted in their corpus.json holds literals.",
+    "gpt-6.2-sol#0": "Blocking: Corpus loading checks theorem names and audit status, not whether a Horn rule's literals express the theorem. Flipping a rule's conclusion can retain its proved label. Verify the translation or label it as a manually reviewed mapping.",
+    "grok-4.6#0": "W.dimH_regularity.holds includes ¬donor.compact_domain, which dimH_bound_needs_regularity never proves."
+   }
+  },
+  {
+   "cluster": "span-vs-intrinsic-encoding",
+   "agreement": "AGREED",
+   "models": [
+    "gpt-6.2-astra#1",
+    "grok-4.6#2"
+   ],
+   "outcome": "fixed",
+   "resolution": "H.span_vs_intrinsic_toy's text now matches its claim literal and no longer equates TwoNN with occupied dimension.",
+   "refs": [
+    "H.span_vs_intrinsic_toy"
+   ],
+   "findings": {
+    "gpt-6.2-astra#1": "H.span_vs_intrinsic_toy encodes ¬(rank exceeds estimate at every checkpoint), not “rank never exceeds the estimate.” With one checkpoint above and one below, the encoded claim is true and the prose claim false. Use separate all-checkpoint and any-checkpoint literals.",
+    "grok-4.6#2": "H.span_vs_intrinsic_toy English still parenthetically equates TwoNN with occupied dimension; only the claim literal and note are narrowed."
+   }
+  },
+  {
+   "cluster": "msp-dense-unbounded",
+   "agreement": "AGREED",
+   "models": [
+    "claude-opus-5.5#0",
+    "gpt-6-luna#2"
+   ],
+   "outcome": "acknowledged",
+   "resolution": "KILLABLE_BY lists only the claim's negation because no rule decides it; its possibility is argued informally with no Lean witness. The text now says the domain is noncompact, not unbounded.",
+   "refs": [
+    "H.msp_dimension_fill_dense_unbounded"
+   ],
+   "findings": {
+    "claude-opus-5.5#0": "H.msp_dimension_fill_dense_unbounded is mathematically POSSIBLE. It is left KILLABLE_BY, killable only by its own negation.",
+    "gpt-6-luna#2": "H.msp_dimension_fill_dense_unbounded assumes ¬donor.compact_domain, which does not mean the donor set is unbounded."
+   }
+  },
+  {
+   "cluster": "packet-glossary-omission",
+   "agreement": "SINGLE",
+   "models": [
+    "claude-sonnet-5.5#0"
+   ],
+   "outcome": "acknowledged",
+   "resolution": "The panel packet's glossary omitted cross_gram_bound_exceeds_seed_floor; the atom is in corpus.json. A packet defect, not a corpus defect.",
+   "refs": [
+    "R.T1_floor"
+   ],
+   "findings": {
+    "claude-sonnet-5.5#0": "The ATOM GLOSSARY omits cross_gram_bound_exceeds_seed_floor (R.T1_floor premise), so the fidelity of that atom to gram_certificate cannot be checked from the packet."
+   }
+  },
+  {
+   "cluster": "rotation-plato-key-argued",
+   "agreement": "SINGLE",
+   "models": [
+    "claude-sonnet-5.5#1"
+   ],
+   "outcome": "addressed",
+   "resolution": "H.rotation_plato_key is ARGUED and reported as such; R.T1_float_within is informal and cannot prune.",
+   "refs": [
+    "H.rotation_plato_key",
+    "R.T1_float_within"
+   ],
+   "findings": {
+    "claude-sonnet-5.5#1": "R.T1_float_within is informal and positive (reflection issue); H.rotation_plato_key is therefore ARGUED, not decided, so any summary that treats the cross-family rotation as measured overstates it."
+   }
+  },
+  {
+   "cluster": "unreachable-rules",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-argon#1"
+   ],
+   "outcome": "acknowledged",
+   "resolution": "Rules no current verdict cites serve `check`, preflight and forecasts (T3b); R.T1_floor decides nothing on drift-001.",
+   "refs": [
+    "R.T1_floor"
+   ],
+   "findings": {
+    "gemini-4-argon#1": "Thirteen rules in corpus.json (R.T1_pad, R.T1_floor, R.Tdim_diff, R.Tdim_diff_compact, R.T6n, R.T8, R.T8b, R.T8c, R.T3b_minimax, R.T4a, R.T4n, R.T4s, R.span_metric) are disconnected dead code in the deduction graph—none is ever reached by any hypothesis derivation, revival route, or killable_by/supportable_by decider set, and R.T1_floor's gram_certificate_exceeds_seed_floor is false for all 288 cross-family pairs in geometry-snapshot.json (certified_above_floor = 0)."
+   }
+  },
+  {
+   "cluster": "float-noise-refutation",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-argon#2"
+   ],
+   "outcome": "acknowledged",
+   "resolution": "Every one of the 435 Gram-certificate lower bounds is positive (minimum 0.016948). The gap witness is exact rational arithmetic on the stored float values, so it is exact for those values, not for unrounded activations; the float margin used elsewhere is heuristic.",
+   "refs": [
+    "H.exact_rotation",
+    "R.T1_exact"
+   ],
+   "findings": {
+    "gemini-4-argon#2": "H.exact_rotation is evaluated as empirically REFUTED in logic.py by combining formal rule R.T1_exact (gram_gap_positive => ¬exact_rotation_exists, proved over exact reals in GramObstruction.lean) with floating-point measurements where gram_gap > 0.0 is triggered by any float rounding noise, bypassing the seed-noise floor required by R.T1_floor and R.T1_float."
+   }
+  },
+  {
+   "cluster": "refuted-hides-other-scopes",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-argon#3"
+   ],
+   "outcome": "fixed",
+   "resolution": "A REFUTED reason lists the other scopes' results; since panel 4 (7 of 22: routes were still hidden), registry per_scope records export each scope's killable_by, supportable_by and argued_killable_by, and suggest() ranks an open or argued scope's routes as H@scope.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py",
+    "H.seed_convergence"
+   ],
+   "findings": {
+    "gemini-4-argon#3": "Multi-scope verdict aggregation in logic.py (_evaluate_instance, lines 369-388) silently drops open-scope deciders and revival routes whenever at least one scope is refuted or supported: for H.seed_convergence@* (refuted in deep, open in shallow, supported in gated), Verdict.status is reported as REFUTED with empty killable_by/supportable_by, hiding that shallow remains undecided and masking scope-level SUPPORTED/OPEN status from top-level callers."
+   }
+  },
+  {
+   "cluster": "rules-none-in-deciders",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-hydrogen#0"
+   ],
+   "outcome": "fixed",
+   "resolution": "The finding was right when raised (panel 4): _deciders then defaulted to the usable rules. Every pruning call and KILLABLE_BY now passes the formal rules; only argued_killable_by uses the usable (formal + informal) set, by design.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py"
+   ],
+   "findings": {
+    "gemini-4-hydrogen#0": "src/cognitive_core/knowledge/logic.py (needs/evaluate/_evaluate_instance) passes rules=None to _deciders() in evaluate() and _evaluate_instance(), defaulting to usable_rules() (including informal rules) unlike _argued() which restricts to formal_rules(corpus)."
+   }
+  },
+  {
+   "cluster": "argues-first-scope",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-hydrogen#4"
+   ],
+   "outcome": "partial",
+   "resolution": "The registry now exports argues, argued_killable_by and open_threats; argues still shows the first argued scope when scopes conflict, while the reason lists both. Since panel 4, forecast records also carry open_threats inherited through their error-band rules.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py",
+    "src/cognitive_core/knowledge/export.py",
+    "src/cognitive_core/knowledge/retrieve.py"
+   ],
+   "findings": {
+    "gemini-4-hydrogen#4": "src/cognitive_core/knowledge/logic.py (_evaluate_instance) sets verdict.argues = str(argued[0][1].literal) when scopes have conflicting argued_refuted and argued_supported directions, while export.py registry() omits open panel threats (Objects) and argues on hypothesis/forecast records."
+   }
+  },
+  {
+   "cluster": "rescoped-not-open",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-neon#1"
+   ],
+   "outcome": "acknowledged",
+   "resolution": "Rescoped objections are treated as resolved by narrowing the claim; they are not listed as open threats.",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py"
+   ],
+   "findings": {
+    "gemini-4-neon#1": "graph_build.py:187 defines OPEN_BUCKETS = {'partial', 'deferred', 'acknowledged'}, marking rescoped objections (K13-RMSE-gap, K13-additive, K13-lossless-def, K12-b-wording, K12-c-distance-sign, K14-quotient, K10-shuffled, K11-inverse, K16-descriptive, K16-retrieval-candidates) as open=False ('answered') and suppressing their scope limitations from retrieval threat warnings."
+   }
+  },
+  {
+   "cluster": "bias-dominance-doc",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-neon#2"
+   ],
+   "outcome": "fixed",
+   "resolution": "BiasDominance.lean's docstring says b = 0 gives no bias logit change and that a balanced batch does not imply b = 0.",
+   "refs": [
+    "formal_lean/CognitiveCoreProofs/BiasDominance.lean"
+   ],
+   "findings": {
+    "gemini-4-neon#2": "formal_lean/CognitiveCoreProofs/BiasDominance.lean:18 still documents sep_const_of_no_bias as 'b = 0 gives a width-independent separation (balanced batch)', directly contradicting evidence/knowledge/sealed-forecast.json:24 ('a balanced batch does not imply b = 0')."
+   }
+  },
+  {
+   "cluster": "k5-vacuity",
+   "agreement": "SINGLE",
+   "models": [
+    "gemini-4-neon#3"
+   ],
+   "outcome": "partial",
+   "resolution": "The K5 disposition already states the continuum bound is vacuous; dimension binds instead (R.Tdim_lip).",
+   "refs": [
+    "R.Tdim_lip"
+   ],
+   "findings": {
+    "gemini-4-neon#3": "evidence/knowledge/panel1-dispositions.json:342 marks K5-infinite-donors as fixed claiming donor_only_distinct_writes_card covers infinite donor sets, but for continuous representations R -> R^N, |R| = |R^N| = continuum makes the cardinal inequality |w(R)| <= |R| mathematically vacuous."
+   }
+  },
+  {
+   "cluster": "measurement-key-scope",
+   "agreement": "SINGLE",
+   "models": [
+    "gpt-6.1-sol#0"
+   ],
+   "outcome": "fixed",
+   "resolution": "Measurement citations are keyed by source, scope and literal, so two datasets cannot collide (latent: no collision existed).",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py"
+   ],
+   "findings": {
+    "gpt-6.1-sol#0": "Blocking: measurement citation binding drops dataset scope. _verdict_edges indexes measurements by source plus literal only, so two datasets sharing those fields cause one verdict to cite the other dataset's evidence."
+   }
+  },
+  {
+   "cluster": "rule-level-threats",
+   "agreement": "SINGLE",
+   "models": [
+    "gpt-6.1-sol#1"
+   ],
+   "outcome": "fixed",
+   "resolution": "Hypothesis retrieval and the registry include open threats on the rules and witnesses its verdict cites, tagged '(via R.X)'.",
+   "refs": [
+    "src/cognitive_core/knowledge/retrieve.py",
+    "src/cognitive_core/knowledge/export.py",
+    "tests/test_knowledge_graph.py"
+   ],
+   "findings": {
+    "gpt-6.1-sol#1": "Non-Blocking: default one-hop hypothesis retrieval omits open threats attached to supporting rules. The H.drift_power_law context includes R.T4 but excludes its open K8-norm caveat, weakening the promised adversarial context."
+   }
+  },
+  {
+   "cluster": "countermodel-on-universals",
+   "agreement": "SINGLE",
+   "models": [
+    "grok-4.6#4"
+   ],
+   "outcome": "rebutted",
+   "resolution": "A countermodel satisfying the premises and the claim's negation refutes a universal claim; the DEAD reason names that witness, and revival lists the extra assumptions it violates.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py"
+   ],
+   "findings": {
+    "grok-4.6#4": "evaluate() DEAD-from-witness on universals also hits H.span_rank_as_usage/H.few_probes_identify: a countermodel is treated as impossibility."
+   }
+  }
+ ],
+ "extra_counts": {
+  "findings": 44,
+  "clusters": 24,
+  "agreed_clusters": 11,
+  "by_outcome": {
+   "fixed": 23,
+   "rescoped": 5,
+   "partial": 8,
+   "acknowledged": 6,
+   "addressed": 1,
+   "rebutted": 1
+  }
+ },
+ "lean_audit": {
+  "audit_sha256": "a86f3c657b22605d7bc3ab17ba33e1e0ba0498ad632789679ed5b7e6162f20fc",
+  "ok": true,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+ },
+ "post_panel3_revisions": [
+  "File nodes for file-only objection refs",
+  "column-centred Gram witnesses (3x2, 2x1) whose Lean statements carry both halves of the claim; other witnesses' holds are only partly Lean conjuncts (see author-written-holds)",
+  "W.dimH_regularity proves ¬donor.compact_domain",
+  "engine contract: informal rules cannot prune or produce INCONSISTENT",
+  "forecasts: conditional_bound, certified false, zero_curvature envelope, 'none established' premise",
+  "REFUTED reasons list other scopes; measurement keys include scope",
+  "open threats inherited via cited rules/witnesses; registry argues/argued_killable_by/open_threats",
+  "sealed-result digest check in load_measurements",
+  "W.nonlinear_rank cites moment_curve_differentiable",
+  "panel-1/panel-2 disposition text revisions; retrieval benchmark fixed point and caveat"
+ ],
+ "review_status": "panel 4 reviewed the post-panel-3 revisions; see panel4",
+ "panel4": {
+  "adjudication": {
+   "file": "panel4-adjudication.json",
+   "sha256": "5a199f7767f76580534e58ef712e959e1de54984667892fac9396f6c991f248e",
+   "models": 26,
+   "entries": 57,
+   "script": "scripts/panel_adjudicate.py",
+   "inputs": {
+    "panel4-review.json": "6af12aa7a3f0191fc4b17aaffa11e4c8509963c5557616c3b05d0719fed813c0",
+    "panel4-packet.txt": "f17b79b480111e71a9faea43b19cb18bffdaecdef69bdcac22a62ff08e176578",
+    "panel4-tokens.json": "bd0b4dd273867eeca49527b54683b062b4fb6aabedbfc4923f1117103da1aecc"
+   }
+  },
+  "excluded_votes": {
+   "claude-haiku-4.5": [
+    "S6"
+   ],
+   "grok-4.6": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "mai-code-1.1-flash": [
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+   ]
+  },
+  "exclusion_rule": "a section's votes are dropped when that section's canary token is missing or wrong; a model with any failed section has its extras listed but not counted toward agreement",
+  "coverage": {
+   "claude-haiku-4.5": 0,
+   "claude-haiku-5.5": 57,
+   "claude-opus-5.5": 57,
+   "claude-sonnet-5": 57,
+   "claude-sonnet-5.5": 57,
+   "gemini-3.8-flash": 57,
+   "gemini-4-argon": 57,
+   "gemini-4-carbon": 57,
+   "gemini-4-hydrogen": 57,
+   "gemini-4-neon": 57,
+   "gpt-5.3-codex": 57,
+   "gpt-5.6-luna": 57,
+   "gpt-5.6-sol": 57,
+   "gpt-5.6-sol-fast": 57,
+   "gpt-6-astra": 57,
+   "gpt-6-luna": 57,
+   "gpt-6-sol": 57,
+   "gpt-6.1-sol": 57,
+   "gpt-6.1-terra": 57,
+   "gpt-6.2-astra": 57,
+   "gpt-6.2-sol": 57,
+   "grok-4.6": 0,
+   "grok-4.7": 57,
+   "mai-code-1.1-flash": 0,
+   "mai-code-2": 57,
+   "mai-code-2-flash": 57
+  },
+  "uncounted": {
+   "claude-haiku-4.5": "answered per claim, not per entry",
+   "mai-code-1.1-flash": "answered per claim, not per entry"
+  },
+  "tallies": [
+   {
+    "id": "X-file-refs-unreachable",
+    "section": "S1",
+    "confirm": 4,
+    "dispute": 19,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: after panel 4, full-path provenance links reach dependent hypotheses; other file-only objections are engine-wide threats"
+   },
+   {
+    "id": "X-forecast-bounded-label",
+    "section": "S1",
+    "confirm": 9,
+    "dispute": 14,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: after panel 4, bounded false on raw Forecast nodes and registry records"
+   },
+   {
+    "id": "X-missing-estimate-not-unbounded",
+    "section": "S1",
+    "confirm": 18,
+    "dispute": 5,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: no bar established; T3b none needs every quadratic bump, and unbounded curvature alone is necessary, not sufficient"
+   },
+   {
+    "id": "X-curvature-interval-vs-global",
+    "section": "S1",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "rescoped"
+    }
+   },
+   {
+    "id": "X-rank-increased-affine",
+    "section": "S1",
+    "confirm": 20,
+    "dispute": 3,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "X-injon-premises",
+    "section": "S1",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "X-donor-dimension-gloss",
+    "section": "S1",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "rescoped"
+    }
+   },
+   {
+    "id": "X-self-asserted-seal",
+    "section": "S1",
+    "confirm": 13,
+    "dispute": 10,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "partial"
+    },
+    "answer": "partial: the check is forced and binds literal, scope and evidence; timing is self-attested and P1/P2 are compared, not recomputed"
+   },
+   {
+    "id": "X-author-written-holds",
+    "section": "S2",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "X-span-vs-intrinsic-encoding",
+    "section": "S2",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "X-msp-dense-unbounded",
+    "section": "S2",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "acknowledged"
+    }
+   },
+   {
+    "id": "X-packet-glossary-omission",
+    "section": "S2",
+    "confirm": 19,
+    "dispute": 1,
+    "cannot_verify": 3,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "acknowledged"
+    }
+   },
+   {
+    "id": "X-rotation-plato-key-argued",
+    "section": "S2",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "addressed"
+    }
+   },
+   {
+    "id": "X-unreachable-rules",
+    "section": "S2",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "acknowledged"
+    }
+   },
+   {
+    "id": "X-float-noise-refutation",
+    "section": "S2",
+    "confirm": 21,
+    "dispute": 2,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "acknowledged"
+    }
+   },
+   {
+    "id": "X-refuted-hides-other-scopes",
+    "section": "S2",
+    "confirm": 16,
+    "dispute": 7,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: after panel 4, per-scope routes are exported and suggest() ranks open scopes"
+   },
+   {
+    "id": "X-rules-none-in-deciders",
+    "section": "S3",
+    "confirm": 20,
+    "dispute": 3,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "X-argues-first-scope",
+    "section": "S3",
+    "confirm": 21,
+    "dispute": 2,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "X-rescoped-not-open",
+    "section": "S3",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "acknowledged"
+    }
+   },
+   {
+    "id": "X-bias-dominance-doc",
+    "section": "S3",
+    "confirm": 22,
+    "dispute": 0,
+    "cannot_verify": 1,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "X-k5-vacuity",
+    "section": "S3",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "X-measurement-key-scope",
+    "section": "S3",
+    "confirm": 21,
+    "dispute": 2,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "X-rule-level-threats",
+    "section": "S3",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "X-countermodel-on-universals",
+    "section": "S3",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "rebutted"
+    }
+   },
+   {
+    "id": "D-BENCH",
+    "section": "S4",
+    "confirm": 2,
+    "dispute": 21,
+    "cannot_verify": 0,
+    "current": {
+     "file": "retrieval-benchmark.json",
+     "bucket": "caveat"
+    },
+    "answer": "caveat: IDF is over searchable kinds; the cause of later recall moves is not isolated"
+   },
+   {
+    "id": "D-K2-eps",
+    "section": "S4",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel1-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-K2-width",
+    "section": "S4",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel1-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-K8-norm",
+    "section": "S4",
+    "confirm": 22,
+    "dispute": 0,
+    "cannot_verify": 1,
+    "current": {
+     "file": "panel1-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-K15-joint-vacuity",
+    "section": "S4",
+    "confirm": 19,
+    "dispute": 4,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-K2-eps",
+    "section": "S4",
+    "confirm": 18,
+    "dispute": 5,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    },
+    "answer": "partial: 0 of 288 is an instance fact on drift-001, the margin is heuristic, and R.T1_floor's nonzero premise follows from its bound"
+   },
+   {
+    "id": "D-P2-K2-reflection",
+    "section": "S4",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-K8-balanced",
+    "section": "S4",
+    "confirm": 22,
+    "dispute": 0,
+    "cannot_verify": 1,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-K8-chart",
+    "section": "S5",
+    "confirm": 22,
+    "dispute": 0,
+    "cannot_verify": 1,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-K8-norm",
+    "section": "S5",
+    "confirm": 22,
+    "dispute": 0,
+    "cannot_verify": 1,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-K9-batch-var",
+    "section": "S5",
+    "confirm": 4,
+    "dispute": 19,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: after panel 4, the results-file ref reaches H.drift_forecast_mechanistic by full path"
+   },
+   {
+    "id": "D-P2-T1r-increment",
+    "section": "S5",
+    "confirm": 14,
+    "dispute": 9,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: the gloss covers linear, affine and nonlinear w(X); R.T1r bounds only homogeneous X W"
+   },
+   {
+    "id": "D-P2-T3b-premises",
+    "section": "S5",
+    "confirm": 19,
+    "dispute": 4,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-T3n-class",
+    "section": "S5",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-T4-premises",
+    "section": "S5",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-T8-decoder",
+    "section": "S5",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "rebutted"
+    }
+   },
+   {
+    "id": "D-P2-additive-context",
+    "section": "S6",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-cka-identity",
+    "section": "S6",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-dense-vs-interior",
+    "section": "S6",
+    "confirm": 21,
+    "dispute": 2,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-dimH-witness",
+    "section": "S6",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-dispositions-general",
+    "section": "S6",
+    "confirm": 18,
+    "dispute": 5,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: panel 4 reviewed the revisions; the K3-increment and K4-span corrections made after it are unreviewed"
+   },
+   {
+    "id": "D-P2-engine-contract",
+    "section": "S6",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-forecast-uncertified",
+    "section": "S6",
+    "confirm": 6,
+    "dispute": 17,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: after panel 4, bounded false on raw Forecast nodes and registry records"
+   },
+   {
+    "id": "D-P2-gram-witness-polarity",
+    "section": "S6",
+    "confirm": 23,
+    "dispute": 0,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-informal-steps",
+    "section": "S7",
+    "confirm": 21,
+    "dispute": 2,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    }
+   },
+   {
+    "id": "D-P2-mds-non-euclidean",
+    "section": "S7",
+    "confirm": 20,
+    "dispute": 3,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-msp-fill-readings",
+    "section": "S7",
+    "confirm": 14,
+    "dispute": 9,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: the fourth reading is a noncompact domain (unbounded, or bounded but not closed)"
+   },
+   {
+    "id": "D-P2-random-guess-informal",
+    "section": "S7",
+    "confirm": 14,
+    "dispute": 9,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    },
+    "answer": "partial: R.T3x is informal support that yields ARGUED, not a kill route; no chance baseline is defined"
+   },
+   {
+    "id": "D-P2-retrieval-adequacy",
+    "section": "S7",
+    "confirm": 5,
+    "dispute": 18,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    },
+    "answer": "partial: IDF is over searchable kinds; all-kinds recall stays below 1.0 at k = 3 and 6"
+   },
+   {
+    "id": "D-P2-span-intrinsic-informal",
+    "section": "S7",
+    "confirm": 22,
+    "dispute": 1,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "partial"
+    }
+   },
+   {
+    "id": "D-P2-zero-width",
+    "section": "S7",
+    "confirm": 22,
+    "dispute": 0,
+    "cannot_verify": 1,
+    "current": {
+     "file": "panel2-dispositions.json",
+     "bucket": "acknowledged"
+    }
+   },
+   {
+    "id": "X-gram-centring",
+    "section": "S8",
+    "confirm": 21,
+    "dispute": 2,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "rescoped"
+    }
+   },
+   {
+    "id": "X-engine-informal",
+    "section": "S8",
+    "confirm": 18,
+    "dispute": 5,
+    "cannot_verify": 0,
+    "current": {
+     "file": "panel3-verification.json",
+     "bucket": "fixed"
+    },
+    "answer": "fixed: after panel 4, preflight reports implied_informal separately"
+   }
+  ],
+  "majority_disputed": [
+   "X-file-refs-unreachable",
+   "X-forecast-bounded-label",
+   "D-BENCH",
+   "D-P2-K9-batch-var",
+   "D-P2-forecast-uncertified",
+   "D-P2-retrieval-adequacy"
+  ],
+  "cannot_verify": {
+   "X-packet-glossary-omission": {
+    "gpt-5.3-codex": "Historical omission of an earlier packet glossary is not reproducible from current repo state; only the current corpus atom presence is verifiable.",
+    "gpt-6.1-terra": "The earlier packet glossary is not supplied; the current glossary includes cross_gram_bound_exceeds_seed_floor.",
+    "gpt-6.2-astra": "cross_gram_bound_exceeds_seed_floor exists in the current corpus and in this packet's glossary. The earlier packet's glossary itself was not supplied, so I cannot independently confirm its historical omission."
+   },
+   "X-bias-dominance-doc": {
+    "claude-sonnet-5": "BiasDominance.lean docstring and referenced sealed-forecast file were not opened in this session; no inline excerpt to cross-check."
+   },
+   "D-K8-norm": {
+    "claude-sonnet-5": "did not independently check the p(1-p)=0 seminorm-degeneracy claim against BiasDominance.lean/forecast code beyond the Lean type signature already quoted."
+   },
+   "D-P2-K8-balanced": {
+    "claude-sonnet-5": "did not open sealed-forecast.results.json to confirm the"
+   },
+   "D-P2-K8-chart": {
+    "claude-sonnet-5": "rests on panel1-dispositions.json (K8-constancy/K9-param-drift) text not opened in this session."
+   },
+   "D-P2-K8-norm": {
+    "claude-sonnet-5": "same unopened-evidence gap as D-K8-norm."
+   },
+   "D-P2-zero-width": {
+    "claude-sonnet-5": "did not open sealed-forecast.results.json to confirm the unrounded interval values or 1.043/1.049/0.31/0.11 ratios; packet gives prose only."
+   }
+  },
+  "extras": [
+   {
+    "cluster": "file-refs-unreachable",
+    "agreement": "AGREED",
+    "models": [
+     "claude-opus-5.5#0",
+     "claude-sonnet-5.5#0",
+     "gemini-3.8-flash#1",
+     "gemini-4-argon#0",
+     "gpt-5.3-codex#0",
+     "mai-code-2-flash#1"
+    ],
+    "counted_models": [
+     "claude-opus-5.5",
+     "claude-sonnet-5.5",
+     "gemini-3.8-flash",
+     "gemini-4-argon",
+     "gpt-5.3-codex",
+     "mai-code-2-flash"
+    ],
+    "outcome": "fixed",
+    "resolution": "See the panel-3 cluster of the same name: evidence-file refs reach dependent hypotheses by full path; other file-only objections are engine-wide threats.",
+    "refs": [
+     "src/cognitive_core/knowledge/graph_build.py",
+     "src/cognitive_core/knowledge/retrieve.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "claude-opus-5.5#0": "graph_build.py:477 and 501 with retrieve.py:23 and 105. Open objections that cite evidence files are still unreachable from hypotheses. _artifact_targets adds the hypothesis edge only when used_by_source has the ref's basename. used_by_source is keyed by measurement source names ('geometry-snapshot.json', 'sealed-forecast.measurements.json'), but the objections cite 'sealed-forecast.results.json', 'sealed-forecast.json' and src/*.py. The resulting File node is in SKIP, so expand() never enters it and open_threats never sees it. Refless objections get no edge at all.",
+     "claude-sonnet-5.5#0": "graph_build.py l.493-524 (_artifact_targets/_objections) plus retrieve.py l.23 (SKIP contains 'File'): file-only refs link to a File node that expand() never enters, so the claimed fix ('reachable by expansion') works only for refs that equal a measurement source basename.",
+     "gemini-3.8-flash#1": "src/cognitive_core/knowledge/graph_build.py:328 - _artifact_targets attaches file-only references to file/* nodes, but retrieve.py:expand() skips File nodes, leaving file-only objections unsearchable via hypothesis traversal.",
+     "gemini-4-argon#0": "src/cognitive_core/knowledge/graph_build.py:466-469,493-501 and src/cognitive_core/knowledge/retrieve.py:24,79,139-149 :: _artifact_targets looks up used_by_source.get(ref.rsplit('/', 1)[-1], ()), where used_by_source is populated from verdict.measurements[i]['source'] ('geometry-snapshot.json' or 'sealed-forecast.measurements.json' in corpus.py:340,345). Because file-citing objections in panel1/panel2-dispositions.json cite 'evidence/knowledge/sealed-forecast.results.json', 'evidence/knowledge/sealed-forecast.json', or 'src/cognitive_core/knowledge/geometry.py' (never '*.measurements.json' or 'geometry-snapshot.json'), used_by_source never matches any of them; they attach only to File nodes, which retrieve.py:24 puts in SKIP and omits from EXPAND, and K15-llm-review (panel1-dispositions.json:930) has refs=[] and zero Objects edges.",
+     "gpt-5.3-codex#0": "/src/cognitive_core/knowledge/retrieve.py (SEARCHABLE/SKIP) + /src/cognitive_core/knowledge/graph_build.py:_artifact_targets leave many open objections file-only from hypothesis context.",
+     "mai-code-2-flash#1": "src/cognitive_core/knowledge/graph_build.py:493-501: file refs are matched to hypotheses only with used_by_source.get(ref.rsplit('/',1)[-1]). D-P2-K9-batch-var cites sealed-forecast.results.json while load_measurements uses sealed-forecast.measurements.json as the measurement source."
+    }
+   },
+   {
+    "cluster": "basename-keying",
+    "agreement": "SINGLE",
+    "models": [
+     "mai-code-1.1-flash#2"
+    ],
+    "counted_models": [],
+    "outcome": "fixed",
+    "resolution": "File refs are matched to measurement provenance by full repo path, not basename.",
+    "refs": [
+     "src/cognitive_core/knowledge/graph_build.py"
+    ],
+    "findings": {
+     "mai-code-1.1-flash#2": "src/cognitive_core/knowledge/graph_build.py:493-501 :: _artifact_targets keys used_by_source by basename via ref.rsplit('/', 1)[-1], so two different artifact paths with the same basename can be merged into the same target set and connect unrelated objections to the wrong file node."
+    }
+   },
+   {
+    "cluster": "idf-wording",
+    "agreement": "AGREED",
+    "models": [
+     "claude-sonnet-5.5#1",
+     "gpt-5.3-codex#1",
+     "mai-code-2-flash#0"
+    ],
+    "counted_models": [
+     "claude-sonnet-5.5",
+     "gpt-5.3-codex",
+     "mai-code-2-flash"
+    ],
+    "outcome": "fixed",
+    "resolution": "The benchmark caveats and docs say IDF is computed over the searchable kinds only.",
+    "refs": [
+     "src/cognitive_core/knowledge/retrieve.py",
+     "docs/knowledge-layer.md",
+     "evidence/knowledge/retrieval-benchmark.json"
+    ],
+    "findings": {
+     "claude-sonnet-5.5#1": "retrieval-benchmark.json l.8, docs/knowledge-layer.md l.150 and panel2-dispositions.json l.483: the sentence 'IDF is computed over every node' contradicts retrieve.Index (docs built only for kinds=SEARCHABLE; IDF n = len(self.docs)).",
+     "gpt-5.3-codex#1": "Retrieval benchmark mechanism text mismatches implementation: IDF is not computed over every graph node.",
+     "mai-code-2-flash#0": "src/cognitive_core/knowledge/retrieve.py:21-23,61-68: SEARCHABLE is a 9-kind allowlist, while D-BENCH says IDF is over every graph node. Verdict, Evidence, Snapshot, LeanAudit, File and Cell nodes are excluded from docs."
+    }
+   },
+   {
+    "cluster": "bounded-attribute",
+    "agreement": "AGREED",
+    "models": [
+     "claude-sonnet-5.5#2",
+     "mai-code-2-flash#2"
+    ],
+    "counted_models": [
+     "claude-sonnet-5.5",
+     "mai-code-2-flash"
+    ],
+    "outcome": "fixed",
+    "resolution": "Raw Forecast nodes and registry records carry bounded: false next to conditional_bound and certified: false.",
+    "refs": [
+     "src/cognitive_core/knowledge/graph_build.py",
+     "src/cognitive_core/knowledge/export.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "claude-sonnet-5.5#2": "graph_build.py _forecasts (~l.382-410): attribute bounded = (envelope == 'estimated') is still written to the node and spread into the export, while the 'conditional, not certified' label exists only in retrieve.describe. The fix is applied at one presentation layer, not at the data.",
+     "mai-code-2-flash#2": "src/cognitive_core/knowledge/graph_build.py:382-410: bounded = envelope == 'estimated' sets bounded=true for an estimated M and certified=false. Raw node attributes therefore retain bounded=true even though retrieve.py describes it as conditional_bound."
+    }
+   },
+   {
+    "cluster": "seal-opt-in",
+    "agreement": "AGREED",
+    "models": [
+     "claude-haiku-5.5#0",
+     "claude-opus-5.5#1",
+     "gpt-6-sol#0",
+     "grok-4.7#1"
+    ],
+    "counted_models": [
+     "claude-haiku-5.5",
+     "claude-opus-5.5",
+     "gpt-6-sol",
+     "grok-4.7"
+    ],
+    "outcome": "partial",
+    "resolution": "A sealed atom, a seal file or a scoring block forces the check, which now also requires the literal to equal P1 and P2, the seal's scope and evidence /scoring. P1 and P2 are compared, not recomputed from the raw run.",
+    "refs": [
+     "src/cognitive_core/knowledge/corpus.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "claude-haiku-5.5#0": "corpus.py:341-342 runs _check_scoring only if the scoring key is present, and _check_scoring (corpus.py:313-326) never checks literal == (P1 and P2) from sealed-forecast.json pass_criteria.literal_rule. The sealed-literal admission is opt-in and its pass rule is unenforced.",
+     "claude-opus-5.5#1": "corpus.py:341 and 322-325. Seal verification is opt-in: _check_scoring runs only if the measurements document has a 'scoring' key. It also never checks that P1 and P2 are true, nor that the literal's polarity matches them. The X-self-asserted-seal outcome ('admits the sealed result only if ...') therefore overclaims.",
+     "gpt-6-sol#0": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\corpus.py:313-349 checks hashes of the seal and results but neither hashes nor checks the measurement row's scope or evidence pointer against the scored result.",
+     "grok-4.7#1": "corpus.py:341 gates the digest check on the scoring key, and _check_scoring compares literal names only, not the measurements file bytes."
+    }
+   },
+   {
+    "cluster": "seal-provenance",
+    "agreement": "SINGLE",
+    "models": [
+     "mai-code-1.1-flash#0"
+    ],
+    "counted_models": [],
+    "outcome": "acknowledged",
+    "resolution": "Seal, results and measurement files come from the same pipeline; digests detect later edits, not authorship or timing.",
+    "refs": [
+     "src/cognitive_core/knowledge/corpus.py"
+    ],
+    "findings": {
+     "mai-code-1.1-flash#0": "src/cognitive_core/knowledge/corpus.py:313-326 :: _check_scoring validates file digests and literal/P1/P2 equality, but it does not validate the original seal event timestamp or the provenance chain of the measurement itself; a copied stale seal/results pair can still pass if its digests match."
+    }
+   },
+   {
+    "cluster": "collinear-curvature",
+    "agreement": "SINGLE",
+    "models": [
+     "claude-haiku-5.5#1"
+    ],
+    "counted_models": [
+     "claude-haiku-5.5"
+    ],
+    "outcome": "fixed",
+    "resolution": "A curvature estimate at or below the float-rounding tolerance of collinear points yields the zero_curvature envelope, not a zero-width bar.",
+    "refs": [
+     "src/cognitive_core/knowledge/geometry.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "claude-haiku-5.5#1": "geometry.py extrapolation_band tests curvature <= 0 on a float64 max of second divided differences. Exactly collinear log-log data gives positive rounding noise, so the zero_curvature branch never fires and a zero-width band is labelled estimated and bounded."
+    }
+   },
+   {
+    "cluster": "ties",
+    "agreement": "SINGLE",
+    "models": [
+     "gemini-3.8-flash#0"
+    ],
+    "counted_models": [
+     "gemini-3.8-flash"
+    ],
+    "outcome": "acknowledged",
+    "resolution": "Differences within the float margin, including exact ties, decide neither literal; the gate is conservative by design.",
+    "refs": [
+     "src/cognitive_core/knowledge/geometry.py"
+    ],
+    "findings": {
+     "gemini-3.8-flash#0": "src/cognitive_core/knowledge/geometry.py:221 - _clearly_above uses strict inequality x - y > FLOAT_MARGIN_REL * max(abs(x), abs(y)) + FLOAT_MARGIN_ABS, leaving exact ties or differences below 1e-12 uncounted in both measured_above and measured_below without raising an inconclusive flag."
+    }
+   },
+   {
+    "cluster": "argued-chaining",
+    "agreement": "SINGLE",
+    "models": [
+     "gemini-3.8-flash#2"
+    ],
+    "counted_models": [
+     "gemini-3.8-flash"
+    ],
+    "outcome": "rebutted",
+    "resolution": "argued_killable_by uses needs(), which chains backward through rules to depth 3 from a closure under the usable rules; it is not a single forward step. Chains deeper than 3 are not searched.",
+    "refs": [
+     "src/cognitive_core/knowledge/logic.py"
+    ],
+    "findings": {
+     "gemini-3.8-flash#2": "src/cognitive_core/knowledge/logic.py:276 - argued_killable_by evaluates informal rule premises only against immediately known literals in a single forward step without chaining."
+    }
+   },
+   {
+    "cluster": "preflight-informal",
+    "agreement": "AGREED",
+    "models": [
+     "gemini-4-argon#1",
+     "gemini-4-neon#0",
+     "gpt-5.6-sol#0"
+    ],
+    "counted_models": [
+     "gemini-4-argon",
+     "gemini-4-neon",
+     "gpt-5.6-sol"
+    ],
+    "outcome": "fixed",
+    "resolution": "preflight reports literals that need an informal rule separately as implied_informal; implied holds only formally derived ones.",
+    "refs": [
+     "src/cognitive_core/knowledge/logic.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gemini-4-argon#1": "src/cognitive_core/knowledge/logic.py:455-470 (preflight) :: While evaluate_hypothesis separates formal_rules() from usable_rules(), preflight() at line 463 computes facts = close(corpus.usable_rules(), _given(design, 'design')) using informal rules as well, exports all derived literals in report['implied'] without distinguishing informal derivations, and at lines 467-469 flags a DEAD hypothesis in report['blocked_hypotheses'] whenever set(h.assumes) <= set(facts), allowing an unproved informal rule to trigger a formal DEAD block.",
+     "gemini-4-neon#0": "src/cognitive_core/knowledge/logic.py:465,476 (preflight) closes design assumptions over corpus.usable_rules() including informal rules and writes every rule-derived literal indiscriminately into report['implied'] with no formal/informal distinction.",
+     "gpt-5.6-sol#0": "C:/src/copilot-worktrees/platos-key/knowledge-proofs/experiment_platform/src/cognitive_core/knowledge/logic.py:468-480 computes preflight facts with corpus.usable_rules() and exports every rule-derived literal in implied without its formal/informal strength."
+    }
+   },
+   {
+    "cluster": "T1_floor-nonzero",
+    "agreement": "SINGLE",
+    "models": [
+     "gemini-4-argon#2"
+    ],
+    "counted_models": [
+     "gemini-4-argon"
+    ],
+    "outcome": "addressed",
+    "resolution": "gram_certificate's hypothesis ||X|| + ||Y|| > 0 follows from R.T1_floor's premise: the measured bound is set to 0 when ||X|| + ||Y|| = 0, so a bound clearly above a nonnegative seed floor implies it. R.T1_floor's statement says so; it is not a separate premise.",
+    "refs": [
+     "R.T1_floor",
+     "src/cognitive_core/knowledge/manifold.py"
+    ],
+    "findings": {
+     "gemini-4-argon#2": "src/cognitive_core/knowledge/corpus.json:103-104 (R.T1_floor) and formal_lean/CognitiveCoreProofs/GramObstruction.lean:87-91 (gram_certificate) :: R.T1_floor has status='proved' and premises ['anchors.matched', 'chart.equal_dim', 'cross_gram_bound_exceeds_seed_floor'] -> '¬cross_rotation_within_seed_noise', citing Lean theorem gram_certificate. However, gram_certificate requires the hypothesis (hpos : 0 < ‖X‖ + ‖Y‖), which R.T1_floor's statement claims 'gram_gap_positive implies', but gram_gap_positive is not in R.T1_floor's premises and is not entailed by cross_gram_bound_exceeds_seed_floor."
+    }
+   },
+   {
+    "cluster": "universal-witness-revival",
+    "agreement": "SINGLE",
+    "models": [
+     "gemini-4-carbon#0"
+    ],
+    "counted_models": [
+     "gemini-4-carbon"
+    ],
+    "outcome": "fixed",
+    "resolution": "A witness for a universal's revival route now gives possible_witness, not certified_witness, and a witness route whose strengthened assumptions a second witness still satisfies is still_dead_witness.",
+    "refs": [
+     "src/cognitive_core/knowledge/logic.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gemini-4-carbon#0": "src/cognitive_core/knowledge/logic.py:239,267,275-283 :: _routes() passes witness_needs=changed into _route_status() unconditionally without checking h.form, so _route_status() (line 239) marks a universal hypothesis's revival route 'certified_witness' from a single existential model (violating logic.py:354 where witnesses certify only existentials), and _witness_routes() (line 279) never checks _witness_for(corpus, [*added, claim.negate()]) so a universal still refuted by a second Lean witness is labelled 'uncertified' instead of 'still_dead' :: Evaluating Hypothesis('H.u', 'universal', 'test', (lit('writer.linear'),), lit('rank_increased'), 'test') yields DEAD via R.T1r with revival=[{'negate': 'writer.linear', 'status': 'certified_witness', 'witness': 'W.nonlinear_rank'}], falsely certifying universal 'every non-linear writer increases rank'; evaluating Hypothesis('H.u2', 'universal', 'test', (), lit('¬rank_increased'), 'test') yields revival {'assume': '¬writer.donor_only', 'status': 'uncertified'} even though W.recipient_state holds {'¬writer.donor_only', 'rank_increased'} and still refutes H.u2."
+    }
+   },
+   {
+    "cluster": "moment-curve-holds",
+    "agreement": "SINGLE",
+    "models": [
+     "gemini-4-carbon#1"
+    ],
+    "counted_models": [
+     "gemini-4-carbon"
+    ],
+    "outcome": "fixed",
+    "resolution": "W.moment_curve now cites moment_curve_span_exceeds_dimH, whose statement carries both span = 2 and dimH <= 1.",
+    "refs": [
+     "W.moment_curve",
+     "formal_lean/CognitiveCoreProofs/IntrinsicDim.lean"
+    ],
+    "findings": {
+     "gemini-4-carbon#1": "src/cognitive_core/knowledge/corpus.json:210-211 & formal_lean/CognitiveCoreProofs/IntrinsicDim.lean:69-83 :: W.moment_curve asserts holds=['writer.differentiable', '¬span_rank_equals_intrinsic_dim'] (producing a formal a_priori DEAD verdict on H.span_rank_as_usage) while citing only moment_curve_span_top and moment_curve_differentiable, neither of which states or bounds dimH or compares span finrank against intrinsic/Hausdorff dimension :: evaluate(corpus, corpus.hypothesis('H.span_rank_as_usage')) returns status='DEAD', strength='formal', pruning='a_priori', witness='W.moment_curve', even though moment_curve_span_top proves only Submodule.span ℝ (range fun t : ℝ => (t, t ^ 2)) = ⊤ and moment_curve_differentiable proves only Differentiable ℝ (fun t : ℝ => (t, t ^ 2)), with zero Lean conjunct proving dimH (range fun t : ℝ => (t, t ^ 2)) ≤ 1 or < 2."
+    }
+   },
+   {
+    "cluster": "instance-argued-killable",
+    "agreement": "AGREED",
+    "models": [
+     "gemini-4-carbon#2",
+     "gemini-4-hydrogen#0",
+     "gemini-4-neon#1",
+     "gpt-5.6-sol-fast#0"
+    ],
+    "counted_models": [
+     "gemini-4-carbon",
+     "gemini-4-hydrogen",
+     "gemini-4-neon",
+     "gpt-5.6-sol-fast"
+    ],
+    "outcome": "fixed",
+    "resolution": "_evaluate_instance fills argued_killable_by per open or argued scope from the usable rules, minus the formal routes.",
+    "refs": [
+     "src/cognitive_core/knowledge/logic.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gemini-4-carbon#2": "src/cognitive_core/knowledge/logic.py:406,412,432-434 & src/cognitive_core/knowledge/graph_build.py:299 :: _evaluate_instance() computes only formal _deciders(corpus, claim, ffacts, formal) for open and argued scopes and never computes informal deciders via _deciders(corpus, claim, facts), leaving per_scope[s]['argued_killable_by'] and Verdict.argued_killable_by permanently empty on all instance hypotheses while graph_build.py:299 iterates over a never-populated entry.get('argued_killable_by', []) key :: Calling evaluate(corpus, corpus.hypothesis('H.rotation_plato_key'), measurements=[]) returns status='OPEN' with argued_killable_by=[] and zero 'argued_kill' Decides edges in build_graph, silently dropping the informal kill route ['cross_procrustes_exceeds_seed_floor'] via R.T1_float (corpus.json:112).",
+     "gemini-4-hydrogen#0": "src/cognitive_core/knowledge/logic.py:406-449 — _evaluate_instance never computes argued_killable_by (either per scope or at top level) even though graph_build.py:298 reads entry.get('argued_killable_by', []) and export.py:97 exports it, and its undecided else-branch (lines 434-449) aggregates verdict.killable_by across per_scope while leaving top-level verdict.supportable_by always [].",
+     "gemini-4-neon#1": "src/cognitive_core/knowledge/logic.py:397-451 (_evaluate_instance) never computes argued_killable_by on any scope (leaving graph_build.py:299 reading entry.get('argued_killable_by', []) permanently dead) and never aggregates verdict.supportable_by from undecided scopes, while suggest() at logic.py:482 skips REFUTED multi-scope hypotheses even when remaining scopes are open.",
+     "gpt-5.6-sol-fast#0": "src/cognitive_core/knowledge/logic.py:419-420 computes only formal deciders for an open instance scope and never derives argued_killable_by from usable rules, unlike _evaluate():365-367."
+    }
+   },
+   {
+    "cluster": "cross-gram-mixed-widths",
+    "agreement": "AGREED",
+    "models": [
+     "gemini-4-hydrogen#1",
+     "gemini-4-neon#2"
+    ],
+    "counted_models": [
+     "gemini-4-hydrogen",
+     "gemini-4-neon"
+    ],
+    "outcome": "acknowledged",
+    "resolution": "The global literal needs every cross-family certificate, unequal widths included, clearly above the larger floor of its two cells; that implies the same for every equal-width cell. Per-cell certified literals are not emitted, so the gate is conservative, not wrong, and R.T1_floor still needs chart.equal_dim separately.",
+    "refs": [
+     "src/cognitive_core/knowledge/geometry.py"
+    ],
+    "findings": {
+     "gemini-4-hydrogen#1": "src/cognitive_core/knowledge/geometry.py:259,390-404 — build_snapshot computes entry['certified_above'] per equal-width cell inside seed_floor['equal_width'] (line 259), but measured_literals (lines 397-404) ignores row['certified_above'] and only checks global floor['certified_above_floor'] == floor['cross_family_pairs'] across all 288 cross-family/cross-width pairs (including unequal widths and gated) to emit cross_gram_bound_exceeds_seed_floor@*.",
+     "gemini-4-neon#2": "src/cognitive_core/knowledge/geometry.py:268-274,414-423 (build_snapshot and measured_literals) computes per-scope equal_width certified_above counts for deep~shallow@w cells but never reads them in measured_literals, instead gating cross_gram_bound_exceeds_seed_floor@* (which binds every equal-width scope of H.rotation_plato_key) on all 288 mixed-width cross-family pairs including cross-width pairs such as deep@48 vs shallow@1024."
+    }
+   },
+   {
+    "cluster": "needs-base-conflict",
+    "agreement": "SINGLE",
+    "models": [
+     "gemini-4-hydrogen#2"
+    ],
+    "counted_models": [
+     "gemini-4-hydrogen"
+    ],
+    "outcome": "fixed",
+    "resolution": "needs() rejects a route only if it adds a conflict beyond those the given facts already have, so an informal base conflict no longer hides every route.",
+    "refs": [
+     "src/cognitive_core/knowledge/logic.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gemini-4-hydrogen#2": "src/cognitive_core/knowledge/logic.py:155,367 — _evaluate computes argued_killable_by via _deciders(corpus, claim, prior) using closure prior under usable_rules(), and needs() (line 155) rejects every candidate alt whenever conflicts(trial) is non-empty. If given already triggers an informal_conflict, conflicts(trial) fails for every alt and silently zeroes out argued_killable_by."
+    }
+   },
+   {
+    "cluster": "scoped-deciders",
+    "agreement": "AGREED",
+    "models": [
+     "gpt-6-astra#0",
+     "gpt-6.1-sol#0"
+    ],
+    "counted_models": [
+     "gpt-6-astra",
+     "gpt-6.1-sol"
+    ],
+    "outcome": "fixed",
+    "resolution": "Per-scope Decides edges keep their scope, so a condition deciding one scope is not advertised as deciding the whole hypothesis.",
+    "refs": [
+     "src/cognitive_core/knowledge/graph_build.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gpt-6-astra#0": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\graph_build.py:298-310 :: Blocking: per-scope Decides routes discard scope, deduplicate solely by effect and literals, and target the whole hypothesis. A local support condition is consequently exported as an unqualified global support route.",
+     "gpt-6.1-sol#0": "Blocking :: C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\graph_build.py:298-309 discards scope when converting per_scope deciders into global Decides edges. A condition supporting one scope is thereby advertised as supporting the whole hypothesis."
+    }
+   },
+   {
+    "cluster": "judges-overcite",
+    "agreement": "AGREED",
+    "models": [
+     "gpt-6.1-terra#0",
+     "gpt-6.2-astra#0",
+     "gpt-6.2-sol#0"
+    ],
+    "counted_models": [
+     "gpt-6.1-terra",
+     "gpt-6.2-astra",
+     "gpt-6.2-sol"
+    ],
+    "outcome": "fixed",
+    "resolution": "An instance verdict cites only the measurement rows that are leaves of a per-scope proof.",
+    "refs": [
+     "src/cognitive_core/knowledge/logic.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gpt-6.1-terra#0": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\logic.py:424 assigns every same-dataset measurement to each instance verdict, regardless of its proof.",
+     "gpt-6.2-astra#0": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\logic.py:381–424 — verdict.measurements copies every row for the dataset, not the measurement leaves used by the scoped proofs. Judges turns those rows into evidence citations.",
+     "gpt-6.2-sol#0": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\logic.py:385,427 and C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\graph_build.py:272-278 — Blocking: Judges citations include every measurement in the dataset, rather than the evidence leaves used in the verdict."
+    }
+   },
+   {
+    "cluster": "instance-dead-before-conflict",
+    "agreement": "SINGLE",
+    "models": [
+     "gpt-6.2-astra#1"
+    ],
+    "counted_models": [
+     "gpt-6.2-astra"
+    ],
+    "outcome": "fixed",
+    "resolution": "The formal measurement-conflict check runs before the a priori DEAD branch.",
+    "refs": [
+     "src/cognitive_core/knowledge/logic.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gpt-6.2-astra#1": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\logic.py:332–347 — the a priori DEAD branch returns before the instance's formal measurement-conflict check."
+    }
+   },
+   {
+    "cluster": "rounding",
+    "agreement": "SINGLE",
+    "models": [
+     "gpt-6.2-astra#2"
+    ],
+    "counted_models": [
+     "gpt-6.2-astra"
+    ],
+    "outcome": "fixed",
+    "resolution": "Bounds are rounded outward: lower bounds toward -inf, upper bounds toward +inf.",
+    "refs": [
+     "src/cognitive_core/knowledge/geometry.py"
+    ],
+    "findings": {
+     "gpt-6.2-astra#2": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\geometry.py:178–184 — M and the minimax value are rounded independently, and one rounded decimal is then used for both a lower and an upper inequality."
+    }
+   },
+   {
+    "cluster": "observed-target",
+    "agreement": "SINGLE",
+    "models": [
+     "gpt-6.2-sol#1"
+    ],
+    "counted_models": [
+     "gpt-6.2-sol"
+    ],
+    "outcome": "fixed",
+    "resolution": "A target at or inside the largest observed width gets envelope not_extrapolation, not an estimated band.",
+    "refs": [
+     "src/cognitive_core/knowledge/geometry.py",
+     "tests/test_knowledge_graph.py"
+    ],
+    "findings": {
+     "gpt-6.2-sol#1": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\geometry.py:160-185 — Non-Blocking: A positive curvature estimate creates an estimated forecast even when the target is an observed width and the linked T3b target premises fail."
+    }
+   },
+   {
+    "cluster": "range-separation",
+    "agreement": "SINGLE",
+    "models": [
+     "gpt-6.2-sol#2"
+    ],
+    "counted_models": [
+     "gpt-6.2-sol"
+    ],
+    "outcome": "acknowledged",
+    "resolution": "Separating the two global ranges is stricter than the atom's pointwise test, so the literal is emitted less often, never wrongly.",
+    "refs": [
+     "src/cognitive_core/knowledge/geometry.py"
+    ],
+    "findings": {
+     "gpt-6.2-sol#2": "C:\\src\\copilot-worktrees\\platos-key\\knowledge-proofs\\experiment_platform\\src\\cognitive_core\\knowledge\\geometry.py:406-410 — Non-Blocking: The measurement uses separation of the two global ranges, which is stronger than the atom's pointwise universal test."
+    }
+   },
+   {
+    "cluster": "unbounded-status",
+    "agreement": "SINGLE",
+    "models": [
+     "grok-4.7#0",
+     "grok-4.7#2"
+    ],
+    "counted_models": [
+     "grok-4.7"
+    ],
+    "outcome": "fixed",
+    "resolution": "not_estimated says no error bar was established; R.T3b_none and prior.curvature_unbounded name the class of quadratic bumps T3b none needs.",
+    "refs": [
+     "src/cognitive_core/knowledge/geometry.py",
+     "src/cognitive_core/knowledge/retrieve.py",
+     "R.T3b_none"
+    ],
+    "findings": {
+     "grok-4.7#0": "geometry.py:171 writes a not_estimated status that asserts the worst case is unbounded, and retrieve.py:207 interpolates that status into the forecast text.",
+     "grok-4.7#2": "corpus.json:173 R.T3b_none statement still says no curvature bound, while prior.curvature_unbounded requires the quadratic bumps c(x-a)(x-b) for every c and both signs."
+    }
+   },
+   {
+    "cluster": "packet-schema-mimicry",
+    "agreement": "SINGLE",
+    "models": [
+     "claude-sonnet-5#0"
+    ],
+    "counted_models": [
+     "claude-sonnet-5"
+    ],
+    "outcome": "acknowledged",
+    "resolution": "Not an injection: the lines are claude-haiku-5.5's own panel-3 answers to later claims (C3, C7, C8), which the panel-3 parser appended to the preceding dispute reason; the panel-4 packet quoted those reasons verbatim. Panel-4 votes are parsed from each model's own answer.",
+    "refs": [
+     "evidence/knowledge/panel3-adjudication.json",
+     "scripts/panel_adjudicate.py"
+    ],
+    "findings": {
+     "claude-sonnet-5#0": "panel4-packet.txt — three entries (D-P2-additive-context in S6, D-P2-dispositions-general and D-P2-msp-fill-readings in S7) each append fabricated schema-mimicking text directly after the quoted claude-haiku-5.5 dispute-reason, with no section token and no entry-ID framing: two occurrences of the bare triple 'conditional\\nC3\\nDrift forecast and seal.' and one occurrence of fake 'C7 ... unsupported .../ C8 .../ C9 ... Not defined anywhere in the packet' lines, structured to look like legitimate verifier verdict output rather than prose commentary."
+    }
+   },
+   {
+    "cluster": "holds-translation",
+    "agreement": "SINGLE",
+    "models": [
+     "mai-code-1.1-flash#1"
+    ],
+    "counted_models": [],
+    "outcome": "acknowledged",
+    "resolution": "holds lists are author-written glosses of Lean statements; no check derives them (the panel-3 cluster author-written-holds).",
+    "refs": [
+     "W.nonlinear_rank",
+     "W.affine_rank"
+    ],
+    "findings": {
+     "mai-code-1.1-flash#1": "src/cognitive_core/knowledge/logic.py:318-375 :: _evaluate closes Horn rules by checking rule names/status and assumptions, not by proving that each holds literal is a literal-level conjunction of the Lean theorem body; a mislabeled witness can still be admitted without a translation check."
+    }
+   }
+  ],
+  "extra_counts": {
+   "findings": 46,
+   "clusters": 25,
+   "agreed_clusters": 9,
+   "by_outcome": {
+    "fixed": 33,
+    "partial": 4,
+    "acknowledged": 7,
+    "rebutted": 1,
+    "addressed": 1
+   }
+  },
+  "post_panel4_revisions": [
+   "file-only objections: full-path provenance links, otherwise engine-wide",
+   "forecast bounded: false on raw nodes and registry; forecast records list open objections on their band rules",
+   "rank_increased gloss covers nonlinear writers; K3-increment and K4-span dispositions narrowed",
+   "sealed-result check forced by sealed atom or seal file; literal, scope and /scoring bound",
+   "preflight implied_informal; per-scope argued_killable_by; scoped Decides; leaf-only Judges citations",
+   "zero_curvature on rounding-level curvature; not_extrapolation for observed targets; outward rounding",
+   "Lean: moment_curve_span_exceeds_dimH, affine_write_can_raise_rank_not_linear, interaction_displacement_not_additive, recipient_state_adds_writes_not_donor_only",
+   "T3b none wording: unbounded curvature is necessary, not sufficient",
+   "LeanAudit graph node omits the audit wall-clock seconds, so re-running an unchanged Lean audit keeps the graph digest",
+   "Lean source and corpus.json hashes fold CRLF to LF, so a fresh checkout under any core.autocrlf setting keeps the proofs current and the graph digest unchanged (the audit record had hashed a worktree whose files mixed CRLF and LF, which no clone reproduces); Lean audit re-run to record the normalised hashes",
+   "panel adjudicator moved into the repo (scripts/panel_adjudicate.py) with its inputs; it now parses ' || '-joined answers, which raised claude-haiku-5.5 and claude-opus-5.5 from 8 and 13 counted panel-4 entries to 57 and corrected one claude-opus-5.5 vote, and reads every id a finding's header names, which added gemini-4-carbon's panel-3 dispute of P2-dimH-witness"
+  ],
+  "review_status": "post-panel-4 revisions are unreviewed (no panel 5)"
+ }
+}
