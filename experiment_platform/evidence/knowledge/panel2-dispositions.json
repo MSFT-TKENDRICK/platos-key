@@ -1,0 +1,705 @@
+{
+ "schema": "knowledge.panel-dispositions/1",
+ "panel": "final panel 2 (blind, 26 models)",
+ "source_sha256": "097ec5c2eaf7ac5788f8d54ea25f9f8d022e9c2c2ba094d170f183a3f4dc3799",
+ "agreed_count": 33,
+ "agreed_ids_sha256": "268270be932caf644c5bbe08c7066728dc0b434338592fb579af60ebffae2ca9",
+ "single_count": 15,
+ "entry_count": 48,
+ "buckets": {
+  "fixed": "the statement, proof or code was changed in response",
+  "addressed": "the current statement or code already handles it; refs show where",
+  "rescoped": "the claim was narrowed so the objection applies only to the broader reading",
+  "partial": "handled in part; the reason names the remaining gap",
+  "deferred": "valid and not handled here; an open threat",
+  "acknowledged": "valid and inherent to the method; no fix is possible here",
+  "rebutted": "disagreed with, for the stated reason"
+ },
+ "counts": {
+  "fixed": 27,
+  "addressed": 1,
+  "rescoped": 0,
+  "partial": 13,
+  "deferred": 1,
+  "acknowledged": 4,
+  "rebutted": 2
+ },
+ "entries": [
+  {
+   "id": "P2-T1r-increment",
+   "claim": "C1,C2",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "R.T1r / H.linear_writer_rank: rank of the increment XW vs of post-write states",
+   "bucket": "fixed",
+   "reason": "rank_increased is defined on the writer's output w(X) before anything is added to the recipient's state: X W for a linear writer, X W + C for an affine one, the map itself for a nonlinear one such as x -> (x, x^2). R.T1r bounds only the linear case, rank (X W) <= rank X; both writer-rank hypotheses now say so. Panel 4 found the gloss still omitted nonlinear writers and K3-increment still extended R.T1r to X W + C; both are corrected. The bound does not hold for R + X W (R = diag(1, 0), X W = diag(0, 1)).",
+   "refs": [
+    "R.T1r",
+    "H.linear_writer_rank",
+    "H.affine_writer_rank",
+    "lean:linear_write_rank_le",
+    "W.affine_rank",
+    "W.nonlinear_rank"
+   ]
+  },
+  {
+   "id": "P2-T2-cardinality",
+   "claim": "C1",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "R.T2 needs a finite donor set",
+   "bucket": "fixed",
+   "reason": "R.T2 also cites a cardinal form, #(w '' S) <= #S, for any donor set, finite or not.",
+   "refs": [
+    "R.T2",
+    "lean:donor_only_distinct_writes_card"
+   ]
+  },
+  {
+   "id": "P2-T3b-premises",
+   "claim": "C1,C6",
+   "models": 9,
+   "agreement": "AGREED",
+   "mechanism": "R.T3b_none / minimax: negated premise, M > 0 and target != observed are missing",
+   "bucket": "fixed",
+   "reason": "R.T3b_none takes the positive premise prior.curvature_unbounded; both T3b rules need target.distinct_from_observed, and prior.curvature_bound states M > 0.",
+   "refs": [
+    "R.T3b_none",
+    "R.T3b_minimax"
+   ]
+  },
+  {
+   "id": "P2-T3n-class",
+   "claim": "C1,C6",
+   "models": 18,
+   "agreement": "AGREED",
+   "mechanism": "R.T3n: 'fewer parameters than sizes' is broader than low_degree_identifiable",
+   "bucket": "fixed",
+   "reason": "R.T3n's premise is now prior.polynomial_degree_lt_sizes, the class low_degree_identifiable proves identifiable.",
+   "refs": [
+    "R.T3n",
+    "lean:low_degree_identifiable"
+   ]
+  },
+  {
+   "id": "P2-T4-premises",
+   "claim": "C1,C2,C6",
+   "models": 22,
+   "agreement": "AGREED",
+   "mechanism": "R.T4/T4a/T4n/T4s omit nondegeneracy and sign premises (kappa*c != 0, v != 0, b + v != 0, inner-product norm) and R.T4a promotes a possibly non-positive limit to slope -1",
+   "bucket": "partial",
+   "reason": "R.T4 requires gain_nonzero, v.nonzero and no_exact_cancellation and cites the nondegenerate lemmas: sep_not_power_law over real widths n > 0 and sep_not_power_law_nat over integer widths, so the integer-width reading is covered; R.T4a requires gain_positive and cites the positive-limit lemma. Still open: the Lean statements use one fixed inner product, while the empirical norm is a Fisher seminorm that varies with width and degenerates where p(1 - p) = 0; that bridge is not proved, and the inner-product premise matters (under an L-infinity norm the separation can be an exact power law). The empirical instantiation is conditional on it. Rebutted: R.T4n does not need gain_nonzero, since b = 0 gives sep(n) = kappa*c, width-constant even when kappa*c = 0.",
+   "refs": [
+    "R.T4",
+    "R.T4a",
+    "R.T4n",
+    "lean:sep_not_power_law_nat",
+    "lean:sep_not_power_law",
+    "lean:sep_mul_n_tendsto_pos",
+    "lean:sep_const_of_no_bias"
+   ]
+  },
+  {
+   "id": "P2-T5-probe",
+   "claim": "C1",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "R.T5 / probe: in-sample fit vs held-out accuracy, readout class",
+   "bucket": "fixed",
+   "reason": "R.T5 and R.T5lin concern in-sample fit only. Held-out accuracy is the separate H.probe_accuracy_semantics, which no theorem here decides (KILLABLE_BY).",
+   "refs": [
+    "R.T5",
+    "R.T5lin",
+    "H.probe_accuracy_semantics"
+   ]
+  },
+  {
+   "id": "P2-T7a-donor-only",
+   "claim": "C1",
+   "models": 3,
+   "agreement": "AGREED",
+   "mechanism": "R.T7a omits writer.donor_only",
+   "bucket": "fixed",
+   "reason": "R.T7a now requires writer.donor_only, as donor_only_pair_fails does.",
+   "refs": [
+    "R.T7a"
+   ]
+  },
+  {
+   "id": "P2-T8-decoder",
+   "claim": "C1",
+   "models": 5,
+   "agreement": "AGREED",
+   "mechanism": "R.T8b cites a lemma that needs a colliding pair",
+   "bucket": "rebutted",
+   "reason": "R.T8b and R.T8c have different premises. R.T8b needs decoder.projection (the decoder is the orthogonal projection) and cites complement_loss_pos. R.T8c needs decoder.sees_projection_only and targets.share_projection (two targets with one projection) and cites projection_decoder_not_lossless. The panel-3 counterexample (dec(u) = u + (0, 1), one target) satisfies neither premise set, so neither rule fires.",
+   "refs": [
+    "R.T8b",
+    "R.T8c",
+    "lean:complement_loss_pos"
+   ]
+  },
+  {
+   "id": "P2-Tdim-lip-dim",
+   "claim": "C1",
+   "models": 2,
+   "agreement": "AGREED",
+   "mechanism": "R.Tdim_lip_dim cites a range lemma for an image claim",
+   "bucket": "fixed",
+   "reason": "R.Tdim_lip_dim cites the image lemma dimH (w '' S) <= dimH S.",
+   "refs": [
+    "R.Tdim_lip_dim",
+    "lean:writer_image_dimH_le_of_locallyLipschitz"
+   ]
+  },
+  {
+   "id": "P2-affine-gloss",
+   "claim": "C1,C5",
+   "models": 2,
+   "agreement": "AGREED",
+   "mechanism": "writer.affine and other literals said to be missing from the glossary",
+   "bucket": "rebutted",
+   "reason": "writer.affine, scale_rule_known, gram_agreement and representations_identical all have glossary entries in the corpus atoms.",
+   "refs": [
+    "src/cognitive_core/knowledge/corpus.json",
+    "H.affine_writer_rank"
+   ]
+  },
+  {
+   "id": "P2-dense-vs-interior",
+   "claim": "C1,C2,C6",
+   "models": 14,
+   "agreement": "AGREED",
+   "mechanism": "R.Tdim_diff / R.Tdim_lip: Lean proves the complement is dense, not that the image is not dense",
+   "bucket": "partial",
+   "reason": "R.Tdim_diff and R.Tdim_lip now conclude only that the written states fill no open set (empty interior). Non-density needs a compact domain and is a separate rule. The compact rules assume differentiability (R.Tdim_diff_compact) or local Lipschitzness (R.Tdim_lip_compact) on all of R^k, more than the image of a compact K needs; the premise is stronger than necessary, so they apply to fewer writers than they could. The rules are stated for donor coordinates in R^k; for a donor manifold the reduction is chart by chart (countably many charts, and dimH is countably stable), and that reduction is informal. The sup norm on R x R versus the Euclidean norm is harmless: dimH is invariant under bi-Lipschitz maps.",
+   "refs": [
+    "R.Tdim_diff",
+    "R.Tdim_lip",
+    "R.Tdim_diff_compact",
+    "R.Tdim_lip_compact",
+    "lean:writer_range_interior_empty",
+    "lean:writer_compact_image_not_dense",
+    "lean:writer_compact_image_not_dense_of_locallyLipschitz"
+   ]
+  },
+  {
+   "id": "P2-dimH-witness",
+   "claim": "C1",
+   "models": 3,
+   "agreement": "AGREED",
+   "mechanism": "W.dimH_regularity exports only dimH = 2, not density or irregularity",
+   "bucket": "fixed",
+   "reason": "W.dimH_regularity cites a surjection R -> R^2 whose Lean statement gives dimH 2, range = univ, nonempty interior, not differentiable and not locally Lipschitz, which are the literals it holds. After panel 3 the noncompact domain (not IsCompact univ in R) is also a Lean conjunct; writer.donor_only holds by the map's type R -> R^2.",
+   "refs": [
+    "W.dimH_regularity",
+    "lean:dimH_bound_needs_regularity"
+   ]
+  },
+  {
+   "id": "P2-gram-only",
+   "claim": "C1",
+   "models": 15,
+   "agreement": "AGREED",
+   "mechanism": "R.T9 / statistic.gram_only: invariance shown only for a shared Q (cross-Grams detect rotation)",
+   "bucket": "fixed",
+   "reason": "R.T9 is restated for a statistic of the two self-Grams, F(XX^T, YY^T), with the Lean lemma for one-sided rotation of X; cross-Gram statistics such as X Y^T are outside statistic.gram_only and can detect rotation.",
+   "refs": [
+    "R.T9",
+    "lean:gram_pair_statistic_rotation_invariant"
+   ]
+  },
+  {
+   "id": "P2-gram-witness-polarity",
+   "claim": "C1",
+   "models": 6,
+   "agreement": "AGREED",
+   "mechanism": "W.gram_needs_orth holds the wrong Gram-gap literal",
+   "bucket": "fixed",
+   "reason": "Panel 3 showed the old 2x2 witness was wrong after centring and trace scaling (I_2 and diag(2, 1) centre to the same Gram). W.gram_needs_orth now cites gram_obstruction_needs_orthogonality_centred: column-centred 3x2 X, Y with X Q = Y for Q = diag(2, 1), Y Y^T != c X X^T for every c, and X R != Y for every orthogonal R. The witness is tiny and exact, not typical data.",
+   "refs": [
+    "W.gram_needs_orth",
+    "lean:gram_obstruction_needs_orthogonality_centred"
+   ]
+  },
+  {
+   "id": "P2-informal-steps",
+   "claim": "C1",
+   "models": 5,
+   "agreement": "AGREED",
+   "mechanism": "informal rules (R.relu, R.T1_pad, R.T6c, R.T1_float, ...) sit beside proved rules",
+   "bucket": "fixed",
+   "reason": "Informal rules carry an 'informal' field and no conclusion reached through one can be formal: such verdicts are ARGUED, never DEAD or SUPPORTED. Panel 3 found informal rules still drove INCONSISTENT, KILLABLE_BY and revival routes; the engine now runs conflicts and deciders on formal rules only and reports informal ones as informal_conflicts and argued_killable_by. Panel 4 found two leaks, both fixed: preflight listed informally derived literals in implied (they are now in implied_informal), and scoped instances never filled argued_killable_by (they now do, per scope).",
+   "refs": [
+    "R.relu",
+    "R.T1_pad",
+    "R.T3x",
+    "src/cognitive_core/knowledge/logic.py",
+    "tests/test_knowledge_logic.py"
+   ]
+  },
+  {
+   "id": "P2-random-guess-informal",
+   "claim": "C1,C2",
+   "models": 9,
+   "agreement": "AGREED",
+   "mechanism": "H.no_rule_random_guess_extrapolation decided through informal R.T3x",
+   "bucket": "partial",
+   "reason": "R.T3x is informal, so H.no_rule_random_guess_extrapolation is ARGUED, not DEAD or SUPPORTED. R.T3x is the informal support for that verdict (it argues ¬prediction_better_than_random); it is not a kill route, so argued_killable_by is empty. Its formal killable_by is the atom prediction_better_than_random, which has no chance baseline: 'no prediction beats chance' would need a measure over laws, and none is defined.",
+   "refs": [
+    "H.no_rule_random_guess_extrapolation",
+    "R.T3x",
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "P2-span-intrinsic-informal",
+   "claim": "C1,C2",
+   "models": 9,
+   "agreement": "AGREED",
+   "mechanism": "H.span_vs_intrinsic_toy REFUTED through informal R.span_metric (TwoNN is an estimate)",
+   "bucket": "partial",
+   "reason": "The REFUTED verdict rests on a measured literal about the TwoNN estimate itself (span rank exceeds the estimate), and the hypothesis text is now its exact negation. R.span_metric, which reads the estimate as intrinsic dimension, is informal and decides no verdict. TwoNN runs on 128 rows in 24 ambient coordinates and has unquantified bias, so the literal says nothing certified about the true intrinsic dimension. The comparison requires every span rank to exceed every estimate (global range separation), which is stricter than a pointwise comparison.",
+   "refs": [
+    "H.span_vs_intrinsic_toy",
+    "R.span_metric",
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "P2-additive-context",
+   "claim": "C2",
+   "models": 8,
+   "agreement": "AGREED",
+   "mechanism": "H.additive_context conflates write-site displacement with downstream effects",
+   "bucket": "fixed",
+   "reason": "H.additive_context is now only the write-site displacement (killed by R.T7b); downstream effects are H.additive_context_downstream, shown POSSIBLE by a witness.",
+   "refs": [
+    "H.additive_context",
+    "H.additive_context_downstream",
+    "W.downstream_nonlinear"
+   ]
+  },
+  {
+   "id": "P2-cka-identity",
+   "claim": "C2",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "H.cka_identity: identity vs up-to-rotation",
+   "bucket": "partial",
+   "reason": "H.cka_identity is the literal 'equal as maps' reading, killed by W.gram_not_identity (now centred: X = [1, -1]^T and Y = -X, so Y = X Q with Q = -1, det -1). The 'detects rotation' reading is H.cka_detects_rotation, killed by R.T9. Panel 3 noted that detecting a rotation is not the same claim as 'equal up to an orthogonal map'; that positive reading is H.cka_equal_up_to_orthogonal, ARGUED via the informal R.gram_orth (the SVD argument is not formalised), so it is stated but not proved.",
+   "refs": [
+    "H.cka_identity",
+    "W.gram_not_identity",
+    "lean:gram_agreement_not_identity_centred",
+    "H.cka_detects_rotation",
+    "R.T9",
+    "H.cka_equal_up_to_orthogonal",
+    "R.gram_orth"
+   ]
+  },
+  {
+   "id": "P2-engine-contract",
+   "claim": "C2,C4",
+   "models": 21,
+   "agreement": "AGREED",
+   "mechanism": "engine contract: witness existentials reported SUPPORTED and informal rules deciding DEAD/SUPPORTED",
+   "bucket": "fixed",
+   "reason": "Existentials with only a witness are POSSIBLE, not SUPPORTED, and informal steps yield ARGUED. Since panel 3, informal rules can neither prune a hypothesis nor make one INCONSISTENT; test_only_machine_checked_conflicts_make_a_hypothesis_inconsistent and test_padded_chart_reduction_never_prunes pin this, and tests pin the eight statuses.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py",
+    "tests/test_knowledge_logic.py"
+   ]
+  },
+  {
+   "id": "P2-msp-fill-readings",
+   "claim": "C2",
+   "models": 8,
+   "agreement": "AGREED",
+   "mechanism": "H.msp_dimension_fill killed through the invalid non-density step",
+   "bucket": "fixed",
+   "reason": "The readings are split: an open region (DEAD via R.Tdim_lip), density for a compact donor domain (DEAD via R.Tdim_lip_compact), density for a noncompact domain (unbounded, or bounded but not closed; open, KILLABLE_BY) and ReLU writers (ARGUED via informal R.relu). The panel-1 K4-toy entry is rescoped to the same readings. A panel-3 objection that the exact-cloud checks compare floats is rebutted: they are exact on the stored float values (not on unrounded activations), and noise tolerance enters only through the separate float rules.",
+   "refs": [
+    "H.msp_dimension_fill",
+    "H.msp_dimension_fill_dense_compact",
+    "H.msp_dimension_fill_dense_unbounded",
+    "H.msp_dimension_fill_relu",
+    "R.Tdim_lip_compact"
+   ]
+  },
+  {
+   "id": "P2-probe-strawman",
+   "claim": "C2",
+   "models": 14,
+   "agreement": "AGREED",
+   "mechanism": "H.probe_accuracy_semantics: an unrestricted readout stands in for a linear probe",
+   "bucket": "fixed",
+   "reason": "Fit and accuracy are split. H.probe_fit_semantics is killed for linear probes too (R.T5lin); held-out accuracy against control labellings is H.probe_accuracy_semantics, left open.",
+   "refs": [
+    "R.T5lin",
+    "H.probe_fit_semantics",
+    "H.probe_accuracy_semantics",
+    "lean:linear_probe_realises_every_labelling"
+   ]
+  },
+  {
+   "id": "P2-span-chart-strawman",
+   "claim": "C2",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "H.span_lossless_chart is a strawman",
+   "bucket": "addressed",
+   "reason": "H.span_lossless_chart is the all-targets reading (R.T8d); in-span targets are written exactly (W.span_exact), so the narrower claim is not killed.",
+   "refs": [
+    "H.span_lossless_chart",
+    "R.T8d",
+    "W.span_exact",
+    "lean:chart_write_lossy_of_lt"
+   ]
+  },
+  {
+   "id": "P2-comparator",
+   "claim": "C3",
+   "models": 4,
+   "agreement": "AGREED",
+   "mechanism": "the power-law comparator is a pooled fit across the plateau (strawman)",
+   "bucket": "partial",
+   "reason": "A local-slope comparator was sealed and scored. The mechanistic forecast beats it at both held-out widths (log error 0.042 vs 0.414 at 16384, 0.048 vs 0.904 at 65536), but only the pooled power law gated the criterion and no competing crossover family was sealed.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "P2-few-seeds",
+   "claim": "C3",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "three seeds, one task, toy setting",
+   "bucket": "acknowledged",
+   "reason": "Three seeds, one task, muP and a single KL-matched treatment step. The result is a scoped toy instance (data_scope toy:drift-001).",
+   "refs": [
+    "H.drift_forecast_mechanistic",
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "P2-gating-estimator",
+   "claim": "C3",
+   "models": 2,
+   "agreement": "AGREED",
+   "mechanism": "the gated forecast is the fitted functional form, not derived from the premises",
+   "bucket": "partial",
+   "reason": "The gated form was fitted after widths 64-4096 were seen. The premise-derived forecast from measured v, b and rho erred less (log error 0.0046 and 0.0072) but was secondary. A new seal gating on it is the remedy.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "P2-premise-drift",
+   "claim": "C3",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "premise constancy is only checked by a small slope",
+   "bucket": "deferred",
+   "reason": "Premise constancy is checked only by linear slopes of v and b over six widths; second-order drift in log width is untested.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "R.T4"
+   ]
+  },
+  {
+   "id": "P2-seal-timestamp",
+   "claim": "C3",
+   "models": 8,
+   "agreement": "AGREED",
+   "mechanism": "seal provenance is self-attested; branch creation does not order training after it",
+   "bucket": "acknowledged",
+   "reason": "Seal provenance is self-attested. Training is deterministic and could predate the seal commit; only a CI-triggered run or a public randomness beacon would order it.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "P2-tolerance-band",
+   "claim": "C3",
+   "models": 3,
+   "agreement": "AGREED",
+   "mechanism": "the x1.5 tolerance is loose",
+   "bucket": "acknowledged",
+   "reason": "The x1.5 band is loose next to the seed spread. Observed/forecast ratios were 1.043 and 1.049, but a tighter band was not sealed and tightening after the fact is not a test.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "evidence/knowledge/sealed-forecast.json"
+   ]
+  },
+  {
+   "id": "P2-zero-width",
+   "claim": "C3",
+   "models": 3,
+   "agreement": "AGREED",
+   "mechanism": "seed intervals print as zero width; rounding hides the overlap test",
+   "bucket": "acknowledged",
+   "reason": "The zero widths came from 4-decimal rounding in the review packet, which was a real display defect. Unrounded, the seeds differ and the 95% t-intervals are [5.3838e-4, 5.5017e-4] at 16384 and [1.36924e-4, 1.37741e-4] at 65536. Both mechanistic point forecasts fall below these intervals (observed/forecast 1.043 and 1.049), so the forecast is biased low by about 4-5% even though it passes the sealed x1.5 band; the power-law forecasts are far outside (ratios 0.31 and 0.11).",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "P2-forecast-uncertified",
+   "claim": "C5",
+   "models": 11,
+   "agreement": "AGREED",
+   "mechanism": "T3b bands use an estimated M and read as certified",
+   "bucket": "fixed",
+   "reason": "Forecast nodes carry certified: false; R.T3b_upper bounds the error only given M, and M is estimated. Since panel 4 the raw graph node and the registry record also say bounded: false (they said true before) with conditional_bound: true, retrieval labels such a forecast conditional_bound and its text says NOT CERTIFIED; forecasts with no envelope carry the envelope value (not_estimated or zero_curvature), link both R.T3b_upper and R.T3b_none with premise 'none established' (neither curvature prior is established), and retrieval says no error bar was established rather than that none can exist.",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py",
+    "src/cognitive_core/knowledge/retrieve.py",
+    "tests/test_knowledge_logic.py",
+    "R.T3b_upper",
+    "R.T3b_none"
+   ]
+  },
+  {
+   "id": "P2-mds-non-euclidean",
+   "claim": "C5",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "classical MDS on non-Euclidean distances",
+   "bucket": "partial",
+   "reason": "The smallest MDS eigenvalue is 7.08e-18 in float64, so none is negative. That is numerical consistency with a Euclidean embedding, not a proof that the exact distances embed. The 2-D chart keeps only 64.14% of the positive eigenvalue mass and distorts badly: deep-256-51 to deep-1024-61 is 0.3317 in the distance matrix but 0.0148 in the chart. MDS is display only and no verdict reads it.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "P2-retrieval-adequacy",
+   "claim": "C5",
+   "models": 13,
+   "agreement": "AGREED",
+   "mechanism": "retrieval and pipeline adequacy is not measured",
+   "bucket": "partial",
+   "reason": "BM25 recall on 15 author-written queries is recorded in the benchmark file, over all searchable kinds and with kinds=['Hypothesis']. IDF is computed over the searchable kinds only (hypotheses, rules, witnesses, literals, measurements, forecasts, Lean theorems, families, checkpoints and objections), so objection prose is in the index. The numbers are fragile: after panel 3, hypothesis-only recall@1 moved from 0.8 to 0.933 and the all-kinds misses changed with no change to the retrieval code, while review prose and corpus text both changed, so the cause is not isolated. Over all kinds recall stays below 1.0 even at k = 3 and k = 6; only kinds=['Hypothesis'] reaches 1.0 there. Neither number is evidence of retrieval quality. Whether the graph improves hypothesis formation or MSP pipelines is unmeasured.",
+   "refs": [
+    "src/cognitive_core/knowledge/retrieve.py",
+    "evidence/knowledge/retrieval-benchmark.json"
+   ]
+  },
+  {
+   "id": "P2-K11-probe-count",
+   "claim": "C6",
+   "models": 5,
+   "agreement": "AGREED",
+   "mechanism": "K11-probe-count: R.T6b does not cover the centred rank defect",
+   "bucket": "fixed",
+   "reason": "R.T6z covers centred probes: centring with #probes <= #dims makes A^T A singular.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "R.T6z",
+    "lean:calibration_needs_enough_probes_centered"
+   ]
+  },
+  {
+   "id": "P2-K15-joint-vacuity",
+   "claim": "C6",
+   "models": 3,
+   "agreement": "AGREED",
+   "mechanism": "K15-joint-vacuity / K1-revival: the witness does not show the joint escape",
+   "bucket": "partial",
+   "reason": "The panel-1 disposition is now partial and says the witness holds lists are author-written. After panel 3 the realisable halves of W.address_needs_injective and W.linear_probe_dependent_rows, and the noncompact domain of W.dimH_regularity, became Lean conjuncts, and W.gram_needs_orth now cites a centred witness. After panel 4, W.moment_curve cites moment_curve_span_exceeds_dimH (span and dimH bound in one statement). Some holds are still derived rather than stated: W.nonlinear_rank's ¬writer.linear follows from the rank rise through R.T1r, and its writer.differentiable comes from a separately cited lemma. No lint, lean4checker or mutation test checks the literal-to-Lean match.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "W.moment_curve",
+    "W.nonlinear_rank",
+    "lean:moment_curve_span_exceeds_dimH",
+    "W.dimH_regularity",
+    "W.address_needs_injective",
+    "W.linear_probe_dependent_rows",
+    "W.gram_needs_orth",
+    "lean:address_readout_needs_injective",
+    "lean:linear_probe_needs_independent_rows"
+   ]
+  },
+  {
+   "id": "P2-K16-descriptive",
+   "claim": "C6",
+   "models": 3,
+   "agreement": "AGREED",
+   "mechanism": "K16-descriptive: instance verdicts do depend on geometric measurements",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition now says empirical verdicts depend on measured geometric literals; only the MDS layout is descriptive.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "P2-K16-retrieval",
+   "claim": "C6",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "K16-retrieval-candidates: retrieval prints stored verdicts",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is rescoped: verdicts come from the logic engine and ranking never changes one.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "src/cognitive_core/knowledge/retrieve.py",
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "P2-K2-eps",
+   "claim": "C6",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "K2-eps / float certificate: exact inequality does not certify the float computation",
+   "bucket": "partial",
+   "reason": "The panel-1 disposition is now partial: the residual-vs-floor comparison runs through informal R.T1_float and is uncertified. The Gram-bound path through the proved R.T1_floor emits its literal only when every bound clears the floor by the float margin; on drift-001 none does (0 of 288), so R.T1_floor decides nothing there. That count is a fact about this instance, not a guarantee, and the margin itself is heuristic. R.T1_floor's premise 0 < ||X|| + ||Y|| is stated in the rule; the measured clouds are centred and unit-norm.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "R.T1_float",
+    "R.T1_floor",
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "P2-K2-reflection",
+   "claim": "C6",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "K2-reflection: 'rotation' should read orthogonal transform",
+   "bucket": "partial",
+   "reason": "The negative kills define exact_rotation_exists as an orthogonal map (Q Q^T = 1), reflections included, so they cover the larger class. The positive float atom cross_rotation_within_seed_noise comes from the Procrustes optimum U V^T with no determinant correction, so it may be a reflection; it is now glossed 'some orthogonal map', and no rule uses det = +1.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "lean:no_rotation_of_gram_gap",
+    "R.T1_exact",
+    "R.T1_float_within"
+   ]
+  },
+  {
+   "id": "P2-K2-width",
+   "claim": "C6",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "K2-width: chart dimensions must match",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is now partial: R.T1_pad (zero-padding preserves Grams) is informal, and since the engine change an informal rule can neither prune nor make a premise set INCONSISTENT (pinned by test_padded_chart_reduction_never_prunes).",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "R.T1_pad",
+    "src/cognitive_core/knowledge/logic.py",
+    "tests/test_knowledge_logic.py"
+   ]
+  },
+  {
+   "id": "P2-K4-lipschitz",
+   "claim": "C6",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "K4-C1-vs-Lipschitz closure overstated",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is now partial: ReLU networks reach the kill only through informal R.relu.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "R.relu"
+   ]
+  },
+  {
+   "id": "P2-K8-balanced",
+   "claim": "C6",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "K8-balanced: balanced batches do not imply b = 0",
+   "bucket": "partial",
+   "reason": "The balanced arm was dropped and b is measured (||b|| ~ 0.0094). Panel 3 showed the old BiasDominance comment implied label balance gives b = 0; the comment and R.T4n now say balance does not ensure it (balanced labels with every prediction p = 0.9 still leave a mean logit gradient), and the panel-1 entry is partial.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "evidence/knowledge/sealed-forecast.results.json",
+    "R.T4n"
+   ]
+  },
+  {
+   "id": "P2-K8-chart",
+   "claim": "C6",
+   "models": 2,
+   "agreement": "AGREED",
+   "mechanism": "K8-chart-premise / K8-constancy: predictive agreement is not the structural premise",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is now partial: predictive agreement does not establish the structural premise. The related K8-constancy and K9-param-drift entries are partial too: only the ||v|| and ||b|| slopes were re-measured.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "P2-K8-norm",
+   "claim": "C6",
+   "models": 2,
+   "agreement": "AGREED",
+   "mechanism": "K8-norm: a Fisher seminorm is not the inner-product norm",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is now partial: the Fisher metric varies with width, is only a seminorm (it vanishes where p(1 - p) = 0), and its identification with one inner product is assumed.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "R.T4"
+   ]
+  },
+  {
+   "id": "P2-K9-batch-var",
+   "claim": "C6",
+   "models": 7,
+   "agreement": "AGREED",
+   "mechanism": "K9-batch-var: seed spread is not batch-to-batch variance",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is now partial; batch-to-batch variance stays unmeasured and remains an open threat there. The cited T4 results file is a File node keyed by its full repo path. Panel 4 found the earlier basename key never matched the measurement source, so the objection reached no hypothesis; it now reaches H.drift_forecast_mechanistic's open threats.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "evidence/knowledge/sealed-forecast.results.json",
+    "src/cognitive_core/knowledge/graph_build.py",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "P2-K9-precision",
+   "claim": "C6",
+   "models": 2,
+   "agreement": "AGREED",
+   "mechanism": "K9-precision: dtype and numerical error not stated",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is now partial: no dtype or numerical-error bound is recorded for T4.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "P2-K9-seal",
+   "claim": "C6",
+   "models": 1,
+   "agreement": "SINGLE",
+   "mechanism": "K9-seal-timestamp marked fixed",
+   "bucket": "fixed",
+   "reason": "The panel-1 disposition is now partial, matching P2-seal-timestamp.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json",
+    "evidence/knowledge/sealed-forecast.json"
+   ]
+  },
+  {
+   "id": "P2-dispositions-general",
+   "claim": "C6",
+   "models": 8,
+   "agreement": "AGREED",
+   "mechanism": "several addressed/fixed panel-1 dispositions are asserted, not shown",
+   "bucket": "fixed",
+   "reason": "The panel-1 document was revised twice. After panel 2: K4-C1-vs-Lipschitz, K8-chart-premise, K9-precision, K9-batch-var, K15-joint-vacuity, K2-width, K2-eps and K8-norm went to partial. After panel 3: K11-noise, K8-constancy, K2-reflection, K12-additive, K8-balanced, K9-balanced, K9-dof, K14-chart-rank, K1-float-cert, K5-infinite-donors and K9-param-drift went to partial, K3-increment and K4-toy were rescoped, and the K2-eps, K2-width, K8-norm, K15-joint-vacuity, K3-affine and K4-span texts were corrected. Panel 4 reviewed those revisions and found that K3-increment still extended R.T1r to XW + C and K4-span claimed an unproved 'any amount' gap; both texts were corrected after panel 4, and those corrections are unreviewed.",
+   "refs": [
+    "evidence/knowledge/panel1-dispositions.json"
+   ]
+  }
+ ]
+}

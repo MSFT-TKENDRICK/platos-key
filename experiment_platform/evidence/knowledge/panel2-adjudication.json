@@ -1,0 +1,2832 @@
+{
+ "schema": "knowledge.panel-adjudication/1",
+ "run_id": "24b2d640-99d8-4efa-87e2-735775092e4d",
+ "scope": "26 advertised concrete model IDs, not a verified exhaustive account catalogue",
+ "excluded_router_aliases": [
+  "hydrafusion",
+  "hydrafusion-max"
+ ],
+ "source_sha256": "8e90872682d5d7477b168ad54af87f2b1f5638d75d996eedd08c549aabea8f8f",
+ "method": "each finding (claimId, requestedModel, mechanism, counterexample, remedy) is assigned to the cluster of its\nclaim whose regex matches earliest in the mechanism (falling back to mechanism + counterexample); the same cluster id\nunder two claims merges them, and the cluster's claim field lists every claim cited; a cluster is AGREED when >= 2\ndistinct models are in it, SINGLE otherwise. Unmatched findings are kept per claim as ``<claim>-other`` so none is\nsilently dropped. Regexes are lexical and were written after reading the findings, so cluster boundaries are the\nadjudicator's judgement, not a model output; the per-finding assignment is recorded so it can be audited.",
+ "models_returned": [
+  "claude-haiku-4.5",
+  "claude-haiku-5.5",
+  "claude-opus-5.5",
+  "claude-sonnet-5",
+  "claude-sonnet-5.5",
+  "gemini-3.8-flash",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gpt-5.3-codex",
+  "gpt-5.6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-sol-fast",
+  "gpt-6-astra",
+  "gpt-6-luna",
+  "gpt-6-sol",
+  "gpt-6.1-sol",
+  "gpt-6.1-terra",
+  "gpt-6.2-astra",
+  "gpt-6.2-sol",
+  "grok-4.6",
+  "grok-4.7",
+  "mai-code-1.1-flash",
+  "mai-code-2",
+  "mai-code-2-flash"
+ ],
+ "per_claim_verdicts": {
+  "C1": {
+   "conditional": 3,
+   "false": 19,
+   "supported": 1,
+   "unsupported": 3
+  },
+  "C2": {
+   "conditional": 3,
+   "false": 17,
+   "supported": 2,
+   "unsupported": 4
+  },
+  "C3": {
+   "conditional": 21,
+   "supported": 5
+  },
+  "C4": {
+   "conditional": 1,
+   "false": 19,
+   "supported": 3,
+   "unsupported": 3
+  },
+  "C5": {
+   "conditional": 13,
+   "false": 1,
+   "supported": 1,
+   "unsupported": 11
+  },
+  "C6": {
+   "conditional": 4,
+   "false": 19,
+   "supported": 2,
+   "unsupported": 1
+  }
+ },
+ "counts": {
+  "findings": 272,
+  "clusters": 48,
+  "agreed": 33,
+  "single": 15
+ },
+ "agreed": [
+  "P2-gram-only",
+  "P2-gram-witness-polarity",
+  "P2-T8-decoder",
+  "P2-informal-steps",
+  "P2-T7a-donor-only",
+  "P2-dimH-witness",
+  "P2-Tdim-lip-dim",
+  "P2-random-guess-informal",
+  "P2-span-intrinsic-informal",
+  "P2-T4-premises",
+  "P2-dense-vs-interior",
+  "P2-affine-gloss",
+  "P2-T3n-class",
+  "P2-T3b-premises",
+  "P2-probe-strawman",
+  "P2-additive-context",
+  "P2-msp-fill-readings",
+  "P2-engine-contract",
+  "P2-seal-timestamp",
+  "P2-comparator",
+  "P2-tolerance-band",
+  "P2-zero-width",
+  "P2-gating-estimator",
+  "P2-retrieval-adequacy",
+  "P2-forecast-uncertified",
+  "P2-dispositions-general",
+  "P2-K9-batch-var",
+  "P2-K11-probe-count",
+  "P2-K15-joint-vacuity",
+  "P2-K16-descriptive",
+  "P2-K8-chart",
+  "P2-K8-norm",
+  "P2-K9-precision"
+ ],
+ "clusters": [
+  {
+   "id": "P2-gram-only",
+   "claim": "C1",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "count": 15,
+   "findings": 15,
+   "bucket": "AGREED",
+   "mechanism": "R.T9 / statistic.gram_only: invariance shown only for a shared Q (cross-Grams detect rotation)",
+   "example": {
+    "model": "claude-haiku-5.5",
+    "mechanism": "[R.T9; P1] statistic.gram_only is defined to include cross-Gram matrices. The Lean lemmas cover only joint rotation, (XQ)(YQ)^T = X Y^T, and a unary function of a single Gram. The one-sided comparison S(X, XQ) depends on the cross-Gram X (XQ)^T = X Q^T X^T, which is not X X^T.",
+    "counterexample": "X = (1,2)^T and Q = -1, which is orthogonal since Q Q^T = 1. Let S(X,Y) = trace(X Y^T), the Frobenius inner product, which is a function of the cross-Gram. Then S(X,X) = 5 and S(X,XQ) = -5, so the statistic detects the rotation. The existential H.cka_detects_rotation is therefore possible, not DEAD.",
+    "remedy": "Restrict statistic.gram_only to self-Gram statistics (CKA or RSA with separate K_X and K_Y). Prove the two-argument invariance S(X,XQ) = S(X,X) in Lean. Move cross-Gram statistics to a separate atom. Revive H.cka_detects_rotation with the witness or set it to OPEN.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-gram-witness-polarity",
+   "claim": "C1",
+   "models": [
+    "claude-sonnet-5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-6.2-astra"
+   ],
+   "count": 6,
+   "findings": 6,
+   "bucket": "AGREED",
+   "mechanism": "W.gram_needs_orth holds the wrong Gram-gap literal",
+   "example": {
+    "model": "claude-sonnet-5",
+    "mechanism": "Witness W.gram_needs_orth is labelled as holding '¬exact_rotation_exists, ¬gram_gap_positive', but its cited theorem gram_obstruction_needs_orthogonality proves ∃X Y Q, X·Q=Y ∧ X·Xᵀ≠Y·Yᵀ — i.e. the Gram matrices differ (gram_gap_positive is TRUE, not negated), and the witness's own gloss text says so explicitly, directly contradicting its declared atom polarity.",
+    "counterexample": "Concretely: X=[1], Q=[2] (not orthogonal, Q·Qᵀ=4≠1), Y=X·Q=[2]. Then X·Xᵀ=[1]≠[4]=Y·Yᵀ, i.e. the Gram matrices DO differ — gram_gap_positive holds true — exactly as the witness's own gloss text says ('XQ=Y can hold while the Grams differ'), yet the witness's declared atom list reads '¬gram_gap_positive'.",
+    "remedy": "Correct the witness's 'holds' list to 'gram_gap_positive' (non-negated), and drop or rescope the '¬exact_rotation_exists' claim, since a single non-orthogonal Q with X·Q=Y says nothing about whether some other orthogonal Q' satisfies X·Q'=Y.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-T8-decoder",
+   "claim": "C1",
+   "models": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-neon",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast"
+   ],
+   "count": 5,
+   "findings": 5,
+   "bucket": "AGREED",
+   "mechanism": "R.T8b cites a lemma that needs a colliding pair",
+   "example": {
+    "model": "claude-sonnet-5.5",
+    "mechanism": "[P3] id=R.T8b. projection_decoder_not_lossless needs two distinct targets h₁≠h₂ with equal projection and an arbitrary dec. The premise target.outside_span gives only one target with a component outside U. No current hypothesis uses R.T8b.",
+    "counterexample": "Single target h∉U with decoder dec:=constant h gives dec(P h)=h, so the pipeline is lossless on that target. With dec=P the conclusion follows from span_write_loss_pos, not from the cited theorem.",
+    "remedy": "Add a premise 'target class contains h and h+u⊥' or cite span_write_loss_pos with dec=P.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-informal-steps",
+   "claim": "C1",
+   "models": [
+    "claude-haiku-4.5",
+    "gpt-5.3-codex",
+    "gpt-5.6-luna",
+    "mai-code-1.1-flash",
+    "mai-code-2-flash"
+   ],
+   "count": 5,
+   "findings": 5,
+   "bucket": "AGREED",
+   "mechanism": "informal rules (R.relu, R.T1_pad, R.T6c, R.T1_float, ...) sit beside proved rules",
+   "example": {
+    "model": "claude-haiku-4.5",
+    "mechanism": "R.T1_pad (zero-padding step) is marked informal and unverified; padding equivalence is not Lean-proved",
+    "counterexample": "Gram matrices of unequal-width clouds are compared after padding the smaller to match the larger. Formal Lean statement assumes equal dimensions (R.T1_exact); R.T1_pad glosses an informal reduction step that is not in GramObstruction.lean.",
+    "remedy": "Either formalize the padding equivalence in Lean or document R.T1_pad as a non-theorem auxiliary step (not a claimed rule)",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-T7a-donor-only",
+   "claim": "C1",
+   "models": [
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-6.2-astra"
+   ],
+   "count": 3,
+   "findings": 3,
+   "bucket": "AGREED",
+   "mechanism": "R.T7a omits writer.donor_only",
+   "example": {
+    "model": "gemini-4-hydrogen",
+    "mechanism": "[P1] Affected: R.T7a, donor_only_pair_fails. R.T7a omits writer.donor_only and infers ¬pair_task_solved from recipient.context_blind & context.pair_opposite_targets alone. Lean's donor_only_pair_fails fixes a single written state m across both contexts; a context-reading writer (¬writer.donor_only) can write distinct states m1 != m2 into a context-blind readout out(m, c) = f(m) and solve opposite-sign targets.",
+    "counterexample": "Donor state d = 0, contexts c1 = true (target +1), c2 = false (target -1), writer w(0, true) = +1 and w(0, false) = -1, context-blind readout out(m, c) = m. Both recipient.context_blind and context.pair_opposite_targets hold while pair_task_solved is true.",
+    "remedy": "Add writer.donor_only to the premises of R.T7a.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-dimH-witness",
+   "claim": "C1",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gpt-6.1-terra"
+   ],
+   "count": 3,
+   "findings": 3,
+   "bucket": "AGREED",
+   "mechanism": "W.dimH_regularity exports only dimH = 2, not density or irregularity",
+   "example": {
+    "model": "claude-haiku-5.5",
+    "mechanism": "[W.dimH_regularity; P2] The Lean statement only gives an f with dimH(range f) = 2 and finrank 1 < 2. It does not prove the listed literals writer.donor_only, written_states_dense, not differentiable, not locally Lipschitz, or a bijection, so it is not a joint witness. The revival routes cite it for density and regularity.",
+    "counterexample": "The statement is satisfied by any map whose image has Hausdorff dimension 2, including non-surjective maps with non-dense range. Density is therefore not established by the stated theorem.",
+    "remedy": "Either add the missing literals to the Lean statement, using a surjective non-Lipschitz donor-only map from R to R^2 with density proved, or downgrade the witness to a dimension-only witness and remove the density and regularity entries from its holds list.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-Tdim-lip-dim",
+   "claim": "C1",
+   "models": [
+    "gemini-3.8-flash",
+    "gemini-4-carbon"
+   ],
+   "count": 2,
+   "findings": 2,
+   "bucket": "AGREED",
+   "mechanism": "R.Tdim_lip_dim cites a range lemma for an image claim",
+   "example": {
+    "model": "gemini-3.8-flash",
+    "mechanism": "R.Tdim_lip_dim glosses dimH(range f) <= dimH(S) for locally Lipschitz f, but the underlying Lean theorem writer_range_dimH_le_of_locallyLipschitz only proves dimH(range w) <= k for EuclideanSpace R (Fin k). If the donor manifold S has dimH(S) < k, the theorem does not bound dimH(range w) by dimH(S).",
+    "counterexample": "Let donor space be R^2 (k=2) but donor representation S have dimH(S) = 1 (e.g. a line or curve). A locally Lipschitz map w: R^2 -> R^N can map S to a 1D curve, but the theorem only bounds dimH(range w) <= 2, failing to establish ¬written_dim_exceeds_donor_dim (dimH(w(S)) <= dimH(S)).",
+    "remedy": "Strengthen the Lean formalization to prove Hausdorff dimension preservation under Lipschitz maps for arbitrary subsets S: dimH(w '' S) <= dimH(S), as done in writer_image_dimH_le for differentiable maps.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-T2-cardinality",
+   "claim": "C1",
+   "models": [
+    "gemini-4-hydrogen"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "R.T2 needs a finite donor set",
+   "example": {
+    "model": "gemini-4-hydrogen",
+    "mechanism": "[P2] Affected: R.T2, donor_only_distinct_writes, H.msp_more_states, K5-infinite-donors. Lean's theorem requires a finite Finset D, yet R.T2 and H.msp_more_states omit any donor.finite premise despite K5-infinite-donors claiming the kill is restricted to finite donor sets.",
+    "counterexample": "For an infinite continuous donor space D = R, Finset D cannot cover D, so donor_only_distinct_writes cannot be instantiated from R.T2's stated premises.",
+    "remedy": "Add an explicit donor.finite premise to R.T2 and H.msp_more_states (or prove the Cardinal.mk_image_le theorem in Lean).",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-T5-probe",
+   "claim": "C1",
+   "models": [
+    "claude-opus-5.5"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "R.T5 / probe: in-sample fit vs held-out accuracy, readout class",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[R.T5; atom probe_accuracy_discriminates_semantics; K10-readout-class] [P2] address_readout_exists proves only that a perfect readout exists in the unrestricted class, i.e. oracle or in-sample fit. In practice, probe accuracy comes from a fitted probe scored on held-out data, and that accuracy can still discriminate. K10's rescoping to 'existence only' never reached the conclusion literal.",
+    "counterexample": "Take an injective code, an unrestricted lookup or MLP probe, and a train/test split. A random labelling of the test inputs is independent of the training labels, so held-out accuracy sits at chance. A semantic labelling that varies smoothly with the code generalises, as in Hewitt-Liang control tasks. Accuracy therefore discriminates semantic from arbitrary labellings.",
+    "remedy": "Rename the conclusion to oracle_readout_fits_every_labelling. Keep held-out probe accuracy as a separate literal that stays undecided.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-random-guess-informal",
+   "claim": "C1,C2",
+   "models": [
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-6-luna",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "count": 9,
+   "findings": 9,
+   "bucket": "AGREED",
+   "mechanism": "H.no_rule_random_guess_extrapolation decided through informal R.T3x",
+   "example": {
+    "model": "claude-sonnet-5.5",
+    "mechanism": "[P2] id=H.no_rule_random_guess_extrapolation via R.T3x. SUPPORTED comes from assumptions plus an informal rule, with no measurement. The rule's own gloss says it needs a measure over admissible laws. The atom prediction_better_than_random has no defined baseline or measure and is unmeasurable. Assuming prior.class_too_rich ('no prior') makes the conclusion near-tautological.",
+    "counterexample": "Prior concentrated on near-linear laws: every value z is consistent with some polynomial, yet predicting the line beats chance (the packet's own sealed test beats a pooled power law at held-out widths). The Lean theorem scale_law_nonidentifiable does not contradict this.",
+    "remedy": "Return OPEN, or conditional with strength informal, until a measure and baseline are defined. Never emit SUPPORTED from an informal rule with no measurement.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-span-intrinsic-informal",
+   "claim": "C1,C2",
+   "models": [
+    "claude-sonnet-5.5",
+    "gemini-4-carbon",
+    "gpt-5.6-sol",
+    "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2-flash"
+   ],
+   "count": 9,
+   "findings": 9,
+   "bucket": "AGREED",
+   "mechanism": "H.span_vs_intrinsic_toy REFUTED through informal R.span_metric (TwoNN is an estimate)",
+   "example": {
+    "model": "gemini-4-carbon",
+    "mechanism": "[P2 | H.span_vs_intrinsic_toy, R.span_metric, H.exact_rotation, H.rotation_plato_key, H.rl_variability_smaller_models, H.seed_convergence, H.cross_family_convergence] Six of seven toy:drift-001 instance verdicts lack their underlying measurement tables in the packet, and H.span_vs_intrinsic_toy is marked REFUTED by chaining metric.span_rank_exceeds_intrinsic_estimate through the unproved rule R.span_metric [informal]. Because every toy chart has only m = 24 anchors, TwoNN has severe downward finite-sample/boundary bias whenever true intrinsic dimension exceeds ~5-6, so numerical rank exceeding TwoNN does not entail span_rank != intrinsic_dim.",
+    "counterexample": "Draw m = 24 anchor points i.i.d. from N(0, I_20) inside a 20-dimensional subspace U subset R^48: the occupied manifold is U (span_rank = intrinsic_dim = 20), yet numerical rank is 20 while 24-point TwoNN estimates ~6-9 < 20, firing metric.span_rank_exceeds_intrinsic_estimate and falsely refuting H.span_vs_intrinsic_toy.",
+    "remedy": "Prevent [informal] estimator rules like R.span_metric on 24-point charts from emitting REFUTED (keep H.span_vs_intrinsic_toy OPEN without sample-size-calibrated bounds), and include the toy:drift-001 measurement table in the packet.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-T1r-increment",
+   "claim": "C1,C2",
+   "models": [
+    "claude-sonnet-5.5"
+   ],
+   "count": 1,
+   "findings": 2,
+   "bucket": "SINGLE",
+   "mechanism": "R.T1r / H.linear_writer_rank: rank of the increment XW vs of post-write states",
+   "example": {
+    "model": "claude-sonnet-5.5",
+    "mechanism": "[P2] id=R.T1r with H.linear_writer_rank. The Lean theorem bounds rank(XW) by rank(X), the increment. The atom rank_increased says 'the written representation', and the hypothesis says 'raise representation rank'. K3-increment concedes that post-write recipient states R+XW are not bounded. The rule is stronger than the Lean unless the write is pure replacement, yet it still produces DEAD.",
+    "counterexample": "R=diag(1,0) of rank 1, increment XW=diag(0,1), X of rank 1: rank(R+XW)=2 > rank X. A linear writer raises the recipient's representation rank.",
+    "remedy": "Rename the atom to increment_rank_exceeds_donor_rank, or add a writer.replacement premise; do not DEAD the post-write reading.",
+    "confidence": "medium"
+   }
+  },
+  {
+   "id": "P2-T4-premises",
+   "claim": "C1,C2,C6",
+   "models": [
+    "claude-haiku-4.5",
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "count": 22,
+   "findings": 24,
+   "bucket": "AGREED",
+   "mechanism": "R.T4/T4a/T4n/T4s omit nondegeneracy and sign premises (kappa*c != 0, v != 0, b + v != 0, inner-product norm) and R.T4a promotes a possibly non-positive limit to slope -1",
+   "example": {
+    "model": "claude-haiku-4.5",
+    "mechanism": "R.T4 theorem assumes mechanism.bias_dominance_premises and proves ¬separation.power_law, but the premises v, b, κ, c are mathematical symbols, not measured quantities",
+    "counterexample": "In the proof, κ, c, b, v are abstract elements of a normed space; they do not inherit assumptions about their numerical magnitude, sign stability, or width-independence from the data. The formal link between abstract Lean premises and measured numeric values is not established.",
+    "remedy": "Clarify the instantiation: when mechanism.bias_dominance_premises is marked true (measured), state which measured quantities instantiate v, b, κ, c and confirm they satisfy the Lean hypotheses (b ≠ 0, v ≠ 0, ∀n > 0: n•b + v ≠ 0)",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-dense-vs-interior",
+   "claim": "C1,C2,C6",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "count": 14,
+   "findings": 14,
+   "bucket": "AGREED",
+   "mechanism": "R.Tdim_diff / R.Tdim_lip: Lean proves the complement is dense, not that the image is not dense",
+   "example": {
+    "model": "claude-haiku-5.5",
+    "mechanism": "[R.Tdim_lip, R.Tdim_diff; P1] The conclusion not-written_states_dense (closure of range is not the whole space) is not what Lean proves. writer_misses_dense gives Dense (range w)^c, i.e. the range has empty interior, which is compatible with a dense range. This feeds the DEAD verdicts on H.msp_dimension_fill and H.msp_dimension_fill_relu, which prune the dense-reach reading.",
+    "counterexample": "Take k=1 < N=2. Enumerate the rationals as q_i over integers i and let w be the cubic Hermite spline with zero derivatives through (i, q_i). w is C^1, hence differentiable, and donor_only. Its range contains every q_i, so it is dense. The premises of R.Tdim_diff hold while written_states_dense holds, contradicting the rule. A piecewise-linear interpolant refutes R.Tdim_lip the same way.",
+    "remedy": "Restate the conclusion as range has empty interior (no open fill), matching writer_misses_dense. Re-label H.msp_dimension_fill as fills an open region and keep the dense reading OPEN, citing the Hermite witness. The ReLU kill is true because a finite ReLU network has finitely many polyhedral pieces, so its range is closed and nowhere dense for k < N, but it needs its own lemma rather than R.relu plus R.Tdim_lip.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-affine-gloss",
+   "claim": "C1,C5",
+   "models": [
+    "claude-sonnet-5",
+    "gpt-5.3-codex"
+   ],
+   "count": 2,
+   "findings": 2,
+   "bucket": "AGREED",
+   "mechanism": "writer.affine and other literals said to be missing from the glossary",
+   "example": {
+    "model": "claude-sonnet-5",
+    "mechanism": "The atom 'writer.affine' is used as a premise/witness literal in two places but is never defined in the atom glossary, so its intended meaning (and hence whether its Lean instantiation, e.g. in affine_write_can_raise_rank, actually matches that meaning) cannot be checked for fidelity the way every other atom can.",
+    "counterexample": "The atom glossary paragraph (which C1 instructs to read first) lists writer.deterministic, writer.differentiable, writer.donor_only, writer.linear, writer.locally_lipschitz, writer.relu_network, writer.span_projection, but contains no entry for 'writer.affine' anywhere, even though H.affine_writer_rank ('assumes [writer.affine]') and W.affine_rank ('holds rank_increased, writer.affine, ¬writer.linear') both use it by name.",
+    "remedy": "Add a glossed definition for writer.affine (e.g. 'the writer is an affine map X -> X W + C for a fixed C, i.e. writer.linear with an added constant offset') alongside the existing atoms.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-T3n-class",
+   "claim": "C1,C6",
+   "models": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2"
+   ],
+   "count": 18,
+   "findings": 18,
+   "bucket": "AGREED",
+   "mechanism": "R.T3n: 'fewer parameters than sizes' is broader than low_degree_identifiable",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[R.T3n; atom prior.class_fewer_params_than_sizes; K6-vacuous] [P2] low_degree_identifiable proves identifiability only for polynomials of degree below the number of sizes, which is a unisolvent linear family. The atom covers any parametric family with fewer parameters than sizes, and having few parameters does not guarantee identifiability.",
+    "counterexample": "Take the one-parameter family f_θ(x) = θ(x-a)(x-b), observed at two sizes a and b. Every θ fits the observations (all values are 0), but f_θ(x*) can be anything. The same happens with sin(θx) observed at integer sizes, using θ and θ+2π.",
+    "remedy": "Rename the atom to prior.polynomial_degree_lt_sizes, or to a unisolvent linear family on the observed sizes, and require exact (noise-free) observations. Treat saturating and power-law families as a separate, unproved case.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-T3b-premises",
+   "claim": "C1,C6",
+   "models": [
+    "claude-opus-5.5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "mai-code-2"
+   ],
+   "count": 9,
+   "findings": 10,
+   "bucket": "AGREED",
+   "mechanism": "R.T3b_none / minimax: negated premise, M > 0 and target != observed are missing",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[R.T3b_none; closed-world literal ¬prior.curvature_bound; also bears on K7-M-unknown and K7-not-errorbar] [P2] In the Lean theorem the adversary ranges over every twice-differentiable f that has some curvature bound M. The negated literal only says 'no curvature bound was assumed', which does not make the class that rich. The theorem also needs x* to differ from a and b, and no premise supplies that.",
+    "counterexample": "Assume only that the log-log slope is bounded, |f'| ≤ L (a Lipschitz prior), with no curvature assumption. The two-point predictor P = f(b) has worst-case error at most L|x*-b|. So error_bar_finite holds while both premises are true.",
+    "remedy": "Replace the negated literal with a positive one, prior.class_contains_all_C2 (every twice-differentiable law with any M is admissible). Add order.observed_below_target, or another premise that x* differs from a and b.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-probe-strawman",
+   "claim": "C2",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "gemini-3.8-flash",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "grok-4.6",
+    "grok-4.7"
+   ],
+   "count": 14,
+   "findings": 14,
+   "bucket": "AGREED",
+   "mechanism": "H.probe_accuracy_semantics: an unrestricted readout stands in for a linear probe",
+   "example": {
+    "model": "claude-haiku-5.5",
+    "mechanism": "[H.probe_accuracy_semantics; P1] The text says linear-probe accuracy, but the assumptions list probe.unrestricted_readout, which is the premise R.T5 needs. R.T5 says nothing about linear readouts, so the DEAD verdict kills a different hypothesis from the one written.",
+    "counterexample": "Use the identity code on 4 points of R^2. A linear probe realises the four corners of a square when the labelling is linearly separable, but cannot realise the XOR labelling. Accuracy therefore discriminates semantic from arbitrary labels for linear probes, contrary to the DEAD verdict.",
+    "remedy": "Add a linear-readout premise with a matching Lean lemma, or restate the hypothesis as unrestricted probes. Until then set the status to OPEN and attach the separable-versus-XOR witness as a revival route.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-additive-context",
+   "claim": "C2",
+   "models": [
+    "claude-opus-5.5",
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "count": 8,
+   "findings": 8,
+   "bucket": "AGREED",
+   "mechanism": "H.additive_context conflates write-site displacement with downstream effects",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[H.additive_context; R.T7b; K12-additive] [P1] The hypothesis text asks about context-dependent effects. The literal displacement_depends_on_context measures the displacement at the write site, which additivity makes context-free by definition ((h+d)-h = d). The DEAD verdict therefore kills a statement that is false by definition and prunes a viable direction. K12-additive cites this verdict as its answer, but the objection was that the data (87.76% vs 49.48%) contradict additivity, and no measured ¬displacement.additive literal exists.",
+    "counterexample": "Suppose the recipient's output is y = f(h) with f nonlinear, such as tanh or softmax. Then f(h+d) - f(h) depends on h, so a fixed additive steering vector has effects that depend on context. ActAdd and CAA steering vectors are known to behave this way.",
+    "remedy": "Re-encode the claim as effect_depends_on_context, measured at a downstream readout, and leave it OPEN or KILLABLE_BY recipient.linear_downstream. Mark K12-additive as partial until a literal measured on that data exists.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-msp-fill-readings",
+   "claim": "C2",
+   "models": [
+    "claude-sonnet-5.5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-sol-fast",
+    "gpt-6.1-terra",
+    "grok-4.6",
+    "grok-4.7"
+   ],
+   "count": 8,
+   "findings": 8,
+   "bucket": "AGREED",
+   "mechanism": "H.msp_dimension_fill killed through the invalid non-density step",
+   "example": {
+    "model": "gemini-4-hydrogen",
+    "mechanism": "[P2] Affected: H.msp_dimension_gain, K1-revival, H.exact_rotation, K2-eps, R.T1_exact. H.msp_dimension_gain claims a certified_witness revival for ¬writer.donor_only & writer.differentiable & written_dim_exceeds_donor_dim, yet no Lean witness in C1 exhibits those literals. Separately, R.T1_exact and H.exact_rotation still refute on bare float inequality X*X^T != Y*Y^T despite K2-eps claiming positivity is not the test.",
+    "counterexample": "Two identical representations centered and trace-normalized independently in float32 can differ by ~1e-7 in X*X^T - Y*Y^T, causing gram_gap_positive = true and H.exact_rotation -> REFUTED with no tolerance check.",
+    "remedy": "Remove the unsupported certified_witness tag on H.msp_dimension_gain (or add a Lean witness) and add an explicit float-rounding tolerance to H.exact_rotation / R.T1_exact.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-cka-identity",
+   "claim": "C2",
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "H.cka_identity: identity vs up-to-rotation",
+   "example": {
+    "model": "gpt-5.6-luna",
+    "mechanism": "affectedId=H.cka_identity, H.span_rank_as_usage, H.few_probes_identify, W.gram_not_identity, W.moment_curve, W.calibration_nonid; severity=P1; witnesses are used as DEAD derivations although the declared engine derives DEAD only from proved rules.",
+    "counterexample": "H.cka_identity has gram_agreement but no listed rule derives ¬representations_identical; W.gram_not_identity is an existential counterexample, not a Horn entailment. The same gap occurs for the other witness-killed hypotheses.",
+    "remedy": "Add explicit counterexample-refutation semantics tied to universal hypothesis quantification, or classify these as witness-refuted rather than rule-DEAD.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-span-chart-strawman",
+   "claim": "C2",
+   "models": [
+    "grok-4.7"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "H.span_lossless_chart is a strawman",
+   "example": {
+    "model": "grok-4.7",
+    "mechanism": "P1 H.span_lossless_chart: target.outside_span is not in the quote, but it is assumed, so the kill is conditional on the condition that makes lossless writing false.",
+    "counterexample": "W.span_exact: if h is in U, a span projection writes it with residual 0. The quoted claim remains possible.",
+    "remedy": "Drop target.outside_span from the assumptions. The quoted hypothesis is then OPEN, or POSSIBLE when the target is in U.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-engine-contract",
+   "claim": "C2,C4",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "count": 21,
+   "findings": 24,
+   "bucket": "AGREED",
+   "mechanism": "engine contract: witness existentials reported SUPPORTED and informal rules deciding DEAD/SUPPORTED",
+   "example": {
+    "model": "claude-haiku-5.5",
+    "mechanism": "[H.affine_writer_rank, H.context_free_donor_pairs, H.no_rule_random_guess_extrapolation, H.no_rule_random_guess; P2] C4(d) says no measurement and no killing set means OPEN, never SUPPORTED. The first two are SUPPORTED from Lean witnesses with scope '-'. The third is SUPPORTED from informal R.T3x, whose own gloss says the step needs a measure over admissible laws. H.no_rule_random_guess is KILLABLE_BY with killable_by shown as (None, None), so no decidable set is listed.",
+    "counterexample": "R.T3x shows only that every value is consistent with the observations. A predictor can still beat chance under a prior, so no prediction beats chance does not follow without a measure over laws. The SUPPORTED verdict therefore rests on an unproved step.",
+    "remedy": "Separate a witnessed-possible status from SUPPORTED, and require a measurement or a proved rule for SUPPORTED. Set H.no_rule_random_guess_extrapolation to OPEN until a measure-based Lean theorem exists. KILLABLE_BY must carry a non-empty list.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-seal-timestamp",
+   "claim": "C3",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-neon",
+    "gpt-5.3-codex",
+    "gpt-6-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "count": 8,
+   "findings": 8,
+   "bucket": "AGREED",
+   "mechanism": "seal provenance is self-attested; branch creation does not order training after it",
+   "example": {
+    "model": "gemini-4-neon",
+    "mechanism": "[P2] C3 seal precedence claim (commits 388b210 / a1842a9, K9-seal-timestamp): C3 claims the GitHub branch_creation event (2026-12-09T01:32:55Z) proves the seal was committed 'before training at the held-out widths'. Because training is deterministic and locally executable with no external held-out labels or data, a GitHub push timestamp only proves the seal commit preceded the results commit—not that local training had not already been executed before the seal was authored. Neither commit nor GitHub event is verifiable in the blind packet.",
+    "counterexample": "An experimenter can run widths 16384 and 65536 locally first, inspect the outputs, write and push seal commit 388b210 (including tolerance choices and the dropped balanced-batch arm) at 01:32:55Z, and later push results commit a1842a9; the resulting GitHub event trace is indistinguishable from genuine pre-training sealing.",
+    "remedy": "State accurately that the GitHub timestamp proves seal-commit publication prior to the results commit (not absence of prior local runs), and for future sealed tests execute held-out training in an independent post-seal CI runner with seeds derived from a post-seal commit hash or external beacon.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-comparator",
+   "claim": "C3",
+   "models": [
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-hydrogen"
+   ],
+   "count": 4,
+   "findings": 4,
+   "bucket": "AGREED",
+   "mechanism": "the power-law comparator is a pooled fit across the plateau (strawman)",
+   "example": {
+    "model": "gemini-4-argon",
+    "mechanism": "[id=C3 / power_law_comparator / S3; severity=P2] The primary gating criterion P2 compares the 2-parameter post-hoc mechanistic curve (which has a flat plateau below n* ≈ 1395 and 1/n decay above n*) against a single-line OLS power law fitted across all four widths [64, 256, 1024, 4096] spanning the plateau and transition, which forces a strawman slope of -0.2616, while the 2-point high-width power law (local_slope = -0.6397) is relegated to non-gating secondary check S3 at width 65536 only; additionally, exported 4-decimal rounding at width 65536 truncates the forecast (1.309e-4) and its x1.5 band to [8.7237e-05, 0.0001].",
+    "counterexample": "Fitting a power law across [64, 256, 1024, 4096] where separation is [0.0062, 0.0060, 0.0048, 0.0019] includes two plateau points where log-log slope is -0.023, dragging the pooled slope to -0.2616 and inflating the 65536 prediction 10-fold (0.0012 vs local_slope 0.0003). Meanwhile, at 65536, mechanistic_band [8.7237e-05, 0.0001] has upper bound 0.0001 equal to the reported point forecast 0.0001 due to 4-decimal rounding.",
+    "remedy": "Make comparison against the asymptotic/post-knee power-law comparator (local_slope or a 2-parameter broken power law) gating at both held-out widths, and serialize forecast JSON values in scientific notation with at least 4 significant figures.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-tolerance-band",
+   "claim": "C3",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-sonnet-5.5",
+    "gpt-5.6-luna"
+   ],
+   "count": 3,
+   "findings": 3,
+   "bucket": "AGREED",
+   "mechanism": "the x1.5 tolerance is loose",
+   "example": {
+    "model": "gpt-5.6-luna",
+    "mechanism": "affectedId=sealed_forecast_within_tolerance/P1/P2; severity=P2; strict forecast comparisons depend on precision and provenance unavailable in the packet.",
+    "counterexample": "At both held-out widths the displayed observed values and intervals are rounded to 0.0005 or 0.0001 and often collapse to a point, so nearby unrounded values could change the x1.5 or strict log-error comparison. The claimed external seal timestamp is also not independently verifiable here.",
+    "remedy": "Publish raw per-seed values, full-precision computations, hashes of the exact inputs, and independently verifiable pre-run seal and result commits.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-zero-width",
+   "claim": "C3",
+   "models": [
+    "claude-haiku-4.5",
+    "gemini-4-neon",
+    "grok-4.6"
+   ],
+   "count": 3,
+   "findings": 3,
+   "bucket": "AGREED",
+   "mechanism": "seed intervals print as zero width; rounding hides the overlap test",
+   "example": {
+    "model": "gemini-4-neon",
+    "mechanism": "[P2] C3 numeric truncation & weak primary comparator (65536 mechanistic_band, t_interval_95, S2, S5, P2): Truncating C3's reported floats to 4 decimal places corrupts the evidence: at n = 65536, mechanistic_band upper bound ~1.96e-4 is truncated to 0.0001 (producing [8.7237e-05, 0.0001]), both 95% t-intervals collapse to zero width ([0.0005, 0.0005] and [0.0001, 0.0001]), and S2 (-0.0017, -0.0025) / S5 (0.0002) disagree with C6's K8-constancy (-0.0018, -0.0026) and K8-linearization (2.9e-4). Additionally, gating criterion P2 only compares against a pooled global power law fitted across the flat pre-crossover plateau (64, 256), leaving local-slope (S3) non-gating and omitting any competing 2-parameter crossover family.",
+    "counterexample": "From C3's own lower band 8.7237e-05 = mechanistic/1.5 at n = 65536, the unrounded mechanistic forecast is ~1.3086e-4 and observed mean is 1.0494 * 1.3086e-4 ≈ 1.3732e-4—both of which lie OUTSIDE the printed mechanistic_band [8.7237e-05, 0.0001] and printed t_interval_95 [0.0001, 0.0001].",
+    "remedy": "Serialize all positive metrics and bounds in scientific notation with >=4 significant digits (e.g. %.4e) from a single JSON source of truth shared with C6, and promote local-slope (S3) plus a 2-parameter crossover comparator (e.g. A/(1 + n/n*)) to gating checks.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-gating-estimator",
+   "claim": "C3",
+   "models": [
+    "claude-haiku-4.5",
+    "grok-4.7"
+   ],
+   "count": 2,
+   "findings": 2,
+   "bucket": "AGREED",
+   "mechanism": "the gated forecast is the fitted functional form, not derived from the premises",
+   "example": {
+    "model": "grok-4.7",
+    "mechanism": "P2 C3 headline versus mechanistic_primary: the gating estimator is a two-parameter least-squares fit of A/sqrt(1+(n/n*)^2) with rho=0, not the premise-derived mechanism, and the printed band does not contain the printed formula.",
+    "counterexample": "A=0.0061 and n*=1395.2504 predict 0.000130 at width 65536, outside mechanistic_band [8.7237e-5, 0.0001]. The seal threats already say the held-out test checks width-invariance of v, b, and nobias separation.",
+    "remedy": "Report P1/P2 as a toy curve-fit comparison. Gate a mechanism claim on the premise-derived forecast only, and do not treat the unverified seal timestamp as established.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-few-seeds",
+   "claim": "C3",
+   "models": [
+    "gemini-4-carbon"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "three seeds, one task, toy setting",
+   "example": {
+    "model": "gemini-4-carbon",
+    "mechanism": "[P2 | C3, H.drift_forecast_mechanistic, K8-Adam, K9-criteria] C3's holdout pass tests first-order step rescaling of bias_ablation.treat (fixed input 1204 at a 0.01-nat KL budget, where full_grad/full_nobias matches the first-order share to 0.02% in S5) with an unscaled output bias, rather than multi-step Adam RL post-training dynamics (K8-Adam). Moreover, gating P2 compares a 2-parameter post-hoc knee formula against a 1-slope OLS power law pooled across pre-knee and post-knee widths (slope -0.2616, relegating local_slope -0.6397 to non-gating S3), and 4-decimal rounding in the packet collapses 65536 mechanistic_band to [8.7237e-05, 0.0001].",
+    "counterexample": "Under muP-scaled output bias b/n (proved in R.T4s) or coordinate-wise Adam step normalization (where bias and weight updates are each normalized by their own second-moment root rather than a single global KL scalar), separation stays width-constant kappa*c*||v||/||b+v|| instead of decaying as 1/n.",
+    "remedy": "Narrow H.drift_forecast_mechanistic's claim text to 'single-step matched-KL gradient treatment with unscaled output bias on toy:drift-001', include local_slope_comparator in gating P2, preserve unrounded floats in the packet summary, and attach raw GitHub event receipts.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-premise-drift",
+   "claim": "C3",
+   "models": [
+    "claude-haiku-4.5"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "premise constancy is only checked by a small slope",
+   "example": {
+    "model": "claude-haiku-4.5",
+    "mechanism": "Forecast uses premise re-measurements (S2: v, b, ρ) at new widths but does not bound the allowable drift in those premises themselves",
+    "counterexample": "K8-constancy checks |slope| < 0.1 for logged premise norms over 6 widths (64, 256, 1024, 4096, 16384, 65536). Slopes -0.0026 (||v||) and -0.0018 (||b||) pass. However, the forecast formula assumes v, b, ρ constant; if premise drift at 65536 differs from drift at 4096 (e.g. second-order curvature), the extrapolation breaks.",
+    "remedy": "Report whether premise slopes are tested for further curvature (d²/d(log n)² of v, b) or assume linearity throughout the extrapolation window holds by prior design",
+    "confidence": "medium"
+   }
+  },
+  {
+   "id": "P2-retrieval-adequacy",
+   "claim": "C5",
+   "models": [
+    "claude-sonnet-5",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna",
+    "gpt-6.2-astra",
+    "grok-4.6",
+    "grok-4.7",
+    "mai-code-1.1-flash",
+    "mai-code-2",
+    "mai-code-2-flash"
+   ],
+   "count": 13,
+   "findings": 13,
+   "bucket": "AGREED",
+   "mechanism": "retrieval and pipeline adequacy is not measured",
+   "example": {
+    "model": "gemini-4-hydrogen",
+    "mechanism": "[P1] Affected: C5, Forecast nodes, Geometry pipeline, K16-no-eval, K16-schema-gaps. C5 attaches T3b minimax bands to Forecast nodes using an 'estimated' M, violating R.T3b (which requires an a priori curvature bound on [a, x*] and applies only to two-point linear extrapolation); 24-anchor geometry (rank <= 23) and distorted 2D MDS are descriptive-only and cannot represent high-dimensional manifolds for MSP writing; K16-no-eval is deferred (zero evaluation of RAG or MSP utility); and the retrieval example prints scope toy:drift-001 on H.drift_forecast_mechanistic.",
+    "counterexample": "A curve with f'' = 0 on [64, 4096] yields estimated M_hat = 0 and a zero-width T3b band even if |f''| = 1 on [4096, 65536] causes large extrapolation error.",
+    "remedy": "Remove estimated-M T3b bands from Forecast nodes (restrict T3b to two-point linear forecasts with explicit design priors M), drop unsupported MSP-manifold claims until K16-no-eval is completed, and fix Forecast/Hypothesis scope bindings.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-forecast-uncertified",
+   "claim": "C5",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "claude-sonnet-5.5",
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "count": 11,
+   "findings": 11,
+   "bucket": "AGREED",
+   "mechanism": "T3b bands use an estimated M and read as certified",
+   "example": {
+    "model": "claude-haiku-5.5",
+    "mechanism": "[C5 adequacy vs K7-M-unknown; P2] The error bands are described as using a curvature bound M that is estimated, while K7-M-unknown says M is a declared design prior and the error bar is dead without it. Estimating M from the same curves voids the deterministic worst-case envelope proved in R.T3b_minimax and R.T3b_upper.",
+    "counterexample": "Choose M as the maximum of |f''| on the observed curve. The minimax band then covers only the sample, not the admissible class. A curve with larger curvature in the unobserved region breaks the band.",
+    "remedy": "Declare M as a prior in the graph and in the bands. If an estimate is shown, label the band a plug-in band with no guarantee, not a minimax envelope.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-mds-non-euclidean",
+   "claim": "C5",
+   "models": [
+    "gemini-3.8-flash"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "classical MDS on non-Euclidean distances",
+   "example": {
+    "model": "gemini-3.8-flash",
+    "mechanism": "Classical Multidimensional Scaling (MDS) is applied to Bures-Wasserstein / Procrustes distance matrices, which do not form conditionally negative definite metric spaces, producing negative eigenvalues and non-Euclidean metric distortions in the 2D chart.",
+    "counterexample": "For non-Euclidean Bures-Wasserstein geometries across disparate neural network representation clouds, squared BW distances violate the triangle inequality for Euclidean embeddings, resulting in negative eigenvalues in the Gram centering matrix and imaginary coordinate projections.",
+    "remedy": "Use t-SNE, UMAP, or non-metric MDS for display, or report geodesic distance distortion metrics alongside classical MDS.",
+    "confidence": "medium"
+   }
+  },
+  {
+   "id": "P2-dispositions-general",
+   "claim": "C6",
+   "models": [
+    "claude-sonnet-5.5",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "grok-4.6",
+    "mai-code-1.1-flash",
+    "mai-code-2-flash"
+   ],
+   "count": 8,
+   "findings": 9,
+   "bucket": "AGREED",
+   "mechanism": "several addressed/fixed panel-1 dispositions are asserted, not shown",
+   "example": {
+    "model": "claude-sonnet-5.5",
+    "mechanism": "[P2] id=K16-descriptive (addressed). The disposition says 'Geometry is descriptive; no verdict depends on it', which the packet's own artifacts contradict. K3-increment (addressed) concedes the theorem bounds only the increment while DEAD remains. K11-probe-count (addressed) restates the theorem and conflicts with the open K16-anchor-dim and K14-anchor-span (24 centred anchors give rank ≤23 against d=24). K11-noise gives no 1/σ_min bound. K2-reflection fixes no 'rotation' wording and R.T1_float_within concludes 'rotation' from a float O(d) optimum. K8-nondegenerate omits κc≠0.",
+    "counterexample": "H.span_vs_intrinsic_toy is REFUTED from TwoNN and numerical rank (the C5 geometry nodes). H.rotation_plato_key is REFUTED from cross_procrustes_exceeds_seed_floor, computed by geometry.py (K1-float-cert and K2-loose cite it). Both are verdicts that depend on geometry.",
+    "remedy": "Re-mark K16-descriptive, K3-increment, K11-probe-count, K11-noise, K2-reflection and K8-nondegenerate as partial. Fix the K16-descriptive disposition text to say which verdicts use geometry literals. Rename the atoms to 'orthogonal'.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K9-batch-var",
+   "claim": "C6",
+   "models": [
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "count": 7,
+   "findings": 7,
+   "bucket": "AGREED",
+   "mechanism": "K9-batch-var: seed spread is not batch-to-batch variance",
+   "example": {
+    "model": "gpt-5.6-sol",
+    "mechanism": "affected=K9-batch-var; severity=P2. Seed-to-seed spread does not answer an objection about batch-to-batch slope variance.",
+    "counterexample": "Three fixed-seed means can be tightly clustered while repeated minibatch draws for each seed produce highly variable fitted slopes.",
+    "remedy": "Measure repeated-batch slope variance under fixed seeds, or change the disposition to partial and state that only seed variation was tested.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K11-probe-count",
+   "claim": "C6",
+   "models": [
+    "claude-haiku-5.5",
+    "claude-opus-5.5",
+    "gpt-5.6-luna",
+    "gpt-6-sol",
+    "gpt-6.2-astra"
+   ],
+   "count": 5,
+   "findings": 5,
+   "bucket": "AGREED",
+   "mechanism": "K11-probe-count: R.T6b does not cover the centred rank defect",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[K11-probe-count, marked addressed; R.T6b] [P2] The objection is about rank lost to centring. R.T6b fires only when there are fewer probes than dimensions (p < d), so it says nothing at p = d = 24, which is exactly the drift-001 chart dimension. Because probes.full_rank can be declared by the author, R.T6 can certify map_identified_by_probes even though AᵀA is singular.",
+    "counterexample": "Let A be the 24×24 matrix of centred anchors in a 24-dimensional chart. fewer_than_dims is false, but rank(A) ≤ 23, so AᵀA is singular and the map is not identified.",
+    "remedy": "Measure probes.full_rank as the numerical rank of the centred A, with a threshold, instead of declaring it. Add a rule 'centred and p ≤ d implies ¬probes.full_rank', backed by a Lean lemma that a centred matrix has rank at most p-1.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K15-joint-vacuity",
+   "claim": "C6",
+   "models": [
+    "claude-opus-5.5",
+    "gpt-6-astra",
+    "gpt-6.1-terra"
+   ],
+   "count": 3,
+   "findings": 3,
+   "bucket": "AGREED",
+   "mechanism": "K15-joint-vacuity / K1-revival: the witness does not show the joint escape",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[K15-joint-vacuity and K1-revival, marked addressed/fixed; W.dimH_regularity, W.gram_needs_orth, W.address_needs_injective] [P2] Witness literals are not conjuncts of the witnesses' Lean statements. W.dimH_regularity proves only dimH(range f) = 2 and the trivial 1 < 2. It does not state written_states_dense, ¬differentiable or ¬locally_lipschitz. Even so, it is cited as a joint witness and as H.msp_dimension_fill's certified revival. W.gram_needs_orth's Lean content contradicts one of its listed literals under either reading of the atoms.",
+    "counterexample": "W.gram_needs_orth uses X = [1], Q = [2], Y = [2]. With raw Grams, 1 ≠ 4, so gram_gap_positive holds and the listed literal ¬gram_gap_positive is wrong. With the atom definitions (trace-normalised Grams, scaled clouds), both clouds are [1] and the identity is an exact rotation, so ¬exact_rotation_exists is wrong. Separately, a closed disk has Hausdorff dimension 2 but is not dense, so W.dimH_regularity's statement does not give density.",
+    "remedy": "Check mechanically that every witness literal corresponds to a conjunct of its Lean statement. Strengthen dimH_bound_needs_regularity to state that f is surjective, not differentiable and not locally Lipschitz; the last two follow from writer_range_dimH_le. Correct the literal list of W.gram_needs_orth.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K16-descriptive",
+   "claim": "C6",
+   "models": [
+    "claude-opus-5.5",
+    "gpt-6.1-terra",
+    "grok-4.7"
+   ],
+   "count": 3,
+   "findings": 3,
+   "bucket": "AGREED",
+   "mechanism": "K16-descriptive: instance verdicts do depend on geometric measurements",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[K16-descriptive, marked addressed] [P2] The disposition says no verdict depends on geometry, but several verdicts are computed from geometric distances and dimension estimates.",
+    "counterexample": "H.cross_family_convergence is REFUTED in deep~shallow, and H.seed_convergence is REFUTED in deep. These are the convergence claims the objection names. H.rotation_plato_key is decided by Procrustes residuals against the seed floor, and H.span_vs_intrinsic_toy by TwoNN against numerical rank.",
+    "remedy": "Mark K16-descriptive partial, or state that these verdicts are empirical, limited to the toy, and subject to the anchor-count caveat (K16-anchor-dim).",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K8-chart",
+   "claim": "C6",
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6.2-astra"
+   ],
+   "count": 2,
+   "findings": 2,
+   "bucket": "AGREED",
+   "mechanism": "K8-chart-premise / K8-constancy: predictive agreement is not the structural premise",
+   "example": {
+    "model": "gpt-5.6-luna",
+    "mechanism": "affectedId=K8-chart-premise; severity=P1; held-out predictive agreement does not establish the structural premise that chart movement equals the proposed readout/encoder expression.",
+    "counterexample": "A different drift mechanism can match both held-out widths while readout movement is not proportional to encoder movement; S4 measures forecast closeness, not the disputed causal identity.",
+    "remedy": "Mark this objection partial and directly measure or formally derive the encoder-to-chart transfer under the stated metric.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K8-norm",
+   "claim": "C6",
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-5.6-sol"
+   ],
+   "count": 2,
+   "findings": 2,
+   "bucket": "AGREED",
+   "mechanism": "K8-norm: a Fisher seminorm is not the inner-product norm",
+   "example": {
+    "model": "gpt-5.6-luna",
+    "mechanism": "affectedId=K8-norm / R.T4 / sep_not_power_law; severity=P1; a Fisher seminorm is not automatically the positive-definite inner-product norm required by the Lean theorem, and metric equivalence is unproved.",
+    "counterexample": "Coordinates with p(1-p)=0 have zero Fisher seminorm for nonzero logit displacement, so positivity and width-independent norm constants do not follow from the stated inner-product theorem.",
+    "remedy": "Restrict to uniformly positive weights and prove the metric correspondence, or state R.T4 as an empirical model-specific result.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K9-precision",
+   "claim": "C6",
+   "models": [
+    "gpt-5.6-sol-fast",
+    "gpt-6-luna"
+   ],
+   "count": 2,
+   "findings": 2,
+   "bucket": "AGREED",
+   "mechanism": "K9-precision: dtype and numerical error not stated",
+   "example": {
+    "model": "gpt-5.6-sol-fast",
+    "mechanism": "affected=K9-precision; severity=P2. Three-seed t intervals address only seed-mean sampling uncertainty and do not specify floating-point precision, model-selection uncertainty, or forecast-fit uncertainty.",
+    "counterexample": "An interval displayed as [0.0001,0.0001] can conceal nonzero spread through rounding, while the functional form was selected after examining earlier widths.",
+    "remedy": "Report raw full-precision values, numerical tolerances, and predictive intervals that include fit and model-selection uncertainty, separately from seed-mean intervals.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K16-retrieval",
+   "claim": "C6",
+   "models": [
+    "grok-4.7"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "K16-retrieval-candidates: retrieval prints stored verdicts",
+   "example": {
+    "model": "grok-4.7",
+    "mechanism": "P1 K16-retrieval-candidates: the disposition says retrieval never supplies verdicts, but the C5 example prints a verdict.",
+    "counterexample": "The retrieval line for H.drift_forecast_mechanistic ends in SUPPORTED (empirical) for toy:drift-001.",
+    "remedy": "Return candidate ids and cited evidence only, or change this objection back to partial.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K2-eps",
+   "claim": "C6",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "K2-eps / float certificate: exact inequality does not certify the float computation",
+   "example": {
+    "model": "gpt-6.2-sol",
+    "mechanism": "P2 (Non-Blocking) | K2-eps, R.T1_floor, R.T1_float: An exact-arithmetic inequality does not certify that a numerically computed lower bound exceeds a numerically computed seed floor. The listed tolerant verdict uses an informal comparison.",
+    "counterexample": "If the computed bound exceeds the computed floor by less than their combined numerical error, both orderings are consistent with the reported values.",
+    "remedy": "Keep the certification objection partial until a conservative lower bound on the cross-family residual exceeds a conservative upper bound on the matched seed floor.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K2-reflection",
+   "claim": "C6",
+   "models": [
+    "gpt-5.6-sol-fast"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "K2-reflection: 'rotation' should read orthogonal transform",
+   "example": {
+    "model": "gpt-5.6-sol-fast",
+    "mechanism": "affected=K2-reflection; severity=P2. The disposition concedes that QQᵀ=I includes reflections but leaves the packet's repeated 'rotation' wording unchanged.",
+    "counterexample": "Q=diag(-1,1) satisfies QQᵀ=I and has determinant -1, so it is admitted by Lean but is not a proper rotation.",
+    "remedy": "Rename the concept to orthogonal transformation throughout, or add det(Q)=1 to restrict it to proper rotations.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K2-width",
+   "claim": "C6",
+   "models": [
+    "gpt-6-luna"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "K2-width: chart dimensions must match",
+   "example": {
+    "model": "gpt-6-luna",
+    "mechanism": "P1; affected ids K2-width and R.T1_pad. The cited Lean theorem requires equal chart dimensions, while the separate padding rule explicitly says preservation under zero-padding is not formalized; separating the rule does not answer the request for a verified common-space reduction.",
+    "counterexample": "For charts of dimensions 2 and 3, the stated theorem cannot be instantiated with both matrices at the same dimension without an embedding and a proof that the relevant Gram relation is preserved.",
+    "remedy": "Formalize the padding maps and preservation result, or mark K2-width partial until that proof exists.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K4-lipschitz",
+   "claim": "C6",
+   "models": [
+    "gpt-5.3-codex"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "K4-C1-vs-Lipschitz closure overstated",
+   "example": {
+    "model": "gpt-5.3-codex",
+    "mechanism": "P2 affected=K4-C1-vs-Lipschitz: disposition overstates closure.",
+    "counterexample": "Marked addressed, but cited support includes R.relu, which itself is labeled informal/unverified.",
+    "remedy": "Reclassify K4-C1-vs-Lipschitz as partial/deferred until formal theorem coverage exists or pruning no longer depends on that bridge.",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K8-balanced",
+   "claim": "C6",
+   "models": [
+    "claude-haiku-4.5"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "K8-balanced: balanced batches do not imply b = 0",
+   "example": {
+    "model": "claude-haiku-4.5",
+    "mechanism": "K8-balanced objection states 'balanced batches do not imply b=0' but the disposition claims 'b is measured directly (~0.0094)'. The two statements do not address each other.",
+    "counterexample": "K8-balanced correctly objects that balanced batch labels do not entail zero bias gradient. The disposition replies by citing a measured b value, which answers a different question (whether b is nonzero given the measurement method), not whether batch balance forces b=0 or whether the balanced arm was actually used.",
+    "remedy": "Clarify disposition: either (a) state that the balanced arm was tried and dropped because it did not force b=0, or (b) clarify that the objection is an earlier design concern now obsolete",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "P2-K9-seal",
+   "claim": "C6",
+   "models": [
+    "claude-opus-5.5"
+   ],
+   "count": 1,
+   "findings": 1,
+   "bucket": "SINGLE",
+   "mechanism": "K9-seal-timestamp marked fixed",
+   "example": {
+    "model": "claude-opus-5.5",
+    "mechanism": "[K9-seal-timestamp, marked fixed; C3] [P3] The branch_creation event shows only that the seal existed at 01:32:55Z. Training is deterministic (reproduction gives identical weights) and the seeds were known in advance, so results computed before the seal would be undetectable.",
+    "counterexample": "Train the held-out widths locally first, then write the forecast, push the seal, and commit the results afterwards. That order produces exactly the same evidence.",
+    "remedy": "Derive the held-out seeds from a public randomness beacon round published after the seal push, or run held-out training in CI triggered by the seal commit and log its start time. Mark the entry partial until then.",
+    "confidence": "medium"
+   }
+  }
+ ],
+ "assignment": [
+  {
+   "model": "claude-haiku-4.5",
+   "index": 0,
+   "claim": "C3",
+   "cluster": "P2-zero-width"
+  },
+  {
+   "model": "claude-haiku-4.5",
+   "index": 1,
+   "claim": "C3",
+   "cluster": "P2-premise-drift"
+  },
+  {
+   "model": "claude-haiku-4.5",
+   "index": 2,
+   "claim": "C3",
+   "cluster": "P2-gating-estimator"
+  },
+  {
+   "model": "claude-haiku-4.5",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-informal-steps"
+  },
+  {
+   "model": "claude-haiku-4.5",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "claude-haiku-4.5",
+   "index": 5,
+   "claim": "C6",
+   "cluster": "P2-K8-balanced"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 2,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 3,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 5,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 6,
+   "claim": "C3",
+   "cluster": "P2-tolerance-band"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 7,
+   "claim": "C6",
+   "cluster": "P2-K11-probe-count"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 8,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "index": 9,
+   "claim": "C1",
+   "cluster": "P2-dimH-witness"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T5-probe"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 5,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 6,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 7,
+   "claim": "C1",
+   "cluster": "P2-T8-decoder"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 8,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 9,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 10,
+   "claim": "C3",
+   "cluster": "P2-comparator"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 11,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 12,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 13,
+   "claim": "C6",
+   "cluster": "P2-K16-descriptive"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 14,
+   "claim": "C6",
+   "cluster": "P2-K11-probe-count"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 15,
+   "claim": "C6",
+   "cluster": "P2-K15-joint-vacuity"
+  },
+  {
+   "model": "claude-opus-5.5",
+   "index": 16,
+   "claim": "C6",
+   "cluster": "P2-K9-seal"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-gram-witness-polarity"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-affine-gloss"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "index": 3,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "index": 4,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T8-decoder"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 5,
+   "claim": "C1",
+   "cluster": "P2-T1r-increment"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 6,
+   "claim": "C1",
+   "cluster": "P2-dimH-witness"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 7,
+   "claim": "C1",
+   "cluster": "P2-gram-witness-polarity"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 8,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 9,
+   "claim": "C2",
+   "cluster": "P2-T1r-increment"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 10,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 11,
+   "claim": "C2",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 12,
+   "claim": "C2",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 13,
+   "claim": "C3",
+   "cluster": "P2-comparator"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 14,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 15,
+   "claim": "C3",
+   "cluster": "P2-tolerance-band"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 16,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 17,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "claude-sonnet-5.5",
+   "index": 18,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-Tdim-lip-dim"
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "index": 1,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "index": 2,
+   "claim": "C5",
+   "cluster": "P2-mds-non-euclidean"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-gram-witness-polarity"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 4,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 5,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 6,
+   "claim": "C3",
+   "cluster": "P2-comparator"
+  },
+  {
+   "model": "gemini-4-argon",
+   "index": 7,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-Tdim-lip-dim"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 3,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 4,
+   "claim": "C2",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 5,
+   "claim": "C3",
+   "cluster": "P2-few-seeds"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 6,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 7,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "index": 8,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T7a-donor-only"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 5,
+   "claim": "C1",
+   "cluster": "P2-T2-cardinality"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 6,
+   "claim": "C1",
+   "cluster": "P2-gram-witness-polarity"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 7,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 8,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 9,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 10,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 11,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 12,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 13,
+   "claim": "C3",
+   "cluster": "P2-comparator"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 14,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "index": 15,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T7a-donor-only"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 5,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 6,
+   "claim": "C1",
+   "cluster": "P2-T8-decoder"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 7,
+   "claim": "C1",
+   "cluster": "P2-gram-witness-polarity"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 8,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 9,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 10,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 11,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 12,
+   "claim": "C3",
+   "cluster": "P2-zero-width"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 13,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 14,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 15,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 16,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 17,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "gemini-4-neon",
+   "index": 18,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-informal-steps"
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "index": 1,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "index": 2,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "index": 3,
+   "claim": "C5",
+   "cluster": "P2-affine-gloss"
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "index": 4,
+   "claim": "C6",
+   "cluster": "P2-K4-lipschitz"
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "index": 5,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-informal-steps"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 3,
+   "claim": "C2",
+   "cluster": "P2-cka-identity"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 4,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 5,
+   "claim": "C3",
+   "cluster": "P2-tolerance-band"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 6,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 7,
+   "claim": "C6",
+   "cluster": "P2-K8-chart"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 8,
+   "claim": "C6",
+   "cluster": "P2-K8-norm"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "index": 9,
+   "claim": "C6",
+   "cluster": "P2-K11-probe-count"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T8-decoder"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 5,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 6,
+   "claim": "C2",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 7,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 8,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 9,
+   "claim": "C6",
+   "cluster": "P2-K9-batch-var"
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "index": 10,
+   "claim": "C6",
+   "cluster": "P2-K8-norm"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T8-decoder"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 5,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 6,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 7,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 8,
+   "claim": "C6",
+   "cluster": "P2-K9-precision"
+  },
+  {
+   "model": "gpt-5.6-sol-fast",
+   "index": 9,
+   "claim": "C6",
+   "cluster": "P2-K2-reflection"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 5,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 6,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 7,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 8,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 9,
+   "claim": "C6",
+   "cluster": "P2-K15-joint-vacuity"
+  },
+  {
+   "model": "gpt-6-astra",
+   "index": 10,
+   "claim": "C6",
+   "cluster": "P2-K9-batch-var"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 3,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 4,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 5,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 6,
+   "claim": "C6",
+   "cluster": "P2-K2-width"
+  },
+  {
+   "model": "gpt-6-luna",
+   "index": 7,
+   "claim": "C6",
+   "cluster": "P2-K9-precision"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 5,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 6,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 7,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 8,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 9,
+   "claim": "C6",
+   "cluster": "P2-K11-probe-count"
+  },
+  {
+   "model": "gpt-6-sol",
+   "index": 10,
+   "claim": "C6",
+   "cluster": "P2-K9-batch-var"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 5,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 6,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 7,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 8,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "index": 9,
+   "claim": "C6",
+   "cluster": "P2-K9-batch-var"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 5,
+   "claim": "C1",
+   "cluster": "P2-dimH-witness"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 6,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 7,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 8,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 9,
+   "claim": "C2",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 10,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 11,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 12,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 13,
+   "claim": "C6",
+   "cluster": "P2-K9-batch-var"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 14,
+   "claim": "C6",
+   "cluster": "P2-K16-descriptive"
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "index": 15,
+   "claim": "C6",
+   "cluster": "P2-K15-joint-vacuity"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 4,
+   "claim": "C1",
+   "cluster": "P2-T7a-donor-only"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 5,
+   "claim": "C1",
+   "cluster": "P2-gram-witness-polarity"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 6,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 7,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 8,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 9,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 10,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 11,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 12,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 13,
+   "claim": "C6",
+   "cluster": "P2-K11-probe-count"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 14,
+   "claim": "C6",
+   "cluster": "P2-K9-batch-var"
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "index": 15,
+   "claim": "C6",
+   "cluster": "P2-K8-chart"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-gram-only"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 4,
+   "claim": "C2",
+   "cluster": "P2-additive-context"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 5,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 6,
+   "claim": "C2",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 7,
+   "claim": "C3",
+   "cluster": "P2-seal-timestamp"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 8,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 9,
+   "claim": "C5",
+   "cluster": "P2-forecast-uncertified"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 10,
+   "claim": "C6",
+   "cluster": "P2-K2-eps"
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "index": 11,
+   "claim": "C6",
+   "cluster": "P2-K9-batch-var"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 2,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 3,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 4,
+   "claim": "C2",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 5,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 6,
+   "claim": "C3",
+   "cluster": "P2-zero-width"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 7,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "grok-4.6",
+   "index": 8,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 2,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 3,
+   "claim": "C1",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 4,
+   "claim": "C2",
+   "cluster": "P2-msp-fill-readings"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 5,
+   "claim": "C2",
+   "cluster": "P2-probe-strawman"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 6,
+   "claim": "C2",
+   "cluster": "P2-span-chart-strawman"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 7,
+   "claim": "C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 8,
+   "claim": "C3",
+   "cluster": "P2-gating-estimator"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 9,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 10,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 11,
+   "claim": "C6",
+   "cluster": "P2-K16-descriptive"
+  },
+  {
+   "model": "grok-4.7",
+   "index": 12,
+   "claim": "C6",
+   "cluster": "P2-K16-retrieval"
+  },
+  {
+   "model": "mai-code-1.1-flash",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-informal-steps"
+  },
+  {
+   "model": "mai-code-1.1-flash",
+   "index": 1,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  },
+  {
+   "model": "mai-code-1.1-flash",
+   "index": 2,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "mai-code-2",
+   "index": 0,
+   "claim": "C1,C2,C6",
+   "cluster": "P2-dense-vs-interior"
+  },
+  {
+   "model": "mai-code-2",
+   "index": 1,
+   "claim": "C1,C2,C6",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "mai-code-2",
+   "index": 2,
+   "claim": "C1,C6",
+   "cluster": "P2-T3n-class"
+  },
+  {
+   "model": "mai-code-2",
+   "index": 3,
+   "claim": "C1,C6",
+   "cluster": "P2-T3b-premises"
+  },
+  {
+   "model": "mai-code-2",
+   "index": 4,
+   "claim": "C2,C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "mai-code-2",
+   "index": 5,
+   "claim": "C1,C2",
+   "cluster": "P2-random-guess-informal"
+  },
+  {
+   "model": "mai-code-2",
+   "index": 6,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "mai-code-2-flash",
+   "index": 0,
+   "claim": "C1",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "mai-code-2-flash",
+   "index": 1,
+   "claim": "C1",
+   "cluster": "P2-informal-steps"
+  },
+  {
+   "model": "mai-code-2-flash",
+   "index": 2,
+   "claim": "C2",
+   "cluster": "P2-T4-premises"
+  },
+  {
+   "model": "mai-code-2-flash",
+   "index": 3,
+   "claim": "C2",
+   "cluster": "P2-span-intrinsic-informal"
+  },
+  {
+   "model": "mai-code-2-flash",
+   "index": 4,
+   "claim": "C4",
+   "cluster": "P2-engine-contract"
+  },
+  {
+   "model": "mai-code-2-flash",
+   "index": 5,
+   "claim": "C5",
+   "cluster": "P2-retrieval-adequacy"
+  },
+  {
+   "model": "mai-code-2-flash",
+   "index": 6,
+   "claim": "C6",
+   "cluster": "P2-dispositions-general"
+  }
+ ]
+}

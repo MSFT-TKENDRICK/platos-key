@@ -1,0 +1,1331 @@
+{
+ "schema": "knowledge.panel-dispositions/1",
+ "panel": "proofs-plan panel 1 (blind, all available models)",
+ "revision": "entries revised where final panel 2 showed the earlier disposition overclaimed; see panel2-dispositions.json",
+ "source_sha256": "6ec4cb9ecfb74a08f28311f55dd2f2cb2b990623d6e4dea5df4585e59f68e5cc",
+ "agreed_count": 112,
+ "agreed_ids_sha256": "2386aa6dbd1fa0c2424550f09857e95335158324667318a31910093ae85a17e9",
+ "single_count": 26,
+ "buckets": {
+  "fixed": "the statement, proof or code was changed in response",
+  "addressed": "the current statement or code already handles it; refs show where",
+  "rescoped": "the claim was narrowed so the objection applies only to the broader reading",
+  "partial": "handled in part; the reason names the remaining gap",
+  "deferred": "valid and not handled here; an open threat",
+  "acknowledged": "valid and inherent to the method; no fix is possible here",
+  "rebutted": "disagreed with, for the stated reason"
+ },
+ "counts": {
+  "fixed": 10,
+  "addressed": 32,
+  "rescoped": 19,
+  "partial": 39,
+  "deferred": 9,
+  "acknowledged": 2,
+  "rebutted": 1
+ },
+ "entries": [
+  {
+   "id": "K1-disjunction",
+   "claim": "K1",
+   "models": 3,
+   "mechanism": "Revival must be a disjunction (any violated premise), not a single negated premise.",
+   "bucket": "addressed",
+   "reason": "killable_by is a list of alternative literal sets (a disjunction) and revival lists every negatable leaf separately.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py",
+    "tests/test_knowledge_logic.py"
+   ]
+  },
+  {
+   "id": "K1-float-cert",
+   "claim": "K1",
+   "models": 3,
+   "mechanism": "'Certified recomputation' of floating-point verdicts is not actually certified (float error; native_decide adds a non-whitelisted axiom).",
+   "bucket": "partial",
+   "reason": "Float Procrustes comparisons use informal rules (no Lean name) and are labelled uncertified. The Gram gap is checked in exact rational arithmetic on the stored float values, which is exact for those values but not for the unrounded activations. Floor comparisons need a 1e-9 relative plus 1e-12 absolute margin either way; that margin is a heuristic, not a proved float error bound.",
+   "refs": [
+    "R.T1_float",
+    "R.T1_floor",
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K1-joint",
+   "claim": "K1",
+   "models": 15,
+   "mechanism": "Premises can be redundant or only jointly necessary, so a per-premise necessity counterexample need not exist; joint satisfiability must be shown instead.",
+   "bucket": "addressed",
+   "reason": "A route without a witness is marked 'requires' and lists the other literals that must also change, so jointly necessary premises are not presented as individually sufficient.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py",
+    "H.drift_power_law"
+   ]
+  },
+  {
+   "id": "K1-recompute-scope",
+   "claim": "K1",
+   "models": 2,
+   "mechanism": "Recomputation checks arithmetic only, not that the pipeline produced the inputs or that premises hold.",
+   "bucket": "partial",
+   "reason": "Inputs are bound by sha256, but nothing proves the pipeline produced them or that empirical premises hold beyond the measured scope.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py",
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "K1-revival",
+   "claim": "K1",
+   "models": 18,
+   "mechanism": "Negating/dropping a premise only withdraws the theorem's coverage; it does not establish that the killed hypothesis is revived or viable.",
+   "bucket": "fixed",
+   "reason": "Revival routes are typed (certified_witness / requires / certified_informal); negating a premise only withdraws the kill unless a Lean witness exhibits the escape.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py",
+    "tests/test_knowledge_logic.py",
+    "W.dimH_regularity"
+   ]
+  },
+  {
+   "id": "K1-semantic-gap",
+   "claim": "K1",
+   "models": 7,
+   "mechanism": "The English-to-Lean correspondence is unaudited, so an over-strong or mismatched formal statement can kill or revive the wrong English claim.",
+   "bucket": "partial",
+   "reason": "Each rule quotes its exact Lean statement and the Lean names are axiom-audited, but English-to-Lean fidelity is reviewed by models, not proved.",
+   "refs": [
+    "evidence/knowledge/lean-axioms.json",
+    "R.T1_exact"
+   ]
+  },
+  {
+   "id": "K1-verified-computation",
+   "claim": "K1",
+   "models": 3,
+   "mechanism": "Finite deterministic outputs can themselves be proved by verified computation, so the formal/empirical split is drawn too coarsely.",
+   "bucket": "deferred",
+   "reason": "Finite outputs are recomputed in Python, not proved by verified computation in Lean.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K2-eps",
+   "claim": "K2",
+   "models": 16,
+   "mechanism": "A strictly positive bound only excludes exact alignment; any finite-sample/float Gram gap is positive, so a tolerance and certified numerical bound are needed.",
+   "bucket": "partial",
+   "reason": "Two paths compare floats. (1) The Procrustes residual against the seed floor goes through the informal R.T1_float and is uncertified. (2) The Gram bound against the floor can fire the proved R.T1_floor; cross_gram_bound_exceeds_seed_floor is now emitted only when every cross-family bound clears the floor by the float margin, and on drift-001 none does (certified_above_floor = 0 of 288), so R.T1_floor decides nothing there. The margin is heuristic, not a proved error bound. H.exact_rotation still turns on positivity of the exact-arithmetic Gram gap of the stored floats: that kill is exact for the stored values and says nothing about noise-tolerant agreement, which is H.rotation_plato_key's job.",
+   "refs": [
+    "R.T1_floor",
+    "lean:gram_certificate",
+    "R.T1_float",
+    "H.exact_rotation",
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K2-loose",
+   "claim": "K2",
+   "models": 7,
+   "mechanism": "The Frobenius Gram bound is loose; the exact Procrustes/BW residual is computable and should be reported.",
+   "bucket": "addressed",
+   "reason": "The exact Procrustes / Bures-Wasserstein residual is computed alongside the Gram bound.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K2-norm",
+   "claim": "K2",
+   "models": 13,
+   "mechanism": "The bound depends on scaling/centering/preprocessing (e.g. Y=2X), so normalization must be fixed and stated.",
+   "bucket": "rescoped",
+   "reason": "The measured statistic is fixed to centred, trace-normalised clouds; other preprocessing is out of scope.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K2-reflection",
+   "claim": "K2",
+   "models": 3,
+   "mechanism": "Invariance holds for all orthogonal Q including reflections (det −1), so 'rotation' wording is imprecise.",
+   "bucket": "partial",
+   "reason": "The negative kills use Q * Q^T = 1, which includes reflections. The positive float atom cross_rotation_within_seed_noise comes from the Procrustes optimum U V^T with no determinant correction, so it may be a reflection; the atom is now glossed as 'some orthogonal map', not a rotation, and no rule uses det = +1.",
+   "refs": [
+    "lean:no_rotation_of_gram_gap",
+    "R.T1_float_within",
+    "H.rotation_plato_key"
+   ]
+  },
+  {
+   "id": "K2-sharper",
+   "claim": "K2",
+   "models": 2,
+   "mechanism": "A sharper exact bound is available, so the stated bound under-reports misalignment.",
+   "bucket": "addressed",
+   "reason": "Same as K2-loose: the exact residual is reported, the Frobenius bound is only a certificate.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K2-width",
+   "claim": "K2",
+   "models": 16,
+   "mechanism": "Q with QQᵀ=I must be square, so different widths need explicit zero-padding/common space; rectangular maps do not preserve Grams.",
+   "bucket": "partial",
+   "reason": "Exact-rotation rules require matched anchors and equal chart dimension. The unequal-width reduction (R.T1_pad, zero-padding preserves Gram matrices) is an informal step, not formalised. Since the engine change, informal rules can neither prune a hypothesis nor make a premise set INCONSISTENT, so anything routed through R.T1_pad is at most ARGUED.",
+   "refs": [
+    "R.T1_exact",
+    "R.T1_pad",
+    "src/cognitive_core/knowledge/logic.py",
+    "tests/test_knowledge_logic.py"
+   ]
+  },
+  {
+   "id": "K2-zero-guard",
+   "claim": "K2",
+   "models": 15,
+   "mechanism": "The normalized quotient is 0/0 when X=Y=0; a nondegeneracy guard is required.",
+   "bucket": "addressed",
+   "reason": "gram_certificate assumes 0 < ||X|| + ||Y||.",
+   "refs": [
+    "lean:gram_certificate"
+   ]
+  },
+  {
+   "id": "K3-affine",
+   "claim": "K3",
+   "models": 15,
+   "mechanism": "An affine write XW+1bᵀ can add one direction beyond rank(X), so the kill covers only homogeneous linear writes.",
+   "bucket": "fixed",
+   "reason": "Affine writes are separated: a Lean witness shows XW + C can raise rank, so the affine hypothesis is POSSIBLE (realisable, not shown to hold in general), not killed. Panel 3 caught an earlier text that said SUPPORTED.",
+   "refs": [
+    "W.affine_rank",
+    "H.affine_writer_rank",
+    "H.linear_writer_rank",
+    "lean:affine_write_can_raise_rank"
+   ]
+  },
+  {
+   "id": "K3-context",
+   "claim": "K3",
+   "models": 10,
+   "mechanism": "Key/context-dependent maps W(u) (a family of linear maps) can exceed rank(X).",
+   "bucket": "rescoped",
+   "reason": "R.T1r covers one fixed linear W; context-indexed families W(u) are outside it.",
+   "refs": [
+    "R.T1r"
+   ]
+  },
+  {
+   "id": "K3-increment",
+   "claim": "K3",
+   "models": 7,
+   "mechanism": "The bound applies to the increment XW, not to recipient post-write states R+XW.",
+   "bucket": "rescoped",
+   "reason": "R.T1r bounds only the rank of a homogeneous linear write XW. It bounds neither an affine output XW + C (X = W = 0, C = 1 raises rank from 0 to 1; W.affine_rank) nor the recipient's post-write states R + XW: with R = diag(1, 0) and XW = diag(0, 1), rank(R + XW) = 2 > rank(XW) = 1. The rank_increased gloss now says post-write rank is out of scope.",
+   "refs": [
+    "lean:linear_write_rank_le",
+    "R.T1r",
+    "W.affine_rank"
+   ]
+  },
+  {
+   "id": "K3-interpretation",
+   "claim": "K3",
+   "models": 9,
+   "mechanism": "Rank of the write is not the number of active/used coordinates or useful directions.",
+   "bucket": "addressed",
+   "reason": "Reading rank as used coordinates is itself a dead hypothesis.",
+   "refs": [
+    "H.span_rank_as_usage"
+   ]
+  },
+  {
+   "id": "K3-nonlin",
+   "claim": "K3",
+   "models": 12,
+   "mechanism": "Nonlinear writers escape the rank bound entirely.",
+   "bucket": "addressed",
+   "reason": "A witness shows a nonlinear write raises rank; the kill covers linear writes only.",
+   "refs": [
+    "W.nonlinear_rank",
+    "R.T1r"
+   ]
+  },
+  {
+   "id": "K3-numerical-rank",
+   "claim": "K3",
+   "models": 6,
+   "mechanism": "Empirical PCA/thresholded rank is not exact rank, so measurements do not instantiate the premise.",
+   "bucket": "rescoped",
+   "reason": "Rank theorems are exact; the measured numerical rank is a separate empirical literal and never instantiates an exact-rank premise.",
+   "refs": [
+    "H.span_vs_intrinsic_toy"
+   ]
+  },
+  {
+   "id": "K3-sampled",
+   "claim": "K3",
+   "models": 2,
+   "mechanism": "The bound holds on sampled rows only, not on the writer's full domain.",
+   "bucket": "rescoped",
+   "reason": "The rank bound is stated for the sampled matrix X only.",
+   "refs": [
+    "R.T1r"
+   ]
+  },
+  {
+   "id": "K4-C1-vs-Lipschitz",
+   "claim": "K4",
+   "models": 2,
+   "mechanism": "ReLU writers are not C¹, so a C¹-only theorem with 'not C¹' revival misfires; Lipschitz suffices.",
+   "bucket": "partial",
+   "reason": "The kill uses local Lipschitzness (proved). ReLU networks reach it only through the informal R.relu step, so H.msp_dimension_fill_relu is ARGUED, not DEAD.",
+   "refs": [
+    "R.Tdim_lip",
+    "R.relu",
+    "H.msp_dimension_fill_relu"
+   ]
+  },
+  {
+   "id": "K4-domain",
+   "claim": "K4",
+   "models": 4,
+   "mechanism": "The writer's domain (parameters, checkpoints, unions) must be specified for the dimension bound.",
+   "bucket": "addressed",
+   "reason": "The writer domain is R^k in the Lean statement.",
+   "refs": [
+    "lean:writer_misses_dense_of_locallyLipschitz"
+   ]
+  },
+  {
+   "id": "K4-eps",
+   "claim": "K4",
+   "models": 5,
+   "mechanism": "A low-dimensional image can be dense/ε-close to everything, so no approximation bound follows.",
+   "bucket": "deferred",
+   "reason": "Dense complement does not rule out an epsilon-cover; epsilon-approximation is not modelled.",
+   "refs": [
+    "H.msp_dimension_fill"
+   ]
+  },
+  {
+   "id": "K4-finite",
+   "claim": "K4",
+   "models": 15,
+   "mechanism": "Any finite sample has dimH 0, so the bound cannot be instantiated on sampled states.",
+   "bucket": "addressed",
+   "reason": "The bound is on the range of the writer over its full domain R^k, not on sampled states.",
+   "refs": [
+    "lean:writer_range_dimH_le_of_locallyLipschitz"
+   ]
+  },
+  {
+   "id": "K4-lemma-name",
+   "claim": "K4",
+   "models": 7,
+   "mechanism": "The cited Mathlib declaration and its hypotheses were not verified against the pinned version.",
+   "bucket": "addressed",
+   "reason": "All cited names compile against the pinned Mathlib and pass the axiom audit.",
+   "refs": [
+    "evidence/knowledge/lean-axioms.json"
+   ]
+  },
+  {
+   "id": "K4-span",
+   "claim": "K4",
+   "models": 21,
+   "mechanism": "dimH bounds intrinsic dimension, not linear span, PCA rank or ambient coordinate use (moment curve).",
+   "bucket": "addressed",
+   "reason": "A Lean witness shows a smooth one-dimensional curve whose span is the whole space. Span dimension is only an upper bound on intrinsic dimension and can exceed it: moment_curve_span_exceeds_dimH proves one planar example, t -> (t, t^2), with span 2 and Hausdorff dimension at most 1. Larger gaps are not proved here. Span rank therefore does not measure how many dimensions a representation uses.",
+   "refs": [
+    "W.moment_curve",
+    "lean:moment_curve_span_exceeds_dimH",
+    "lean:moment_curve_span_top"
+   ]
+  },
+  {
+   "id": "K4-toy",
+   "claim": "K4",
+   "models": 7,
+   "mechanism": "If the recipient/oracle also lives in a ≤6-dim image, the kill targets a strawman hypothesis.",
+   "bucket": "rescoped",
+   "reason": "The kill targets only the reading 'written states fill an open set of R^N' (H.msp_dimension_fill names it). R.Tdim_lip proves the range has empty interior; R.Tdim_lip_compact proves the image of a compact donor set is not dense. Neither says the range is non-dense over all of R^k (a locally Lipschitz curve can have dense range). If the recipient's own reachable states also lie in an image of dimension at most k, this reading is a strawman: the kill says nothing about matching those states or about task success.",
+   "refs": [
+    "H.msp_dimension_fill",
+    "R.Tdim_lip",
+    "R.Tdim_lip_compact",
+    "lean:writer_range_interior_empty_of_locallyLipschitz"
+   ]
+  },
+  {
+   "id": "K5-infinite-donors",
+   "claim": "K5",
+   "models": 8,
+   "mechanism": "With infinite/continuous donor sets the bound is idle.",
+   "bucket": "partial",
+   "reason": "donor_only_distinct_writes_card bounds the image by the donor set as cardinals, so infinite donor sets are covered, but for continuum-sized donor sets the bound is vacuous (#R = #R^N); dimension, not cardinality, is the binding limit there (R.Tdim_lip).",
+   "refs": [
+    "R.T2",
+    "lean:donor_only_distinct_writes_card",
+    "R.Tdim_lip"
+   ]
+  },
+  {
+   "id": "K5-rule-info",
+   "claim": "K5",
+   "models": 10,
+   "mechanism": "The rule/key can carry unbounded information (lookup tables, real keys), so donor count is not the bottleneck.",
+   "bucket": "rescoped",
+   "reason": "Same scope: the bound counts outputs given the donor set; key information is outside it.",
+   "refs": [
+    "R.T2"
+   ]
+  },
+  {
+   "id": "K5-trivial",
+   "claim": "K5",
+   "models": 19,
+   "mechanism": "|image|≤|domain| bounds a count, not information or dimension; one real-valued donor can map to any vector in Rᴺ.",
+   "bucket": "rescoped",
+   "reason": "R.T2 is cited only for counting distinct writes of a donor-only writer, not information or dimension.",
+   "refs": [
+    "R.T2",
+    "H.msp_more_states"
+   ]
+  },
+  {
+   "id": "K6-codomain",
+   "claim": "K6",
+   "models": 7,
+   "mechanism": "Different widths lack a common output space unless one is defined.",
+   "bucket": "rescoped",
+   "reason": "The scale law is a real-valued summary; representation-valued codomains are out of scope.",
+   "refs": [
+    "R.T3"
+   ]
+  },
+  {
+   "id": "K6-distinct",
+   "claim": "K6",
+   "models": 9,
+   "mechanism": "Lagrange construction requires x* distinct from the observed scales.",
+   "bucket": "addressed",
+   "reason": "The Lean statement assumes x* differs from every observed scale (hstar) and injective scales.",
+   "refs": [
+    "lean:scale_law_nonidentifiable"
+   ]
+  },
+  {
+   "id": "K6-vacuous",
+   "claim": "K6",
+   "models": 11,
+   "mechanism": "Non-identifiability holds only for an unrestricted function class; it says nothing about the restricted/parametric families actually used.",
+   "bucket": "addressed",
+   "reason": "Non-identifiability is stated for the unrestricted class; polynomials of degree below the number of observed sizes are identifiable (R.T3n) and the revival route names that prior class.",
+   "refs": [
+    "R.T3",
+    "R.T3n",
+    "H.scale_rule_from_few_sizes"
+   ]
+  },
+  {
+   "id": "K7-M-sign",
+   "claim": "K7",
+   "models": 7,
+   "mechanism": "Need M≥0 (M>0 for a nontrivial bound); M=0 degenerates.",
+   "bucket": "addressed",
+   "reason": "Every minimax theorem assumes 0 <= M.",
+   "refs": [
+    "lean:extrapolation_minimax"
+   ]
+  },
+  {
+   "id": "K7-M-unknown",
+   "claim": "K7",
+   "models": 5,
+   "mechanism": "The curvature bound M is unknown/unidentified for real drift curves.",
+   "bucket": "partial",
+   "reason": "M is a declared design prior for the minimax bound; without a prior the error-bar hypothesis is dead. Forecast nodes that estimate M from observed widths carry certified:false.",
+   "refs": [
+    "H.error_bars_without_prior",
+    "R.T3b_none",
+    "src/cognitive_core/knowledge/graph_build.py"
+   ]
+  },
+  {
+   "id": "K7-logspace",
+   "claim": "K7",
+   "models": 3,
+   "mechanism": "Must specify whether curvature is in value or log-value scale.",
+   "bucket": "addressed",
+   "reason": "The curvature prior is stated in log-value versus log-width coordinates.",
+   "refs": [
+    "H.better_two_point_extrapolator"
+   ]
+  },
+  {
+   "id": "K7-loose-constant",
+   "claim": "K7",
+   "models": 8,
+   "mechanism": "Using ±g gives minimax M/2·|(x*−a)(x*−b)|, twice the stated bound.",
+   "bucket": "fixed",
+   "reason": "The exact minimax constant (M/2)(x-a)(x-b) is proved and attained.",
+   "refs": [
+    "lean:extrapolation_minimax_exact",
+    "R.T3b_exact"
+   ]
+  },
+  {
+   "id": "K7-multi-point",
+   "claim": "K7",
+   "models": 12,
+   "mechanism": "The two-point witness does not extend to ≥3 observations; the witness/constant must change.",
+   "bucket": "deferred",
+   "reason": "Only two-point predictors are covered.",
+   "refs": [
+    "R.T3b_exact"
+   ]
+  },
+  {
+   "id": "K7-near-boundary",
+   "claim": "K7",
+   "models": 6,
+   "mechanism": "Near observed endpoints the bound shrinks to ~0 / behaviour is locally linear, so it does not bite there.",
+   "bucket": "addressed",
+   "reason": "The bound (M/2)(x-a)(x-b) is explicit, so its vanishing near b is visible, not hidden.",
+   "refs": [
+    "R.T3b_exact"
+   ]
+  },
+  {
+   "id": "K7-not-errorbar",
+   "claim": "K7",
+   "models": 13,
+   "mechanism": "The bound is a deterministic worst-case envelope over a class, not a probabilistic error bar; curvature is not shown necessary.",
+   "bucket": "fixed",
+   "reason": "The bound is stated as a worst-case envelope over |f''| <= M; the prior is an explicit design leaf.",
+   "refs": [
+    "R.T3b_minimax",
+    "H.error_bars_without_prior"
+   ]
+  },
+  {
+   "id": "K8-Adam",
+   "claim": "K8",
+   "models": 10,
+   "mechanism": "Training used Adam (normalized updates), not the SGD one-step rule the mechanism assumes.",
+   "bucket": "partial",
+   "reason": "Adam only produced the checkpoints; the mechanism concerns the KL-calibrated plain-gradient treatment step. Other optimisers and training regimes are untested.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "K8-asymptotic",
+   "claim": "K8",
+   "models": 8,
+   "mechanism": "Finite-window slopes are not asymptotic exponents; −1 is only the large-n limit.",
+   "bucket": "addressed",
+   "reason": "The -1 exponent is a separate limit theorem; the forecast uses the full formula.",
+   "refs": [
+    "R.T4a",
+    "evidence/knowledge/sealed-forecast.json"
+   ]
+  },
+  {
+   "id": "K8-balanced",
+   "claim": "K8",
+   "models": 7,
+   "mechanism": "Label balance does not imply b=0; the bias gradient is mean(p−y).",
+   "bucket": "partial",
+   "reason": "The balanced arm was dropped and b is measured directly (||b|| ~ 0.0094). Label balance never implied b = 0: with balanced labels and every prediction p = 0.9 the mean bias gradient is 0.4. The BiasDominance comment now says so; nothing measured depends on balance.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K8-bias-zeroed-weak",
+   "claim": "K8",
+   "models": 15,
+   "mechanism": "A flat bias-zeroed arm verifies only a ratio/common exponent (e.g. 1/√n with 1/√n chart), not the 1/n law.",
+   "bucket": "addressed",
+   "reason": "T4 tests the absolute decline of full_grad (x1.04 and x1.05 of forecast), not only a ratio; the no-bias arm stays flat (S1).",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K8-bounds-region",
+   "claim": "K8",
+   "models": 3,
+   "mechanism": "Claimed slope bounds/regimes depend on where widths sit relative to n*.",
+   "bucket": "addressed",
+   "reason": "Held-out widths 16384 and 65536 lie far above the fitted n* ~ 1395.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.json"
+   ]
+  },
+  {
+   "id": "K8-chart-premise",
+   "claim": "K8",
+   "models": 4,
+   "mechanism": "Chart movement ∝ c‖v‖/n is an extra unmeasured premise; readout ≠ encoder movement.",
+   "bucket": "partial",
+   "reason": "The premise-derived forecast lands within 0.5-0.7% of the held-out means (S4). That is predictive agreement, not a structural test that the chart premise holds.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K8-constancy",
+   "claim": "K8",
+   "models": 4,
+   "mechanism": "b, v, c must be width-independent; they can drift with width/training.",
+   "bucket": "partial",
+   "reason": "T4 re-measured ||v|| and ||b|| at the held-out widths: log-log slopes -0.0026 and -0.0018 over six widths (S2). A linear slope fit does not exclude non-monotone variation, and the constant c and the angle rho were not tested for constancy the same way.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K8-kill1-misformalized",
+   "claim": "K8",
+   "models": 2,
+   "mechanism": "The 'no universal exponent' kill is misformalized since the asymptotic exponent is −1 for every nonzero case.",
+   "bucket": "addressed",
+   "reason": "The kill is 'not an exact power law for all widths', separate from the asymptotic exponent.",
+   "refs": [
+    "R.T4",
+    "R.T4a"
+   ]
+  },
+  {
+   "id": "K8-linearization",
+   "claim": "K8",
+   "models": 4,
+   "mechanism": "First-order linearization may fail as step size grows with n.",
+   "bucket": "addressed",
+   "reason": "Linearisation gap at the held-out widths is at most 2.9e-4 relative (S5).",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K8-nondegenerate",
+   "claim": "K8",
+   "models": 12,
+   "mechanism": "Needs v≠0 and nb+v≠0 (no cancellation) for the crossover claims.",
+   "bucket": "fixed",
+   "reason": "sep_not_power_law_nat assumes kappa*c != 0, b != 0, v != 0 and m b + v != 0 for every positive integer m.",
+   "refs": [
+    "lean:sep_not_power_law_nat",
+    "R.T4"
+   ]
+  },
+  {
+   "id": "K8-norm",
+   "claim": "K8",
+   "models": 14,
+   "mechanism": "Matched KL defines a Fisher seminorm, not 'any norm'; constants can depend on width.",
+   "bucket": "partial",
+   "reason": "Lean is stated in any inner-product space; T4 measures premises in the p(1-p)-weighted logit (Fisher) metric. That metric depends on the model's predictions, so it varies with width, and its identification with one fixed inner product across widths is assumed, not proved. Even at one width it is only a seminorm: saturated predictions (p in {0, 1}) give weight 0, so a nonzero logit change can have zero norm. No formal bridge from this seminorm to the Lean inner product is given.",
+   "refs": [
+    "R.T4",
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K8-v-scaling",
+   "claim": "K8",
+   "models": 15,
+   "mechanism": "Reported weight-gradient norms .380→.048 scale as n^-1/2, not v/n; parameter gradients are not logit-level changes.",
+   "bucket": "addressed",
+   "reason": "v is measured as a logit-space change via jvp, not a parameter-gradient norm (S2).",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K9-balanced",
+   "claim": "K9",
+   "models": 16,
+   "mechanism": "Balanced batches do not zero the bias gradient; residual b breaks the |slope|<0.1 prediction.",
+   "bucket": "partial",
+   "reason": "Same as K8-balanced.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K9-batch-var",
+   "claim": "K9",
+   "models": 3,
+   "mechanism": "Batch-to-batch slope variance is large relative to the effect.",
+   "bucket": "partial",
+   "reason": "Only seed-to-seed spread was measured (about +-1% at 16384 and +-0.3% at 65536). Batch-to-batch variance of the treatment step under a fixed seed was not.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K9-criteria",
+   "claim": "K9",
+   "models": 9,
+   "mechanism": "The factor-1.5 pass band is too permissive to discriminate competing forms.",
+   "bucket": "partial",
+   "reason": "The x1.5 band is loose. Observed errors were x1.04 and x1.05 against x3.2 and x8.9 for the power law, but the mechanistic forecast is biased ~4-5% low, outside the 3-seed intervals; the measured-rho forecast is within 0.5-0.7%.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "K9-dof",
+   "claim": "K9",
+   "models": 16,
+   "mechanism": "Fit choices (parameters, aggregation, loss, zero handling, seeds) are not locked.",
+   "bucket": "partial",
+   "reason": "Script, criteria, aggregation (seed mean) and forecasts were hash-sealed in one commit pushed before the results commit. As K9-seal-timestamp says, that orders publication, not the start of training, and the receipt is self-reported.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.json"
+   ]
+  },
+  {
+   "id": "K9-form",
+   "claim": "K9",
+   "models": 13,
+   "mechanism": "A 2-parameter curve on four widths weakly identifies n* and inherits unvalidated K8 premises.",
+   "bucket": "partial",
+   "reason": "The two-parameter form was chosen after seeing drift-param-001; the held-out widths are 4x and 16x beyond the fit, but only one alternative form and a local-slope baseline were sealed.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.json",
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "K9-param-drift",
+   "claim": "K9",
+   "models": 3,
+   "mechanism": "Parameters may drift/non-stationary at larger widths.",
+   "bucket": "partial",
+   "reason": "||v|| and ||b|| were re-measured at the held-out widths (S2; log-log slopes -0.0026 and -0.0018), but batch label imbalance, the constant c, the angle rho and Adam's effective step were not tested for stationarity the same way, and non-stationarity beyond 65536 is untested (see K8-constancy).",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K9-precision",
+   "claim": "K9",
+   "models": 5,
+   "mechanism": "No confidence intervals/uncertainty or float precision specified.",
+   "bucket": "partial",
+   "reason": "3-seed t-intervals are reported for every forecast width; dtype and floating-point error are not recorded in the results.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K9-premise-recheck",
+   "claim": "K9",
+   "models": 10,
+   "mechanism": "Premises (b, v, ρ) should be measured directly at new widths as tests, not assumed.",
+   "bucket": "fixed",
+   "reason": "b, v, rho, n* and the linearisation gap were re-measured at the new widths (S2, S4, S5).",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K9-rho",
+   "claim": "K9",
+   "models": 15,
+   "mechanism": "ρ as parameter-space cosine of disjoint bias/weight blocks is 0 by construction; need logit/Fisher-space cosine.",
+   "bucket": "fixed",
+   "reason": "rho is measured in logit space: 0.105-0.117 at the held-out widths, not 0 by construction.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json"
+   ]
+  },
+  {
+   "id": "K9-seal-timestamp",
+   "claim": "K9",
+   "models": 9,
+   "mechanism": "A self-held hash does not prove precedence without an external dated receipt.",
+   "bucket": "partial",
+   "reason": "GitHub recorded branch_creation for seal commit 388b210 at 2026-12-09T01:32:55Z, before the results commit. This orders publication, not the start of training, and the receipt is reported by the author, not independently audited.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.json"
+   ]
+  },
+  {
+   "id": "K10-controls",
+   "claim": "K10",
+   "models": 14,
+   "mechanism": "The named controls are neither the only nor decisive discriminators; no paired uncertainty.",
+   "bucket": "deferred",
+   "reason": "Control design and paired uncertainty are not modelled.",
+   "refs": [
+    "H.probe_accuracy_semantics"
+   ]
+  },
+  {
+   "id": "K10-nonempty",
+   "claim": "K10",
+   "models": 2,
+   "mechanism": "Needs [Nonempty Y] for the construction.",
+   "bucket": "addressed",
+   "reason": "Both readout theorems assume [Nonempty T].",
+   "refs": [
+    "lean:address_readout_exists"
+   ]
+  },
+  {
+   "id": "K10-readout-class",
+   "claim": "K10",
+   "models": 18,
+   "mechanism": "Injectivity gives existence of some unrestricted readout only; nothing about linear/affine/learnable or held-out readouts.",
+   "bucket": "fixed",
+   "reason": "R.T5 claims existence of an unrestricted readout only. Linear readouts are a separate rule (R.T5lin), on which H.probe_fit_semantics is decided.",
+   "refs": [
+    "R.T5",
+    "R.T5lin",
+    "H.probe_accuracy_semantics",
+    "H.probe_fit_semantics"
+   ]
+  },
+  {
+   "id": "K10-shuffled",
+   "claim": "K10",
+   "models": 4,
+   "mechanism": "Shuffled keys are also injective, so injectivity cannot explain the shuffled-control drop.",
+   "bucket": "rescoped",
+   "reason": "Target-agnosticism is the point: injectivity cannot explain a shuffled-control drop.",
+   "refs": [
+    "lean:address_readout_target_agnostic"
+   ]
+  },
+  {
+   "id": "K11-affine",
+   "claim": "K11",
+   "models": 3,
+   "mechanism": "Recipient response is affine, not linear; offset must be modeled.",
+   "bucket": "deferred",
+   "reason": "Calibration is linear; affine offsets are not modelled.",
+   "refs": [
+    "R.T6"
+   ]
+  },
+  {
+   "id": "K11-context",
+   "claim": "K11",
+   "models": 2,
+   "mechanism": "Responses may be context-dependent.",
+   "bucket": "deferred",
+   "reason": "Context-dependent responses are not modelled.",
+   "refs": [
+    "R.T6"
+   ]
+  },
+  {
+   "id": "K11-inverse",
+   "claim": "K11",
+   "models": 7,
+   "mechanism": "Identifying the map is not reaching/writing a target state.",
+   "bucket": "rescoped",
+   "reason": "Identifying the map is not claimed to reach a target state.",
+   "refs": [
+    "R.T6"
+   ]
+  },
+  {
+   "id": "K11-local-linearity",
+   "claim": "K11",
+   "models": 12,
+   "mechanism": "Recipient is linear only locally/on the probed region; nonlinearity breaks identification.",
+   "bucket": "addressed",
+   "reason": "Killers require linearity on the probed region and a query inside it.",
+   "refs": [
+    "H.no_rule_random_guess",
+    "tests/test_knowledge_logic.py"
+   ]
+  },
+  {
+   "id": "K11-noise",
+   "claim": "K11",
+   "models": 19,
+   "mechanism": "Identifiability is noiseless; ill-conditioning amplifies errors by 1/σ_min.",
+   "bucket": "partial",
+   "reason": "The noisy identity gives the error exactly as the pseudo-inverse image of the noise. No norm bound is proved: with A = diag(1, eps), noise (0, eps) gives error (0, 1), so a full-rank but ill-conditioned probe set amplifies noise by 1/sigma_min.",
+   "refs": [
+    "R.T6n",
+    "lean:probe_calibration_noisy"
+   ]
+  },
+  {
+   "id": "K11-probe-count",
+   "claim": "K11",
+   "models": 8,
+   "mechanism": "24 centered anchors give rank ≤23, fewer than needed for d dims.",
+   "bucket": "fixed",
+   "reason": "Fewer probes than dimensions makes A^T A singular (R.T6b); for centred probes, at most as many probes as dimensions already does (R.T6z).",
+   "refs": [
+    "R.T6b",
+    "R.T6z",
+    "W.calibration_nonid"
+   ]
+  },
+  {
+   "id": "K11-wording",
+   "claim": "K11",
+   "models": 12,
+   "mechanism": "Claim requires access to probe responses on that recipient; wording overstates.",
+   "bucket": "addressed",
+   "reason": "Probe access is an explicit premise (full-rank, noiseless probes).",
+   "refs": [
+    "H.no_rule_random_guess"
+   ]
+  },
+  {
+   "id": "K12-a-context-blind",
+   "claim": "K12",
+   "models": 15,
+   "mechanism": "A donor-only write is not a context-blind output; the recipient readout can still use u.",
+   "bucket": "fixed",
+   "reason": "R.T7a kills only donor-only writers into context-blind recipients; a witness lifts it when the readout reads context.",
+   "refs": [
+    "R.T7a",
+    "W.donor_write_context_readout",
+    "H.context_blind_donor_pairs"
+   ]
+  },
+  {
+   "id": "K12-additive",
+   "claim": "K12",
+   "models": 3,
+   "mechanism": "The additivity premise is contradicted by data (87.76% vs 49.48%).",
+   "bucket": "partial",
+   "reason": "The write-site kill is algebraic: a Lean witness shows context-dependent displacement, so additivity is not forced. Whether the toy writes were additive was not measured as a literal (the harness reports 87.76% vs 49.48% interaction accuracy descriptively), so no measured ¬displacement literal backs the kill.",
+   "refs": [
+    "H.additive_context",
+    "W.interaction"
+   ]
+  },
+  {
+   "id": "K12-b-wording",
+   "claim": "K12",
+   "models": 17,
+   "mechanism": "'Additive and neutral-context writes coincide in expectation' does not follow; a fitted additive map ≠ the true neutral displacement (e.g. ku², u+u²/2).",
+   "bucket": "rescoped",
+   "reason": "R.T7b now states only (h + d) - h = d.",
+   "refs": [
+    "R.T7b"
+   ]
+  },
+  {
+   "id": "K12-c-distance-sign",
+   "claim": "K12",
+   "models": 14,
+   "mechanism": "Triangle bound is on displacement distance, not sign accuracy/pair success or the 50% level.",
+   "bucket": "rescoped",
+   "reason": "No claim about sign accuracy or the 50% level is made.",
+   "refs": [
+    "R.T7a"
+   ]
+  },
+  {
+   "id": "K13-RMSE-gap",
+   "claim": "K13",
+   "models": 12,
+   "mechanism": "Hidden-space complement bound does not transfer to private output RMSE unless the readout preserves (I−P)h.",
+   "bucket": "rescoped",
+   "reason": "R.T8 is a hidden-space statement only.",
+   "refs": [
+    "R.T8"
+   ]
+  },
+  {
+   "id": "K13-additive",
+   "claim": "K13",
+   "models": 6,
+   "mechanism": "Bound covers replacement; additive increments keep the complement.",
+   "bucket": "rescoped",
+   "reason": "R.T8 covers replacement writes w in U.",
+   "refs": [
+    "R.T8"
+   ]
+  },
+  {
+   "id": "K13-centering",
+   "claim": "K13",
+   "models": 4,
+   "mechanism": "Needs centering/affine-span specification.",
+   "bucket": "partial",
+   "reason": "Clouds are centred before charting; the Lean statement uses a linear subspace U, not an affine span.",
+   "refs": [
+    "R.T8",
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K13-lossless-def",
+   "claim": "K13",
+   "models": 11,
+   "mechanism": "A nonzero complement does not imply information loss; injectivity/nonlinear decoders matter.",
+   "bucket": "rescoped",
+   "reason": "R.T8b concerns the orthogonal-projection decoder only.",
+   "refs": [
+    "R.T8b"
+   ]
+  },
+  {
+   "id": "K14-anchor-span",
+   "claim": "K14",
+   "models": 5,
+   "mechanism": "Behaviour off the anchor span is undetermined.",
+   "bucket": "deferred",
+   "reason": "Behaviour off the anchor span is not modelled.",
+   "refs": [
+    "H.span_lossless_chart"
+   ]
+  },
+  {
+   "id": "K14-chart-rank",
+   "claim": "K14",
+   "models": 14,
+   "mechanism": "Centered anchors make HHᵀ singular (rank≤23), so (HHᵀ)^-1/2 is undefined and the full polar factor non-unique.",
+   "bucket": "partial",
+   "reason": "The drift-001 chart comes from the earlier harness (representation-writer harness.py, class Chart), which is not in this repository: it centres, scales by ||H||_F / sqrt(n), keeps singular values above anchor_rtol * s_max and uses basis V_keep U_keep^T, a truncated-SVD partial polar factor rather than (HH^T)^(-1/2). The reference cannot be checked from here. MDS is display only.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K14-quotient",
+   "claim": "K14",
+   "models": 2,
+   "mechanism": "Chart agreement identifies representations only up to a quotient (orthogonal orbit).",
+   "bucket": "rescoped",
+   "reason": "Comparisons are made up to the orthogonal orbit, which is exactly what Gram statistics see.",
+   "refs": [
+    "R.T9"
+   ]
+  },
+  {
+   "id": "K14-scale",
+   "claim": "K14",
+   "models": 16,
+   "mechanism": "Invariance needs the same (h−μ)/s normalization; anisotropic or mismatched scaling breaks it.",
+   "bucket": "addressed",
+   "reason": "All clouds share centring and trace normalisation.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K15-degenerate-witness",
+   "claim": "K15",
+   "models": 6,
+   "mechanism": "1×1/degenerate witnesses establish necessity only trivially.",
+   "bucket": "partial",
+   "reason": "Several witnesses are minimal (1x1 or scalar) models; they show possibility, not typical behaviour.",
+   "refs": [
+    "W.gram_not_identity",
+    "W.affine_rank"
+   ]
+  },
+  {
+   "id": "K15-faithfulness",
+   "claim": "K15",
+   "models": 15,
+   "mechanism": "Checks do not certify English↔Lean statement fidelity.",
+   "bucket": "partial",
+   "reason": "Rules quote the Lean statement; fidelity is checked by blind model review, not proved.",
+   "refs": [
+    "evidence/knowledge/lean-axioms.json"
+   ]
+  },
+  {
+   "id": "K15-joint-vacuity",
+   "claim": "K15",
+   "models": 7,
+   "mechanism": "Individually satisfiable premises can be jointly empty; a joint witness is needed.",
+   "bucket": "partial",
+   "reason": "Where a Lean witness exists it exhibits a route's literals together in one model (certified_witness), but each witness's holds list is author-written: the match from literal to Lean conjunct is reviewed, not mechanised. Panel 3 found literals with no Lean conjunct; the realisable halves of W.address_needs_injective and W.linear_probe_dependent_rows and ¬donor.compact_domain of W.dimH_regularity are now Lean conjuncts, while writer.donor_only there holds only by the map's type. Routes without a witness are marked 'requires' and are not claimed jointly satisfiable. Local-definition linting, lean4checker and mutation tests are not run.",
+   "refs": [
+    "W.donor_write_context_readout",
+    "W.dimH_regularity",
+    "W.address_needs_injective",
+    "lean:address_readout_needs_injective",
+    "W.linear_probe_dependent_rows",
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K15-llm-review",
+   "claim": "K15",
+   "models": 11,
+   "mechanism": "Model review is correlated and not certification.",
+   "bucket": "acknowledged",
+   "reason": "Model review is correlated evidence, not certification.",
+   "refs": []
+  },
+  {
+   "id": "K15-necessity-infeasible",
+   "claim": "K15",
+   "models": 6,
+   "mechanism": "A mandatory per-premise necessity gate is unsatisfiable for premise-free or redundant theorems.",
+   "bucket": "addressed",
+   "reason": "Necessity is not a mandatory gate; routes without a witness are marked 'requires'.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K15-numpy",
+   "claim": "K15",
+   "models": 17,
+   "mechanism": "Randomized NumPy checks cannot validate universal claims and miss rare cases.",
+   "bucket": "addressed",
+   "reason": "NumPy checks only show non-vacuity on concrete numbers; universality comes from Lean.",
+   "refs": [
+    "tests/test_knowledge_logic.py"
+   ]
+  },
+  {
+   "id": "K15-pipeline-binding",
+   "claim": "K15",
+   "models": 2,
+   "mechanism": "Stored bytes → certified premise → verdict chain is not verified.",
+   "bucket": "partial",
+   "reason": "Hashes bind measurements to result files and scripts; the bytes-to-premise chain is not verified.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "K15-sorry-ci",
+   "claim": "K15",
+   "models": 9,
+   "mechanism": "Lean accepts sorry with a warning; CI must reject sorryAx and audit transitive axioms.",
+   "bucket": "addressed",
+   "reason": "The audit rejects sorryAx and non-standard axioms transitively and must-fail fixtures are rejected.",
+   "refs": [
+    "evidence/knowledge/lean-axioms.json"
+   ]
+  },
+  {
+   "id": "K15-statement-gaming",
+   "claim": "K15",
+   "models": 9,
+   "mechanism": "Wrong-but-clean statements (local defs, False premises) pass all checks.",
+   "bucket": "partial",
+   "reason": "Axiom audit and witnesses catch some vacuity; local definitions and over-strong premises are reviewed, not proved.",
+   "refs": [
+    "evidence/knowledge/lean-axioms.json"
+   ]
+  },
+  {
+   "id": "K15-status-undefined",
+   "claim": "K15",
+   "models": 2,
+   "mechanism": "Status values (e.g. BOUNDED_PROVED) are undefined/conflated.",
+   "bucket": "addressed",
+   "reason": "Eight statuses with fixed precedence (INCONSISTENT > DEAD > REFUTED > SUPPORTED > POSSIBLE > ARGUED > KILLABLE_BY > OPEN), plus separate strength and pruning axes.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K16-BW-equals-Procrustes",
+   "claim": "K16",
+   "models": 10,
+   "mechanism": "BW on trace-normalized Grams equals the normalized Procrustes residual, so they are not independent evidence.",
+   "bucket": "acknowledged",
+   "reason": "They are the same quantity computed two ways as an arithmetic cross-check, not independent evidence.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K16-MDS-curvature",
+   "claim": "K16",
+   "models": 14,
+   "mechanism": "Classical MDS of BW distances is non-Euclidean (negative eigenvalues), so embeddings distort.",
+   "bucket": "addressed",
+   "reason": "The positive-eigenvalue share of the 2-D embedding is reported; MDS is display only.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K16-anchor-dim",
+   "claim": "K16",
+   "models": 7,
+   "mechanism": "24 anchors cannot establish manifold dimension/support.",
+   "bucket": "deferred",
+   "reason": "24 anchors cannot establish manifold dimension; no dimension claim is made from them.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K16-degenerate-gram",
+   "claim": "K16",
+   "models": 7,
+   "mechanism": "Zero-trace/degenerate Grams give NaN distances.",
+   "bucket": "addressed",
+   "reason": "Non-finite values raise instead of being recorded.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K16-descriptive",
+   "claim": "K16",
+   "models": 10,
+   "mechanism": "Geometry/MDS is descriptive, not evidence of convergence.",
+   "bucket": "rescoped",
+   "reason": "The MDS layout and field coordinates are descriptive and decide nothing. Empirical verdicts do depend on measured geometric literals (Gram gaps, Procrustes residuals, TwoNN estimates), recomputed from sha256-bound inputs.",
+   "refs": [
+    "src/cognitive_core/knowledge/geometry.py",
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K16-entailment",
+   "claim": "K16",
+   "models": 16,
+   "mechanism": "Flag/name inclusion is not typed, scoped, quantifier-aware entailment; DEAD needs checked implication.",
+   "bucket": "partial",
+   "reason": "Typed, scoped literals with forward chaining over proved Horn rules; no quantifier-aware entailment.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K16-flags-declared",
+   "claim": "K16",
+   "models": 8,
+   "mechanism": "Premise flags are declared by the submitter, not measured, so DEAD/OPEN can be gamed by omission.",
+   "bucket": "partial",
+   "reason": "Empirical literals come from measurement files; design premises are still declared.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K16-no-eval",
+   "claim": "K16",
+   "models": 5,
+   "mechanism": "No evaluation shows the kgRAG improves hypothesis formation.",
+   "bucket": "partial",
+   "reason": "A recall@k benchmark on author-written queries measures retrieval of cited evidence; no evaluation shows the graph improves hypothesis formation.",
+   "refs": [
+    "src/cognitive_core/knowledge/retrieve.py",
+    "evidence/knowledge/retrieval-benchmark.json"
+   ]
+  },
+  {
+   "id": "K16-overbuilt",
+   "claim": "K16",
+   "models": 7,
+   "mechanism": "The hypergraph/graph-RAG stack is more machinery than the task needs.",
+   "bucket": "rebutted",
+   "reason": "The hypergraph is a user requirement for graph-RAG; verdicts come from the flat corpus and the graph is a derived export.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py",
+    "src/cognitive_core/knowledge/graph_build.py"
+   ]
+  },
+  {
+   "id": "K16-plato-null",
+   "claim": "K16",
+   "models": 9,
+   "mechanism": "Untrained random features (NNGP) also show shrinking inter-seed distance; a null baseline is needed.",
+   "bucket": "deferred",
+   "reason": "No untrained or random-feature null baseline is run.",
+   "refs": [
+    "H.seed_convergence"
+   ]
+  },
+  {
+   "id": "K16-provenance-binding",
+   "claim": "K16",
+   "models": 2,
+   "mechanism": "Provenance is not hash-bound to artifacts.",
+   "bucket": "partial",
+   "reason": "Measurements, seals and snapshots carry sha256; not every graph node is hash-bound.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "src/cognitive_core/knowledge/geometry.py"
+   ]
+  },
+  {
+   "id": "K16-quantitative-premises",
+   "claim": "K16",
+   "models": 3,
+   "mechanism": "Checker cannot verify quantitative premises/thresholds.",
+   "bucket": "partial",
+   "reason": "Numeric criteria are checked by the scripts that emit literals; the checker sees booleans only.",
+   "refs": [
+    "evidence/knowledge/sealed-forecast.results.json",
+    "H.drift_forecast_mechanistic"
+   ]
+  },
+  {
+   "id": "K16-retrieval-candidates",
+   "claim": "K16",
+   "models": 4,
+   "mechanism": "Lexical retrieval should only supply candidates, never verdicts.",
+   "bucket": "rescoped",
+   "reason": "Retrieval prints verdicts computed by the logic engine from the corpus, with a footer stating only cited rules and evidence are established; ranking never computes or changes a verdict.",
+   "refs": [
+    "src/cognitive_core/knowledge/retrieve.py",
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K16-schema-gaps",
+   "claim": "K16",
+   "models": 9,
+   "mechanism": "Schema lacks Run/Probe/Metric/Artifact entities and roles.",
+   "bucket": "partial",
+   "reason": "Measurements and evidence pointers exist; Run, Probe and Artifact are not first-class entities.",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py"
+   ]
+  },
+  {
+   "id": "K16-status-vocab",
+   "claim": "K16",
+   "models": 5,
+   "mechanism": "Status vocabulary conflates lifecycle/logic/empirical states.",
+   "bucket": "partial",
+   "reason": "Logic status, strength and pruning are separate; lifecycle states are not modelled.",
+   "refs": [
+    "src/cognitive_core/knowledge/logic.py"
+   ]
+  },
+  {
+   "id": "K16-truth-maintenance",
+   "claim": "K16",
+   "models": 14,
+   "mechanism": "Supersession, mutable tallies vs append-only, and as-of views are unspecified.",
+   "bucket": "partial",
+   "reason": "The graph is rebuilt from the current corpus and evidence and verify checks the digest; there are no as-of views or supersession records beyond git history.",
+   "refs": [
+    "src/cognitive_core/knowledge/graph_build.py"
+   ]
+  }
+ ]
+}

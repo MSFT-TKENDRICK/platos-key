@@ -1,0 +1,105 @@
+{
+  "schema": "knowledge.retrieval-benchmark/1",
+  "purpose": "Regression check of BM25 seeding: does a paraphrased question seed the hypothesis it is about? Not a measure of generalisation.",
+  "caveats": [
+    "15 queries written by the same agent that wrote the corpus, after reading it: vocabulary overlap inflates recall.",
+    "Lexical BM25 only; no embedding model, so synonyms absent from the corpus text are missed.",
+    "Over all node kinds, positive and negated Literal nodes share text and crowd hypotheses out of the top ranks; consumers should seed with kinds=['Hypothesis'] when they want hypotheses.",
+    "Adding the 48 panel-2 objections lowered recall@1 from 0.733 to 0.667 over all kinds and from 0.867 to 0.8 with kinds=['Hypothesis']. IDF is computed over the searchable kinds (retrieve.SEARCHABLE), which include objections, so the added documents shifted IDF and flipped a near-tie (BM25 19.29 vs 19.19): H.cross_family_convergence outranked H.seed_convergence for the seed-convergence query. Recall@3 was reported unchanged; no pre-addition ranking artifact survives to re-check either figure. Top-1 seeding is fragile to corpus growth.",
+    "After the panel-3 revisions, with no change to the scoring code, recall@1 with kinds=['Hypothesis'] moved from 0.8 to 0.933 and the all-kinds misses at k=1 changed (H.seed_convergence hit, H.linear_writer_rank missed). The same revisions edited objection prose and other indexed corpus text, hypotheses included, so the cause is not isolated. Recall@1 tracks incidental corpus text and is not a quality measure.",
+    "After the panel-4 revisions, which again edited indexed corpus text, all-kinds recall@1 moved from 0.667 to 0.733 (H.linear_writer_rank hits again). Over all kinds recall stays 0.867 at k=3 and k=6; only kinds=['Hypothesis'] reaches 1.0 there, so seed hypotheses with kinds=['Hypothesis'] and k>=3. Panel 4 majority-disputed the earlier wording 'IDF is computed over every node'; caveats 3 and 4 now state the searchable-kinds scope."
+  ],
+  "cases": [
+    {
+      "query": "can a small donor's writes fill an open region of a much bigger model's state space",
+      "expect": "hyp/H.msp_dimension_fill"
+    },
+    {
+      "query": "does a rotation align the deep and shallow families' representations, Plato's key",
+      "expect": "hyp/H.rotation_plato_key"
+    },
+    {
+      "query": "do different seeds converge to the same geometry as width grows",
+      "expect": "hyp/H.seed_convergence"
+    },
+    {
+      "query": "will drift between post-trained and base models follow a power law in width",
+      "expect": "hyp/H.drift_power_law"
+    },
+    {
+      "query": "can we put error bars on a scaling extrapolation without assuming smoothness",
+      "expect": "hyp/H.error_bars_without_prior"
+    },
+    {
+      "query": "is CKA similarity enough to show two representations are identical",
+      "expect": "hyp/H.cka_identity"
+    },
+    {
+      "query": "does high linear probe accuracy prove the code carries semantic meaning",
+      "expect": "hyp/H.probe_accuracy_semantics"
+    },
+    {
+      "query": "can a handful of probe inputs pin down the recipient's linear map",
+      "expect": "hyp/H.few_probes_identify"
+    },
+    {
+      "query": "is a context free donor to recipient write possible",
+      "expect": "hyp/H.context_free_donor_pairs"
+    },
+    {
+      "query": "does a linear writer increase the rank of what gets written",
+      "expect": "hyp/H.linear_writer_rank"
+    },
+    {
+      "query": "can projecting onto a low dimensional chart lose nothing",
+      "expect": "hyp/H.span_lossless_chart"
+    },
+    {
+      "query": "is RL post-training variability larger in smaller models",
+      "expect": "hyp/H.rl_variability_smaller_models"
+    },
+    {
+      "query": "did the sealed mechanistic forecast of drift hold on held-out widths",
+      "expect": "hyp/H.drift_forecast_mechanistic"
+    },
+    {
+      "query": "is any two-point extrapolator better than the straight line in log-log",
+      "expect": "hyp/H.better_two_point_extrapolator"
+    },
+    {
+      "query": "is the effect of an added displacement independent of context downstream",
+      "expect": "hyp/H.additive_context_downstream"
+    }
+  ],
+  "measured": [
+    {
+      "kinds": null,
+      "cases": 15,
+      "recall": {
+        "1": 0.733333,
+        "3": 0.866667,
+        "6": 0.866667
+      },
+      "misses_at_1": [
+        "hyp/H.few_probes_identify",
+        "hyp/H.span_lossless_chart",
+        "hyp/H.drift_forecast_mechanistic",
+        "hyp/H.additive_context_downstream"
+      ]
+    },
+    {
+      "kinds": [
+        "Hypothesis"
+      ],
+      "cases": 15,
+      "recall": {
+        "1": 0.933333,
+        "3": 1.0,
+        "6": 1.0
+      },
+      "misses_at_1": [
+        "hyp/H.few_probes_identify"
+      ]
+    }
+  ]
+}
