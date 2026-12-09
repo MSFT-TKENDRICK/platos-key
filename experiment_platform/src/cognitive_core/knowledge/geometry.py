@@ -265,6 +265,8 @@ def build_snapshot(run_dir: Path, *, targets: Sequence[int] = (4096, 16384)) -> 
         for i, j in _pairs(range(len(clouds)))
     )
     coords, spectrum = mf.classical_mds(distances, dims=2)
+    positive_spectrum = spectrum.clip(0)
+    positive_trace = positive_spectrum.sum()
 
     certificates = [mf.gram_certificate(clouds[i], clouds[j]) for i, j in _pairs(range(len(clouds)))]
     bounds = np.array([c["bound"] for c in certificates])
@@ -371,7 +373,9 @@ def build_snapshot(run_dir: Path, *, targets: Sequence[int] = (4096, 16384)) -> 
             "bw_procrustes_max_abs_gap": dec(bw_gap),
         },
         "mds": {"top_eigenvalues": [dec(v) for v in spectrum[:4]], "most_negative": dec(spectrum.min()),
-                "trace_positive_share_2d": dec(spectrum[:2].clip(0).sum() / spectrum.clip(0).sum())},
+                "trace_positive_share_2d": (
+                    None if positive_trace == 0.0 else dec(positive_spectrum[:2].sum() / positive_trace)
+                )},
         "gram_certificate": {
             "pairs": len(certificates), "all_bounds_positive": bool((bounds > 0).all()), "violations": int(violations),
             "exact_gap_witnessed_pairs": int(exact_witnessed),

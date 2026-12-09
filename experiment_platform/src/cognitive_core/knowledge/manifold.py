@@ -55,13 +55,23 @@ def bures_wasserstein(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def procrustes_distance(x: np.ndarray, y: np.ndarray) -> float:
-    """``min over orthogonal Q of ||x Q - y||_F`` for equal-width clouds, via the nuclear norm of ``xᵀ y``."""
+    """``min over orthogonal Q of ||x Q - y||_F`` for equal-width clouds, via the nuclear norm of ``xᵀ y``.
+
+    The squared-distance formula subtracts nearly equal quantities for identical shapes. Treat residuals within a
+    dimension-scaled float64 rounding margin as zero, since their magnitude is below the resolution of that subtraction.
+    """
     x = np.asarray(x, dtype=np.float64)
     y = np.asarray(y, dtype=np.float64)
     if x.shape != y.shape:
         raise ValueError("procrustes_distance needs point clouds of the same shape")
     nuclear = np.linalg.svd(x.T @ y, compute_uv=False).sum()
-    squared = float((x * x).sum() + (y * y).sum() - 2.0 * nuclear)
+    x_norm_squared, y_norm_squared = float((x * x).sum()), float((y * y).sum())
+    squared = x_norm_squared + y_norm_squared - 2.0 * nuclear
+    roundoff = (
+        8.0 * np.finfo(np.float64).eps * max(x.shape) * (x_norm_squared + y_norm_squared + 2.0 * nuclear)
+    )
+    if squared <= roundoff:
+        return 0.0
     return float(np.sqrt(max(squared, 0.0)))
 
 

@@ -54,6 +54,7 @@ def test_rotated_copy_has_no_exact_gap_and_no_gram_literal(tmp_path):
     run = _write_run(tmp_path / "rot", {("alpha", 8): [base, base @ q], ("alpha", 16): [base, base @ q]})
     snapshot = g.build_snapshot(run, targets=(64,))
     assert snapshot["seed_dispersion"]["alpha"]["status"].startswith("degenerate")
+    assert snapshot["mds"]["trace_positive_share_2d"] is None
     exact = [g._ExactCloud(c) for c in (base, base)]
     assert not g.exact_gram_gap_witness(exact[0], exact[1], 0, 1)
     assert snapshot["gram_certificate"]["exact_gap_witnessed_pairs"] < snapshot["gram_certificate"]["pairs"]
